@@ -545,7 +545,7 @@ async function enlaceFamilia(){ LLAVES=LLAVES||await llavesDe(TOKEN);
   const cfg=b64u(te.encode(JSON.stringify({n:estado.nombre||'',l:estado.limite||''})));
   return location.origin+location.pathname+'#c.'+LLAVES.F+'.'+b64u(LLAVES.pub)+'.'+cfg; }
 async function mensajeFamilia(){ const enl=await enlaceFamilia();
-  return 'Hola 💛 Mi psicóloga me dejó una actividad y necesito tu ayuda. Son unos minutos y adentro está todo explicado'+(estado.limite?'. Si puedes, antes del '+fechaLarga(estado.limite):'')+'. ¡Gracias! 🙏\n\n👉 '+enl; }
+  return 'Hola 💛 En mi proceso de terapia tengo una actividad y tú eres parte de ella. ¿Me escribes unas palabras? Son pocos minutos y en el enlace está todo explicado. Lo abriré con mi psicóloga en sesión'+(estado.limite?'. Si puedes, antes del '+fechaLarga(estado.limite):'')+'. ¡Gracias! 🙏\n\n👉 '+enl; }
 function copiar(txt,aviso,ok){ const a=$(aviso); a.style.display='block';
   const manual=()=>{ a.innerHTML='Copia este texto:<textarea readonly>'+esc(txt)+'</textarea>'; };
   try{ navigator.clipboard.writeText(txt).then(()=>{ a.innerHTML=ok; },manual); }catch(e){ manual(); } }

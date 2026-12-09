@@ -34,6 +34,7 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(montar,600); }); else setTimeout(montar,600);
 })();</script>
+
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tweetnacl/1.0.3/nacl-fast.min.js"></script>
 <style>
@@ -239,7 +240,7 @@ footer svg{width:22px;height:22px}
 
 <!-- ========== PACIENTE (su enlace) ========== -->
 <section class="vista" id="v-pac">
-  <p class="intro">Pedir esto no es pedir lástima: es dejar que otros me cuenten <b>lo que yo, a veces, no alcanzo a ver.</b></p>
+  <p class="intro">Es una sorpresa 🎁 <b>Lo que escriban lo descubriré en sesión.</b> Yo solo envío el enlace.</p>
   <div class="pasitos">
     <div class="pasito"><i style="background:#e3eeec">👥</i>Elijo de 2 a 5 personas de confianza</div>
     <div class="pasito"><i style="background:#f6ecd8">📲</i>Les envío el enlace hoy o mañana</div>
@@ -249,7 +250,7 @@ footer svg{width:22px;height:22px}
   <div class="suave" style="margin-top:16px">
     <label class="lbl" for="pNombre">¿Cómo me llaman mis seres queridos?</label>
     <input type="text" id="pNombre" maxlength="30" placeholder="Mi nombre o apodo" autocomplete="off">
-    <p class="nota" style="text-align:left;margin-top:4px">Así aparece en las cartas: «Querido …».</p>
+    <p class="nota" style="text-align:left;margin-top:4px">Así me nombrarán.</p>
   </div>
   <div class="centro"><a class="btn wa" id="pacWA" target="_blank" rel="noopener">📲 Enviar el enlace a alguien</a></div>
   <div class="centro" style="margin-top:10px"><button class="btn ligero chico" id="pacCopiar">📋 Copiar el mensaje</button></div>
@@ -401,7 +402,7 @@ function iniciarFamiliar(demo){
     try{ CARTA=JSON.parse(localStorage.getItem(famKey())); }catch(e){}
     if(!CARTA) CARTA={de:'',rel:'',relOtro:'',q1:'',q3:'',q2:'',foto:'',pie:''}; }
   const nom=NOMBRE_FAM||'Él';
-  $('famIntro').innerHTML='<b>'+esc(NOMBRE_FAM||'Alguien muy querido')+'</b> te pidió unas palabras. Le ayudarán a recordar lo valioso que es <b>por quien es</b>. No tienen que ser largas ni perfectas: solo sinceras.';
+  $('famIntro').innerHTML='<b>'+esc(NOMBRE_FAM||'Alguien muy querido')+'</b> te pidió unas palabras. Le ayudarán a recordar lo valioso que es <b>por quien es</b>. No tienen que ser largas ni perfectas: solo sinceras. 🤫 Es sorpresa: él no sabe qué se te pidió, así que no se lo cuentes.';
   if(LIMITE_FAM){ $('famFecha').style.display=''; $('famFecha').textContent='📅 Antes del '+fechaLarga(LIMITE_FAM); }
   $('fSaludo').textContent=NOMBRE_FAM?'Querido '+NOMBRE_FAM+':':'Querido:';
   $('fRel').innerHTML=RELS.map(r=>'<button type="button" class="chip" data-r="'+esc(r)+'">'+esc(r)+'</button>').join('');
@@ -544,7 +545,7 @@ async function enlaceFamilia(){ LLAVES=LLAVES||await llavesDe(TOKEN);
   const cfg=b64u(te.encode(JSON.stringify({n:estado.nombre||'',l:estado.limite||''})));
   return location.origin+location.pathname+'#c.'+LLAVES.F+'.'+b64u(LLAVES.pub)+'.'+cfg; }
 async function mensajeFamilia(){ const enl=await enlaceFamilia();
-  return 'Hola 💛 En mi proceso de terapia estoy trabajando en reconocer lo que significo para quienes quiero. ¿Te animarías a escribirme unas líneas sobre lo que represento en tu vida y lo que valoras de cómo soy? No tiene que ser largo. Si quieres, agrega una foto de un momento bonito juntos. Llega en un sobre cerrado a mi psicóloga y lo abriré con ella en sesión'+(estado.limite?'. Si puedes, antes del '+fechaLarga(estado.limite):'')+'. Gracias de corazón 🙏\n\n👉 '+enl; }
+  return 'Hola 💛 Mi psicóloga me dejó una actividad y necesito tu ayuda. Son unos minutos y adentro está todo explicado'+(estado.limite?'. Si puedes, antes del '+fechaLarga(estado.limite):'')+'. ¡Gracias! 🙏\n\n👉 '+enl; }
 function copiar(txt,aviso,ok){ const a=$(aviso); a.style.display='block';
   const manual=()=>{ a.innerHTML='Copia este texto:<textarea readonly>'+esc(txt)+'</textarea>'; };
   try{ navigator.clipboard.writeText(txt).then(()=>{ a.innerHTML=ok; },manual); }catch(e){ manual(); } }

@@ -76,7 +76,7 @@ input[type=date]{font:700 1rem Nunito}
 .chip:nth-child(6n+4).on{background:#a8714f}.chip:nth-child(6n+5).on{background:var(--verde)}.chip:nth-child(6n).on{background:#4a5a73}
 /* Hoja de carta */
 .carta-hoja{position:relative;background:#fffdf9;border-radius:6px 6px 22px 22px;padding:28px 20px 22px;margin:22px 0;box-shadow:0 10px 30px rgba(22,90,108,.11);
-  background-image:repeating-linear-gradient(transparent 0 35px,#ece4d6 35px 36px);background-position:0 18px}
+  }
 .carta-hoja:before{content:'';position:absolute;top:-9px;left:50%;width:90px;height:22px;margin-left:-45px;background:rgba(218,187,129,.6);transform:rotate(-2deg);border-radius:3px}
 .saludo{font-family:Caveat,cursive;font-size:1.75rem;color:var(--acento);margin:0 0 6px}
 .preg{margin:16px 0 4px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:.95rem}
@@ -136,12 +136,14 @@ textarea::placeholder{color:#bdb3a3}
 .velo{position:fixed;inset:0;background:rgba(25,45,52,.5);z-index:80;display:none;justify-content:center;align-items:flex-start;overflow:auto;padding:26px 14px}
 .velo.on{display:flex}
 .abierta{position:relative;width:100%;max-width:560px;border-radius:8px 8px 24px 24px;padding:30px 22px 24px;background:#fffdf9;box-shadow:0 24px 60px rgba(0,0,0,.28);
-  background-image:repeating-linear-gradient(transparent 0 35px,var(--linea,#ece4d6) 35px 36px);background-position:0 20px;animation:sube .6s ease;border-top:10px solid var(--tono,#b5cfcc)}
+  animation:sube .6s ease;border-top:10px solid var(--tono,#b5cfcc)}
 @keyframes sube{from{transform:translateY(40px) scale(.96);opacity:0}to{transform:none;opacity:1}}
 .abierta .x{position:absolute;right:10px;top:8px;border:0;background:#fff;border-radius:50%;width:36px;height:36px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);font-size:1rem}
 .abierta .de{font-family:Caveat,cursive;font-size:1.75rem;color:var(--acento);margin:0;padding-right:36px}
 .abierta h3{font:800 .78rem Nunito;letter-spacing:.06em;text-transform:uppercase;margin:16px 0 0}
 .abierta .txt{font:1.55rem/36px Caveat,cursive;color:#2b464e;margin:0;white-space:pre-wrap}
+/* Renglones: cada línea de texto se apoya en su renglón (regla: la letra siempre sobre la línea) */
+.renglon,.abierta .txt,textarea{--r:27px;background-image:linear-gradient(transparent var(--r),var(--linea,#e6dccb) var(--r),var(--linea,#e6dccb) calc(var(--r) + 1px),transparent calc(var(--r) + 1px));background-size:100% 36px;background-repeat:repeat-y;background-attachment:local}
 .polaroid{background:#fff;padding:10px 10px 36px;box-shadow:0 8px 18px rgba(0,0,0,.16);transform:rotate(-2.5deg);margin:18px auto 10px;max-width:290px;position:relative}
 .polaroid img{display:block;width:100%;height:auto}
 .polaroid .img{aspect-ratio:4/3;background:linear-gradient(135deg,#b5cfcc,#a9c6cf 55%,#e6cc98);display:grid;place-items:center;font-size:2.6rem}
@@ -353,9 +355,11 @@ function lineaCrisis(){ let z=''; try{ z=Intl.DateTimeFormat().resolvedOptions()
 /* ---------- Modo según el enlace ---------- */
 const H=decodeURIComponent(location.hash.slice(1));
 const FAM=H.match(/^c\.([0-9a-f]{16})\.([A-Za-z0-9_-]{43})(?:\.([A-Za-z0-9_-]*))?$/);
-const VISTA=/^vista/i.test(H);
-const ENL=FAM?[]:(H.match(/^([A-Za-z0-9]{4,16})(?:\.(\d{8,15})?)?(?:\.([A-Za-z0-9_-]*))?(\.p)?$/)||[]);
-const TOKEN=(VISTA||FAM)?'':(ENL[1]||''), EN_SESION=!!ENL[4];
+/* 👁 Vista previa desde la app con el token (#vt.TOKEN.estado): solo lectura, pero busca las cartas nuevas del buzón */
+const VT=H.match(/^vt\.([A-Za-z0-9]{4,16})(?:\.([A-Za-z0-9_-]*))?$/);
+const VISTA=!!VT||/^vista/i.test(H);
+const ENL=VT?[H,'vista','',VT[2]||'x']:FAM?[]:(H.match(/^([A-Za-z0-9]{4,16})(?:\.(\d{8,15})?)?(?:\.([A-Za-z0-9_-]*))?(\.p)?$/)||[]);
+const TOKEN=VT?VT[1]:(VISTA||FAM)?'':(ENL[1]||''), EN_SESION=!!ENL[4];
 const MI_WA=ENL[2]||'573150898447';
 const MODO=FAM?'fam':VISTA?'vista':TOKEN?(EN_SESION?'ses':'pac'):(H?'err':'vista');
 const KEY='sana_cartas_v1'+(TOKEN?':'+TOKEN:':libre');
@@ -366,7 +370,7 @@ const base=()=>({nombre:'',limite:'',sesion:'',abiertas:{},ocultas:{},cartas:[]}
 let estado=base();
 function leerEstado(s){ return JSON.parse(td.decode(unb64u(s))); }
 if(TOKEN){ try{ const g=JSON.parse(localStorage.getItem(KEY)); if(g) estado=Object.assign(base(),g); }catch(e){} }
-if(ENL[3]&&MODO!=='fam'){ try{ const o=leerEstado(ENL[3]);
+if(ENL[3]&&ENL[3]!=='x'&&MODO!=='fam'){ try{ const o=leerEstado(ENL[3]);
   if(o&&typeof o==='object'){ if(VISTA) estado=Object.assign(base(),o);
     else if((+o._t||0)>(+estado._t||0)){ estado=Object.assign(base(),o); try{ localStorage.setItem(KEY,JSON.stringify(estado)); }catch(e){} } } }catch(e){} }
 const VISTA_REAL=VISTA&&!!ENL[3];
@@ -531,7 +535,7 @@ function verCarta(id,modo){
     (modo==='ses'?'<div class="conversar"><b>🧭 Para conversar</b><p>💭 ¿Qué sentiste al leerla? ¿En qué parte del cuerpo?</p><p>🗯 ¿Qué pensamiento apareció?</p><p>🪞 ¿Qué dice de quién eres, más allá de lo que haces?</p></div>'
       +'<div class="solo-yo"><button class="btn ligero chico" id="ocultarCarta">'+(estado.ocultas[c.id]?'👁 Mostrársela a él':'🙈 No mostrársela')+'</button></div>':'');
   $('velo').classList.add('on');
-  if(modo==='ses'&&!$('sesPrever').checked&&!estado.abiertas[c.id]&&!(VISTA&&!VISTA_REAL)){ estado.abiertas[c.id]=hoyISO(); guardar(); }
+  if(modo==='ses'&&!$('sesPrever').checked&&!estado.abiertas[c.id]&&!VISTA){ estado.abiertas[c.id]=hoyISO(); guardar(); }
   else if(VISTA&&!VISTA_REAL&&modo==='ses') estado.abiertas[c.id]=hoyISO();
   $('cerrarCarta').onclick=cerrarCarta;
   if($('ocultarCarta')) $('ocultarCarta').onclick=()=>{ if(estado.ocultas[c.id]) delete estado.ocultas[c.id]; else estado.ocultas[c.id]=1; if(!VISTA) guardar(); verCarta(id,modo); };
@@ -618,13 +622,13 @@ function iniciarSesion(){
   $('sLimite').onchange=()=>{ estado.limite=$('sLimite').value; guardar(); };
   $('sSesion').onchange=()=>{ estado.sesion=$('sSesion').value; guardar(); };
   $('sCopiarFam').onclick=async()=>{ if(VISTA) return; copiar(await enlaceFamilia(),'sesAviso','✅ Enlace para familiares copiado.'); };
-  $('sesBuscar').onclick=()=>{ if(!VISTA) traerCartas(); };
+  $('sesBuscar').onclick=()=>{ if(!VISTA||VT) traerCartas(); };
 }
 iniciarPaciente(); iniciarSesion();
 if(MODO==='fam'){ mostrar('fam'); iniciarFamiliar(false); }
 else if(MODO==='err') mostrar('err');
 else if(MODO==='vista'){
-  if(VISTA_REAL){ mostrar('ses'); pintarSobres(); }
+  if(VISTA_REAL){ mostrar('ses'); pintarSobres(); if(TOKEN) traerCartas(); }
   else{ $('demo').classList.add('on'); iniciarFamiliar(true); mostrar('fam'); pintarSobres();
     $('demo').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; document.querySelectorAll('#demo button').forEach(x=>x.classList.toggle('on',x===b)); mostrar(b.dataset.v); pintarSobres(); }; }
 }

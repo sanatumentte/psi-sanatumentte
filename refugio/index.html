@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refugio Diario</title>
+<meta name="description" content="Una pausa de 3 a 8 minutos al día para cuidar tu bienestar emocional desde la fe, con la voz de Camila Salazar Ramírez, psicóloga cristiana.">
+<link rel="canonical" href="https://sanatumentte.net/refugio/">
+<link rel="icon" href="img/logo-isotipo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Refugio Diario">
+<meta property="og:description" content="Una pausa de 3 a 8 minutos al día para cuidar tu bienestar emocional desde la fe, con la voz de Camila Salazar Ramírez, psicóloga cristiana.">
+<meta property="og:url" content="https://sanatumentte.net/refugio/">
+<meta property="og:image" content="https://sanatumentte.net/refugio/img/paisaje-entrada.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700;800&family=Shadows+Into+Light+Two&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida y cercana, pocas palabras: primero lo que la persona siente, luego la salida.
+   IDEA: anuncios que nombran el dolor; un refugio al que volver; el precio como gesto de servicio.
+   PICTURE: fotos de la app con velo fuerte; Camila recortada y grande sobre un halo dorado.
+   COLOUR and TYPE: paleta Día de la app (crema, petróleo #165A6C, dorado #DABB81, terracota, café); Playfair Display + Montserrat + Shadows Into Light Two.
+   LAYOUT: héroe, anuncios, lo esencial, Camila, semana gratis, precio. */
+:root{--bg:#F5E8DA;--sup:#FFFDF7;--pet:#165A6C;--menu:#123F4B;--terra:#A2543F;--acento:#B0735A;--oro:#DABB81;--mano:#B5785C;--salvia:#D7E7E5;--ink:#3A2A22;--soft:#6E5A4E;--linea:#D9BFA9;--sh:0 14px 30px rgba(58,42,34,.10);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip;padding-bottom:82px}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto}
+.band{padding:clamp(56px,7vw,96px) max(5vw,20px);position:relative}
+.ph{isolation:isolate;overflow:hidden}
+.ph::before{content:"";position:absolute;inset:-40px;z-index:-2;background:var(--img) center/cover;filter:blur(9px)}
+.ph::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--veil,linear-gradient(rgba(245,232,218,.72),rgba(245,232,218,.86)))}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0;color:var(--pet)}
+h2{font-size:clamp(32px,4.2vw,48px)}
+h1 i,h2 i{font-style:italic;font-weight:500;color:var(--acento)}
+.lab{font-size:12px;font-weight:700;font-variant:small-caps;letter-spacing:.08em;color:var(--acento);margin:0 0 10px;text-transform:lowercase}
+.mano{font-family:"Shadows Into Light Two",cursive;color:var(--mano);font-size:clamp(22px,2.4vw,27px);line-height:1.2;margin:0}
+.lead{font-size:clamp(16px,1.5vw,18px);color:var(--soft);max-width:36em;margin:14px 0 0}
+.center{text-align:center;max-width:760px;margin:0 auto}.center .lead{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:14px;border:0;cursor:pointer;font:700 16px Montserrat,sans-serif;color:#fff;text-decoration:none;background:var(--pet);box-shadow:0 10px 22px -12px rgba(18,63,75,.8)}
+.btn:hover{background:#1b6a7f}
+.btn.gold{background:var(--oro);color:var(--menu)}.btn.gold:hover{background:#e6c993}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.card{background:var(--sup);border-radius:22px;box-shadow:var(--sh)}
+.phone{position:relative;width:min(280px,74vw);aspect-ratio:400/852;border-radius:42px;padding:10px;background:#2a211c;box-shadow:0 40px 70px -30px rgba(58,42,34,.75),0 0 0 2px #4a3c33 inset}
+.phone .scr{width:100%;height:100%;border-radius:33px;overflow:hidden;background:var(--bg);position:relative}
+.phone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .7s}
+.phone .scr img.on{opacity:1}
+.stage{position:relative;display:grid;place-items:center;padding:10px 0}
+.halo{position:absolute;width:min(460px,100%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,250,235,.95),rgba(218,187,129,.35) 50%,transparent 70%);animation:late 6s ease-in-out infinite}
+@keyframes late{50%{transform:scale(1.06);opacity:.85}}
+.seal{position:relative;width:150px;height:150px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 35% 28%,#1f7389,var(--pet) 55%,var(--menu));color:#fff;box-shadow:0 0 0 6px var(--sup),0 0 0 9px var(--oro),0 20px 40px -14px rgba(18,63,75,.7)}
+.seal::before{content:"";position:absolute;inset:12px;border-radius:50%;border:1.5px dashed rgba(218,187,129,.7)}
+.seal b{display:block;font:600 58px/1 "Playfair Display",serif;color:var(--oro);margin-bottom:6px}
+.seal small{font:700 12px/1.2 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.hero .seal{position:absolute;left:max(0px,calc(50% - 220px));bottom:12%;width:112px;height:112px;transform:rotate(-8deg)}
+.hero .seal b{font-size:44px;margin-bottom:2px}.hero .seal small{font-size:10px}
+
+/* héroe */
+.hero{--img:url(img/paisaje-entrada.jpg);--veil:linear-gradient(180deg,rgba(245,232,218,.15),rgba(245,232,218,.5) 55%,var(--bg));padding-top:20px}
+.logo{display:flex;align-items:center;gap:14px;font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(30px,4vw,44px);line-height:1;color:var(--pet);margin-bottom:clamp(24px,4vw,44px);text-shadow:0 2px 14px rgba(255,253,247,.9)}
+.logo img{width:clamp(52px,6vw,68px);height:auto}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.htext{background:rgba(255,253,247,.94);border-radius:28px;padding:clamp(24px,3.5vw,44px);box-shadow:var(--sh)}
+h1{font-size:clamp(36px,5vw,58px);line-height:1.05;color:var(--ink)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:26px}
+.ctas small{color:var(--soft);font-size:14px}
+
+/* anuncios */
+.ads{--img:url(img/momento-tarde.jpg);--veil:linear-gradient(rgba(245,232,218,.82),rgba(240,220,200,.9))}
+.ads h2{color:var(--ink)}.ads h2 i{color:var(--acento)}.ads .lab{color:var(--terra)}.ads .lead{color:var(--soft)}
+.sel{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;margin-top:34px;align-items:stretch}
+.chips{display:grid;gap:10px}
+.chip{display:flex;align-items:center;gap:14px;text-align:left;min-height:60px;padding:12px 18px;border-radius:18px;border:1.5px solid var(--linea);background:rgba(255,253,247,.9);color:var(--ink);box-shadow:0 8px 18px -12px rgba(58,42,34,.4);font:600 16px Montserrat,sans-serif;cursor:pointer;transition:background .2s}
+.chip:hover{background:#fff;border-color:var(--acento)}
+.chip span{font:600 18px "Playfair Display",serif;color:var(--acento);width:28px}
+.chip[aria-selected=true]{background:var(--terra);color:#fff;border-color:var(--terra)}.chip[aria-selected=true] span{color:#FFE7B8}
+.ad.panel{min-height:460px;justify-content:flex-end;box-shadow:0 0 0 3px var(--oro),0 24px 44px -22px rgba(58,42,34,.6)}
+.ad.panel::after{background:linear-gradient(180deg,rgba(90,50,35,.1) 0%,rgba(110,60,40,.45) 45%,rgba(80,42,30,.88) 100%)}
+.ad.panel::before{filter:blur(1.5px)}
+.ad.panel h3{font-size:clamp(26px,3vw,36px)}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.ad{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;min-height:380px;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,3vw,34px);color:#fff;box-shadow:0 24px 44px -22px rgba(18,63,75,.7)}
+.ad::before{content:"";position:absolute;inset:-20px;z-index:-2;background:var(--img) center/cover;filter:blur(3px);transform:scale(1.02);transition:transform 1.2s}
+.ad::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(160deg,rgba(18,63,75,.93) 0%,rgba(18,63,75,.8) 45%,rgba(18,63,75,.55) 100%)}
+.ad:hover::before{transform:scale(1.08)}
+.ad .tag{align-self:flex-start;font:800 11px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:var(--terra);color:#fff;padding:7px 12px;border-radius:999px}
+.ad h3{color:#fff;font-size:clamp(24px,2.4vw,30px);margin:18px 0 0;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.ad h3 i{color:var(--oro);font-weight:500}
+.ad .sol{margin-top:22px;background:rgba(255,253,247,.97);color:var(--ink);border-radius:18px;padding:16px 18px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;font-size:15px;line-height:1.45}
+.ad .sol b{display:block;color:var(--pet);font-size:16px}
+.coin{flex:none;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3d4,#DABB81 55%,#a8834a);box-shadow:inset 0 0 0 3px rgba(255,255,255,.4);display:grid;place-items:center}
+.coin svg{width:20px;height:20px;fill:none;stroke:#5e4520;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.adcta{text-align:center;margin-top:30px}
+
+/* lo esencial */
+.ess{--img:url(img/momento-tarde.jpg);--veil:linear-gradient(rgba(18,63,75,.84),rgba(18,63,75,.9));color:#EFE3D3}
+.ess h2{color:#fff}.ess h2 i{color:var(--oro)}.ess .lab{color:var(--oro)}.ess .lead{color:#E3D6C6}
+.slider{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 4px 10px;scrollbar-width:none}
+.slider::-webkit-scrollbar{display:none}
+.sl{flex:none;width:260px;margin:0;scroll-snap-align:start;text-align:center}
+.sl .phone{width:220px;margin:0 auto;box-shadow:0 30px 50px -24px rgba(0,0,0,.8),0 0 0 2px #4a3c33 inset,0 0 0 7px rgba(218,187,129,.22)}
+.sl figcaption{margin-top:18px;font-size:15px;color:#E3D6C6}
+.sl figcaption b{display:block;font-family:"Playfair Display",serif;font-size:22px;color:#fff;margin-bottom:4px}
+.snav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:22px}
+.snav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--oro);background:transparent;color:var(--oro);font-size:26px;line-height:1;cursor:pointer}
+.snav button:hover{background:var(--oro);color:var(--menu)}
+.dots{display:flex;gap:8px}.dots i{width:9px;height:9px;border-radius:50%;background:rgba(218,187,129,.35)}.dots i.on{background:var(--oro);width:24px;border-radius:9px}
+.ess .mano{color:var(--oro);text-align:center;margin-top:30px}
+/* lanzamiento */
+.launch{background:var(--terra);color:#fff;padding:12px max(5vw,16px);font-size:16px}
+.launch .lt{display:inline-flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 10px}
+.launch .lt s{opacity:.8;font-size:16px}
+.launch .lt strong{font:700 clamp(26px,3vw,34px)/1 "Playfair Display",serif;color:#FFE7B8}
+.launch .wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 20px;text-align:center}
+.launch .lt b{text-transform:uppercase;letter-spacing:.08em;font-size:12px;margin-right:6px;color:#FFE7B8}
+.cd{display:inline-flex;gap:6px}
+.cd span{display:grid;justify-items:center;min-width:46px;padding:4px 6px;border-radius:10px;background:rgba(0,0,0,.18);font-size:10px;text-transform:uppercase;letter-spacing:.06em;line-height:1.1}
+.cd b{font:700 18px/1.1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+.cd2{margin-top:16px}.cd2 span{background:rgba(255,255,255,.12);min-width:58px;padding:8px}.cd2 b{font-size:24px;color:var(--oro)}
+.hprice{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hp1{display:grid;grid-template-columns:auto auto;align-items:baseline;gap:0 10px;padding:10px 16px;border-radius:16px;background:var(--salvia);border:1.5px solid var(--pet)}
+.hp1 small{grid-column:1/-1;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--acento)}
+.hp1 s{color:var(--soft);font-size:15px}
+.hp1 b{font-family:"Playfair Display",serif;font-size:38px;color:var(--pet)}
+.hp2{background:#fff;border-color:var(--linea)}.hp2 b{font-size:26px}
+.mes{margin-top:22px;padding-top:18px;border-top:1px dashed rgba(218,187,129,.5);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left}
+.mes small{display:block;color:#BFD3D1;font-size:13px}
+.mes b{font-family:"Playfair Display",serif;font-size:26px;color:#fff}
+.mes .btn{width:auto;margin:0;min-height:46px;padding:0 18px;font-size:14px;background:transparent;border:1.5px solid var(--oro);color:var(--oro);box-shadow:none}
+.mes .btn:hover{background:var(--oro);color:var(--menu)}
+.mes b{white-space:nowrap}
+@media(max-width:600px){.mes{grid-template-columns:minmax(0,1fr);text-align:center}.mes .btn{width:100%}}
+/* video */
+.video{background:var(--bg)}
+.vbox{position:relative;display:grid;place-items:center;max-width:860px;margin:30px auto 0;aspect-ratio:16/9;border-radius:28px;overflow:hidden;isolation:isolate;box-shadow:0 30px 60px -24px rgba(18,63,75,.7),0 0 0 3px var(--oro);text-decoration:none}
+.vbox::before{content:"";position:absolute;inset:-30px;z-index:-2;background:url(img/camila-recorte.png) center 15%/55% no-repeat,url(img/paisaje-entrada.jpg) center/cover;filter:blur(1px)}
+.vbox::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 40%,rgba(18,63,75,.85))}
+.vbox .play{width:86px;height:86px;box-shadow:0 0 0 12px rgba(218,187,129,.35)}
+.vbox .play svg{width:32px;height:32px}
+.vbox[role=button]{cursor:pointer}.vbox[role=button]:focus-visible{outline:3px solid var(--pet);outline-offset:4px}
+.vbox.on{display:block;background:#000}.vbox.on::before,.vbox.on::after{display:none}
+.vbox iframe,.vbox video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.vcap{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#fff;font-weight:600;font-size:15px}
+
+/* Camila */
+.cam{--img:url(img/momento-manana-a.jpg)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.photo{position:relative;display:grid;place-items:end center;min-height:520px}
+.photo::before{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(480px,100%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6e2,#DABB81 70%,#c79f5f);box-shadow:0 0 0 12px rgba(255,253,247,.7),0 30px 60px -20px rgba(58,42,34,.5)}
+.photo img{position:relative;width:min(470px,100%);max-height:620px;object-fit:contain;object-position:bottom;border-radius:0 0 240px 240px}
+.ctext{background:rgba(255,253,247,.95);border-radius:28px;padding:clamp(24px,3.5vw,44px);box-shadow:var(--sh)}
+.ctext h2{color:var(--ink)}
+.ctext p{margin:14px 0 0;color:var(--soft)}
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.soc a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;border:1.5px solid var(--linea);background:#fff;color:var(--pet);font-weight:700;font-size:14px;text-decoration:none}
+.soc a:hover{border-color:var(--pet);background:var(--salvia)}
+.soc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vid{margin-top:24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:18px;background:var(--menu);color:#fff;text-decoration:none}
+.play{width:56px;height:56px;border-radius:50%;background:var(--oro);display:grid;place-items:center;box-shadow:0 0 0 7px rgba(218,187,129,.3)}
+.play svg{width:22px;height:22px;margin-left:3px;fill:var(--menu)}
+.vid b{display:block;font-family:"Playfair Display",serif;font-size:19px}
+.vid small{color:#BFD3D1}
+
+/* semana gratis */
+.offer{--img:url(img/semana-1.jpg)}
+.offer{padding-top:clamp(40px,5vw,64px)}
+.offer .center{background:none;padding:0;box-shadow:none}
+.offer .center .lab{margin-bottom:6px}
+.week{max-width:1080px;margin:24px auto 0;padding:clamp(24px,3.5vw,40px);border-radius:28px;box-shadow:0 30px 60px -24px rgba(18,63,75,.8),0 0 0 2px var(--oro);--img:url(img/semana-1.jpg);--veil:linear-gradient(150deg,rgba(18,63,75,.9),rgba(18,63,75,.95))}
+.whead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,30px);align-items:center;margin-bottom:34px}
+.whead .seal{width:120px;height:120px;box-shadow:0 0 0 6px rgba(255,253,247,.15),0 0 0 9px var(--oro),0 20px 40px -14px rgba(0,0,0,.6)}.whead .seal b{font-size:46px;margin-bottom:2px}.whead .seal small{font-size:10px}
+.whead .lab{margin-bottom:6px;color:var(--oro)}
+.whead h3{font-size:clamp(28px,3.4vw,42px);color:#fff}
+.whead h3 i{color:var(--oro);font-weight:500}
+.whead p{margin:8px 0 0;color:#E3D6C6;font-size:16px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;position:relative;padding-top:26px}
+.wk::before{content:"";position:absolute;left:7%;right:7%;top:26px;border-top:3px dashed rgba(218,187,129,.8)}
+.day{position:relative;text-align:center;font-size:12px;color:var(--soft);line-height:1.35;background:rgba(255,253,247,.97);border-radius:18px;padding:36px 10px 16px;box-shadow:0 16px 30px -16px rgba(0,0,0,.6);transition:transform .3s}
+.day:hover{transform:translateY(-4px)}
+.day i{position:absolute;left:50%;top:-26px;transform:translateX(-50%);display:grid;place-items:center;width:52px;height:52px;border-radius:50%;font:normal 600 20px "Playfair Display",serif;color:#5e4520;background:radial-gradient(circle at 35% 30%,#fff3d4,#DABB81 55%,#a8834a);box-shadow:0 0 0 4px var(--menu),0 6px 14px rgba(0,0,0,.35)}
+.day.last{background:linear-gradient(160deg,#f3dca8,#DABB81 60%,#c79f5f);color:var(--menu)}
+.day.last i{background:var(--pet);color:#fff;box-shadow:0 0 0 4px var(--menu),0 0 0 7px var(--oro)}
+.day.last i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.day b{display:block;color:var(--acento);font:800 10px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.day.last b{color:var(--menu)}
+.day span{display:block}
+.day strong{display:block;font:600 15px/1.2 "Playfair Display",serif;color:var(--pet)}
+.day.last strong{color:var(--menu)}
+.day em{display:inline-block;font-style:normal;margin-top:10px;font-size:10.5px;font-weight:800;color:var(--pet);background:var(--salvia);padding:4px 8px;border-radius:999px}
+.day.last em{background:var(--menu);color:var(--oro)}
+.month{max-width:1080px;margin:18px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.wkc{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;min-height:150px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+.wkc::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center/cover}
+.wkc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(18,63,75,.35),rgba(18,63,75,.92) 70%)}
+.wkc small{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
+.wkc b{font-family:"Playfair Display",serif;font-size:18px;line-height:1.15;margin-top:4px}
+.wkc .free{position:absolute;top:12px;right:12px;background:var(--oro);color:var(--menu);font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
+
+/* tarjeta de precio: vidrio sobre foto con dos opciones */
+.pframe{position:relative;border-radius:36px;padding:clamp(18px,3vw,34px);--img:url(img/semana-1.jpg);--veil:linear-gradient(rgba(18,63,75,.3),rgba(18,63,75,.6));box-shadow:0 30px 60px -24px rgba(18,63,75,.7)}
+.gcard{text-align:center;background:rgba(255,253,247,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.85);border-radius:28px;padding:clamp(22px,3vw,32px)}
+.gmano{font-family:"Shadows Into Light Two",cursive;color:var(--mano);font-size:23px;line-height:1.2;margin:0 0 18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.opt{position:relative;border:2px solid var(--linea);background:var(--sup);border-radius:20px;padding:16px 10px 14px;cursor:pointer;font:inherit;color:var(--ink);text-align:center}
+.opt b{display:block;font:700 16px Montserrat,sans-serif;color:var(--pet)}
+.opt .op{display:block;font:700 26px/1.2 "Playfair Display",serif;margin-top:4px}
+.opt small{display:block;color:var(--soft);font-size:12px}
+.opt .ribbon{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 10px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--terra);color:#fff;padding:4px 10px;border-radius:999px}
+.opt[aria-checked=true]{border-color:var(--pet);background:var(--salvia);box-shadow:0 0 0 3px rgba(22,90,108,.2)}
+.opt[aria-checked=true]::after{content:"✓";position:absolute;top:10px;right:12px;width:22px;height:22px;border-radius:50%;background:var(--pet);color:#fff;font-size:13px;line-height:22px;font-weight:800}
+.grow{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.gamt{margin:0;font:700 clamp(96px,11vw,128px)/1 "Playfair Display",serif;color:var(--pet)}
+.gamt sup{font:700 22px Montserrat,sans-serif;vertical-align:top;position:relative;top:20px;margin-right:4px}
+.gtx{text-align:left}.gper{margin:0;font-weight:700;font-size:19px;color:var(--ink)}.gwas{margin:2px 0 0;color:var(--soft);font-size:15px}
+.gwas s{text-decoration-color:var(--terra);text-decoration-thickness:2px}
+.gbtn{width:100%;margin-top:20px;font-size:17px}
+.gfine{font-size:13px;color:var(--soft);margin:10px 0 0}
+#gcard[data-plan=m] .lz{display:none}#gcard[data-plan=a] .only-m{display:none}
+@media(max-width:600px){.opt .op{font-size:22px}.gtx{text-align:center}}
+/* precio */
+.price{background:var(--sup)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.pcard{position:relative;text-align:center;padding:clamp(26px,4vw,44px);background:linear-gradient(160deg,#1f7389,var(--menu));color:#fff;border-radius:30px;box-shadow:0 30px 60px -24px rgba(18,63,75,.8),0 0 0 3px var(--oro)}
+.pcard .lab{color:var(--oro)}.pcard .save{display:table;margin:0 auto 16px}
+.plans{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.12);margin-bottom:18px}
+.plan{border:0;border-radius:999px;padding:10px 18px;cursor:pointer;font:700 14px Montserrat,sans-serif;color:#fff;background:transparent;min-height:44px}
+.plan.on{background:var(--oro);color:var(--menu)}
+.was{font-size:18px;color:#BFD3D1}.was s{text-decoration-thickness:2px;text-decoration-color:var(--terra)}
+.big{display:flex;justify-content:center;align-items:flex-start;gap:6px;margin:6px 0 0;font-family:"Playfair Display",serif;color:var(--oro);line-height:.9}
+.big small{font:700 clamp(18px,2vw,26px) Montserrat,sans-serif;margin-top:.6em;color:#fff}
+.big b{font-weight:700;font-size:clamp(110px,15vw,170px);letter-spacing:-.03em}
+.per{font-size:20px;font-weight:600;margin:6px 0 0}
+.per em{display:block;font-style:normal;color:var(--oro);font-size:16px;margin-top:4px}
+.save{display:inline-block;margin-top:14px;background:var(--terra);color:#fff;font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px;letter-spacing:.04em}
+.pcard .btn{width:100%;margin-top:22px;font-size:17px}
+.pcard .fine{font-size:13px;color:#BFD3D1;margin:12px 0 0}
+.why h2{color:var(--ink)}
+.why p{margin:14px 0 0;color:var(--soft);font-size:17px}
+.why p b{color:var(--ink)}
+.why .sign{display:flex;align-items:center;gap:12px;margin-top:18px;font-weight:700;color:var(--pet)}
+.why .sign img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:top;background:var(--oro)}
+.founder{margin-top:18px;padding:16px 18px;border-radius:18px;background:var(--bg);border:1.5px dashed var(--acento);font-size:15px}
+.founder b{color:var(--terra)}
+
+/* preguntas frecuentes */
+.faq h2{color:var(--ink)}
+.faqs{max-width:760px;margin:30px auto 0;display:grid;gap:12px}
+.faqs details{background:var(--sup);border-radius:18px;box-shadow:var(--sh);border:1.5px solid var(--linea)}
+.faqs details[open]{border-color:var(--oro)}
+.faqs summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;font-weight:700;color:var(--pet);font-size:16px}
+.faqs summary::-webkit-details-marker{display:none}
+.faqs summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--oro);color:var(--menu);display:grid;place-items:center;font-size:20px;line-height:1;transition:transform .25s}
+.faqs details[open] summary::after{transform:rotate(45deg)}
+.faqs summary:focus-visible{outline:3px solid var(--pet);outline-offset:2px;border-radius:16px}
+.faqs details p{margin:0;padding:0 18px 18px;color:var(--soft);font-size:15px}
+footer{text-align:center;padding:26px 18px 30px;font-size:13px;color:var(--soft)}
+footer .fcont{margin-top:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}
+footer a{color:var(--pet);font-weight:700}
+footer b{color:var(--menu)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:linear-gradient(90deg,#8f4533,var(--terra) 45%,#b4624b);color:#fff;padding:10px max(5vw,14px);box-shadow:0 -10px 30px rgba(90,40,25,.35);border-top:2px solid var(--oro)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 18px}
+.bar .bl{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}
+.bar small{flex-basis:100%;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:#FFE7B8}
+.bar s{opacity:.8;font-size:15px}
+.bar .bl b{font:700 30px/1 "Playfair Display",serif;color:#FFE7B8;white-space:nowrap}
+.bar em{font-style:normal;font-size:14px}
+.bar .cd span{background:rgba(0,0,0,.2)}
+.bar .btn{min-height:50px;padding:0 24px;font-size:16px;white-space:nowrap;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
+.bar .sm{display:none}
+@media(max-width:1100px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+ .bar .bcd{display:none}
+ .cgrid,.pgrid{grid-template-columns:minmax(0,1fr)}
+ .hgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:18px}
+ .hgrid .phone{width:min(230px,100%)}
+ .hero .seal{left:-14px;bottom:6%;width:88px;height:88px}.hero .seal b{font-size:32px}.hero .seal small{font-size:9px}
+ .sel{grid-template-columns:minmax(0,1fr)}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.chip{font-size:13px;padding:10px 12px;min-height:54px}.chip span{display:none}.ad.panel{min-height:400px}
+ .ad{min-height:300px}
+ .sl{width:230px}.sl .phone{width:200px}
+ .photo{min-height:0}
+ .wk{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:0}
+ .wk::before{left:25px;right:auto;top:20px;bottom:20px;border-top:0;border-left:3px dashed rgba(218,187,129,.8)}
+ .day{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;text-align:left;padding:12px 14px 12px 0;background:transparent;box-shadow:none}
+ .day > span{background:rgba(255,253,247,.97);border-radius:16px;padding:12px 14px}
+ .day.last{background:transparent}.day.last > span{background:linear-gradient(160deg,#f3dca8,#DABB81)}
+ .day i{position:static;transform:none}
+ .month{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stage{padding-bottom:20px}
+}
+@media(max-width:600px){
+ .hgrid{grid-template-columns:minmax(0,1fr)}.hgrid .phone{width:min(280px,74vw)}
+ .hero .seal{left:0;bottom:8%;width:92px;height:92px}.hero .seal b{font-size:34px}.hero .seal small{font-size:9px}
+ .whead{grid-template-columns:minmax(0,1fr);text-align:center}.whead .seal{margin:0 auto}
+ .bar .btn{padding:0 16px;font-size:14px}.bar .lg{display:none}.bar .sm{display:inline}.bar .bcd{display:none}.bar .bl b{font-size:26px}.bar em{display:none}.bar .bl{flex:1}.bar small{font-size:10px}
+ .wkc b{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+[hidden]{display:none!important}
+</style>
+<!-- Meta Pixel: cambia [MI PIXEL ID] por tu ID (solo números). Mientras no esté, no se carga. -->
+<script>
+window.PIXEL_ID="[MI PIXEL ID]";
+if(/^\d+$/.test(window.PIXEL_ID)){
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init',window.PIXEL_ID);fbq('track','PageView');
+}
+</script>
+</head>
+<body>
+
+<div class="launch"><div class="wrap">
+ <span class="lt"><b>Precio de lanzamiento · plan anual</b><s>USD 12</s><strong>USD 9</strong><span>el primer año</span></span>
+ <span class="cd" aria-label="Tiempo que queda del precio de lanzamiento"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span>
+</div></div>
+
+<header class="band hero ph">
+ <div class="wrap">
+  <div class="logo"><img src="img/logo-isotipo.png" alt="">Refugio Diario</div>
+  <div class="hgrid">
+   <div class="htext">
+    <p class="lab">pausa diaria de fe y calma</p>
+    <h1>Cuando tu mente no descansa, <i>vuelve a tu refugio.</i></h1>
+    <p class="lead">Una pausa de 3 a 8 minutos al día para cuidar tu bienestar emocional desde la fe, con la voz de <a href="#camila" style="color:var(--pet);font-weight:700">Camila Salazar Ramírez</a>, psicóloga cristiana.</p>
+    <div class="hprice">
+     <span class="hp1"><small>lanzamiento · plan anual</small><s>USD 12</s><b>USD 9</b></span>
+     <span class="hp1 hp2"><small>o plan mensual</small><b>desde USD 2</b></span>
+    </div>
+    <div class="ctas">
+     <a class="btn go" href="#semana">Prueba tu semana gratis</a>
+     <small>7 días gratis · precio de lanzamiento</small>
+    </div>
+   </div>
+   <div class="stage" aria-label="Pantallas de la app">
+    <div class="halo"></div>
+    <div class="phone" id="hp"><div class="scr">
+     <img class="on" src="img/02-inicio.jpg" alt="Inicio de la app">
+     <img src="img/04-paso-dia.jpg" alt="Versículo del paso del día">
+     <img src="img/13-reproductor.jpg" alt="Audio con la voz de Camila">
+    </div></div>
+    <div class="seal"><b>7</b><small>días<br>gratis</small></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band video" id="video" hidden><!-- Oculta hasta poner el enlace en VIDEO (abajo); aparece sola -->
+ <div class="wrap">
+  <div class="center"><p class="lab">dale play · 1 minuto</p>
+  <h2>¿Por qué <i>Refugio Diario?</i></h2></div>
+  <div class="vbox" id="vbox"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span><span class="vcap">Por qué tan económico · para qué la creé · qué vas a encontrar</span></div>
+ </div>
+</section>
+
+<section class="band ads ph">
+ <div class="wrap">
+  <div class="center"><p class="lab">lo que vives cada día</p>
+  <h2>¿Te identificas con <i>alguna de estas situaciones?</i></h2>
+  <p class="lead">Refugio Diario trabaja seis áreas del bienestar emocional, uniendo herramientas de la psicología con la Palabra de Dios.</p></div>
+  <div class="sel"><div class="chips" id="chips" role="tablist" aria-label="Situaciones"></div><div class="ad panel" id="ads" role="tabpanel" aria-live="polite"></div></div>
+  <div class="adcta"><a class="btn gold go" href="#semana">Empieza tu semana gratis</a></div>
+ </div>
+</section>
+
+<section class="band ess ph">
+ <div class="wrap">
+  <div class="center"><p class="lab">lo esencial</p>
+  <h2>Un refugio para tu día, <i>en tu celular</i></h2>
+  <p class="lead">No necesitas más fuerza de voluntad. Necesitas un lugar al que volver cada día. Desliza para conocerlo.</p></div>
+  <div class="slider" id="slider" tabindex="0" aria-label="Lo que trae la app"></div>
+  <div class="snav"><button type="button" id="sp" aria-label="Anterior">‹</button><span class="dots" id="sdots"></span><button type="button" id="sn" aria-label="Siguiente">›</button></div>
+  <p class="mano">Un paso pequeño, cada día, cambia tu forma de vivir.</p>
+ </div>
+</section>
+
+<section class="band cam ph" id="camila">
+ <div class="wrap cgrid">
+  <div class="photo"><img src="img/camila-recorte.png" alt="Camila Salazar Ramírez, psicóloga cristiana"></div>
+  <div class="ctext">
+   <p class="lab">la voz que te acompaña</p>
+   <h2>Camila <i>Salazar Ramírez</i></h2>
+   <p class="mano" style="margin-top:8px">Psicóloga cristiana y fundadora de Sana tu Mentte</p>
+   <p>Uno la psicología con la Palabra de Dios para que cuides tu mente y tu corazón en lo que vives cada día. En Refugio Diario te hablo yo, paso a paso.</p>
+   <div class="soc">
+    <a href="https://www.instagram.com/sanatumentte" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>Instagram</a>
+    <a href="https://www.tiktok.com/@sanatumentte" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 4.5 5 4.5"/></svg>TikTok</a>
+    <a href="https://www.youtube.com/@Sanatumentte1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5l4.5 2.5-4.5 2.5z"/></svg>YouTube</a>
+    <a href="https://sanatumentte.net/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z"/></svg>sanatumentte.net</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band offer ph" id="semana">
+ <div class="wrap">
+  <div class="center"><p class="lab">tu semana de regalo</p>
+  <h2>Vive tu primera semana <i>gratis</i></h2>
+</div>
+  <div class="week ph">
+   <div class="whead">
+    <div class="seal"><b>7</b><small>días<br>gratis</small></div>
+    <div><p class="lab">enero · un año con propósito · semana 1</p>
+    <h3>Más que metas: <i>para qué vives</i></h3>
+    <p>Esta es la semana que vives gratis, paso a paso.</p></div>
+   </div>
+   <div class="wk" id="wk"></div>
+  </div>
+  <div class="month" id="month"></div>
+ </div>
+</section>
+
+<section class="band price" id="precio">
+ <div class="wrap pgrid">
+  <div class="pframe ph">
+  <div class="gcard" id="gcard" data-plan="a">
+   <p class="gmano">elige cómo quieres empezar</p>
+   <div class="opts" role="radiogroup" aria-label="Plan">
+    <button class="opt" type="button" role="radio" aria-checked="true" data-p="a"><span class="ribbon">Lanzamiento</span><b>Anual</b><span class="op">USD 9</span><small>el primer año</small></button>
+    <button class="opt" type="button" role="radio" aria-checked="false" data-p="m"><b>Mensual</b><span class="op">desde USD 2</span><small>al mes</small></button>
+   </div>
+   <div class="grow"><p class="gamt"><sup>USD</sup><span id="gamt">9</span></p><div class="gtx"><p class="gper lz">tu primer año</p><p class="gwas lz"><s>USD 12</s> · menos de USD 1 al mes</p><p class="gper only-m">al mes</p><p class="gwas only-m">cancelas cuando quieras</p></div></div>
+   <a class="btn gbtn go" id="gcta" href="#semana">Prueba tu semana gratis</a>
+   <p class="gfine">7 días gratis en los dos planes. Cancelas cuando quieras.</p>
+  </div>
+  </div>
+  <div class="why">
+   <p class="lab">¿por qué tan económico?</p>
+   <h2>Porque esta app nació para ayudarte a <i>vivir con sentido</i></h2>
+   <p>Refugio Diario no nació para vender. Nació porque muchas personas viven cansadas, ansiosas o sin rumbo, y quieren volver a Dios y a sí mismas, pero no saben por dónde empezar.</p>
+   <p>Quiero que <b>el precio nunca sea la razón</b> para no cuidar tu mente y tu corazón. Por eso su precio normal es desde USD 2 al mes o USD 12 al año.</p>
+   <div class="founder"><b>Precio de lanzamiento</b> hasta el 7 de enero: USD 9 el primer año en el plan anual (precio normal USD 12).</div>
+   <div class="sign"><img src="img/camila-recorte.png" alt="">Camila Salazar Ramírez</div>
+  </div>
+ </div>
+</section>
+
+<section class="band faq" id="preguntas">
+ <div class="wrap">
+  <div class="center"><p class="lab">preguntas frecuentes</p>
+  <h2>Lo que <i>quizás te preguntas</i></h2></div>
+  <div class="faqs">
+   <details><summary>¿Cómo entro a Refugio Diario?</summary><p>Abres app.sanatumentte.net en tu celular o computador y escribes el mismo correo con el que te suscribiste en Hotmart. Te llega un código de 6 números para entrar, sin contraseñas, y puedes dejarla en tu pantalla de inicio como una app.</p></details>
+   <details><summary>¿Me cobran después de los 7 días gratis?</summary><p>Solo si no cancelas antes. Al terminar los 7 días, Hotmart cobra el plan que elegiste con la tarjeta que registraste: desde 2 USD al mes, según tu país, o 9 USD el primer año del plan anual con el precio de lanzamiento.</p></details>
+   <details><summary>¿Cómo cancelo?</summary><p>Cuando quieras, desde tu cuenta de Hotmart, en tus suscripciones. No se te vuelve a cobrar y sigues entrando hasta la fecha del siguiente cobro.</p></details>
+   <details><summary>¿Puedo pagar desde mi país?</summary><p>Pagas desde cualquier país con tarjeta débito o crédito. Tu banco lo convierte a tu moneda.</p></details>
+   <details><summary>¿Esto es terapia?</summary><p>No. Es un acompañamiento de fe y bienestar emocional; no reemplaza la atención profesional.</p></details>
+  </div>
+ </div>
+</section>
+
+<footer><b>Acompañamiento de fe y bienestar.</b> No es terapia ni reemplaza la atención profesional.<br>Refugio Diario · Sana tu Mentte · Para personas mayores de 18 años
+ <div class="fcont"><span>WhatsApp: <a id="fwa" href="https://wa.me/573150898447" target="_blank" rel="noopener">+573150898447</a></span><a id="fterm">Términos</a><a id="fpriv">Privacidad</a></div>
+</footer>
+
+<div class="bar"><div class="wrap">
+ <div class="bl"><small>Precio de lanzamiento<span class="lg"> · plan anual</span></small><s>USD 12</s><b id="bp">USD 9</b><em>el primer año</em></div>
+ <span class="cd bcd" aria-label="Tiempo que queda del precio de lanzamiento"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span>
+ <a class="btn gold go" href="#semana"><span class="lg">Prueba tu semana gratis</span><span class="sm">Prueba gratis</span></a>
+</div></div>
+
+<script>
+{
+// Enlaces de pago (Hotmart): cambia lo que está entre [corchetes] por el enlace real (https://...).
+const PAGO = { mes: "https://pay.hotmart.com/D108909123T?off=kfp26jlx", ano: "https://pay.hotmart.com/D108909123T?off=p7oats02&offDiscount=FUNDADORANUAL" }; // anual con precio fundador: quitar "&offDiscount=FUNDADORANUAL" el 7 ene 2027
+// Origen de la venta: si la persona llega con ?src=NOMBRE, la marca pasa a los dos enlaces de pago (mensual y anual).
+const SRC = new URLSearchParams(location.search).get('src');
+if(SRC && /^[\w-]{1,30}$/.test(SRC)) for(const k in PAGO){ if(!/^https:\/\/pay\.hotmart\.com\//.test(PAGO[k])) continue; const u = new URL(PAGO[k]); u.searchParams.set('src', SRC); PAGO[k] = u.toString(); }
+// Video: enlace de YouTube o ruta del .mp4 (por ejemplo "video/refugio.mp4").
+const VIDEO = "[ENLACE DEL VIDEO DE YOUTUBE o ruta del archivo .mp4]";
+// Pie de página: WhatsApp (solo números, con indicativo) y enlaces legales.
+const CONTACTO = { whatsapp: "573150898447", terminos: "terminos.html", privacidad: "privacidad.html" };
+const $=id=>document.getElementById(id);
+const listo=v=>!!v&&!/^\[/.test(v);
+const url=v=>listo(v)&&/^https?:\/\//.test(v);
+
+// Contacto y enlaces legales: solo se vuelven enlace cuando el dato real está puesto
+if(/^\d+$/.test(CONTACTO.whatsapp)){$('fwa').href='https://wa.me/'+CONTACTO.whatsapp;$('fwa').textContent='+'+CONTACTO.whatsapp}
+if(listo(CONTACTO.terminos))$('fterm').href=CONTACTO.terminos;
+if(listo(CONTACTO.privacidad))$('fpriv').href=CONTACTO.privacidad;
+
+// Video dentro de la página: portada con play; al tocar se reproduce ahí mismo
+if(listo(VIDEO)){
+ $('video').hidden=false;
+ const vb=$('vbox');vb.setAttribute('role','button');vb.tabIndex=0;vb.setAttribute('aria-label','Ver el video');
+ const yt=VIDEO.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+ const play=()=>{vb.classList.add('on');vb.removeAttribute('role');vb.removeAttribute('tabindex');
+  vb.innerHTML=yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0&playsinline=1" title="Por qué Refugio Diario" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+   :`<video src="${VIDEO}" controls autoplay playsinline></video>`};
+ vb.addEventListener('click',play,{once:true});vb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}});
+}
+
+const ims=[...$('hp').querySelectorAll('img')];let hi=0;
+setInterval(()=>{hi=(hi+1)%ims.length;ims.forEach((m,k)=>m.classList.toggle('on',k===hi))},3600);
+
+// Anuncios
+const ic={luna:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',paso:'<path d="M5 19h4v-4h4v-4h4V7h3"/>',sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',cor:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>'};
+ic.lazo='<circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/>';ic.ola='<path d="M3 10c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/>';ic.ruta='<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>';
+const A=[
+ ["rodillas.jpg","Ansiedad y preocupación","¿La preocupación por lo que viene <i>ocupa tu mente</i> la mayor parte del día?","luna","Herramientas para calmar la ansiedad","Ejercicios breves para volver al presente y audios guiados para soltar la preocupación."],
+ ["abrazo.jpg","Autoestima e identidad","¿Te cuesta <i>reconocer tu valor</i> y lo que ya has logrado?","cor","Tu identidad, a la luz de Dios","Reconoces tus fortalezas y registras cada día tus logros y bendiciones."],
+ ["cuando.jpg","Relaciones","¿Hay relaciones que <i>te desgastan</i> o te cuesta poner límites?","lazo","Vínculos más sanos","Herramientas para comunicarte con calma y cuidar tu corazón sin perderte a ti."],
+ ["escribe.jpg","Regulación emocional","¿Sientes que tus emociones <i>te desbordan</i> o vives en piloto automático?","ola","Pausas para regularte","Identificas lo que sientes y lo atiendes con una pausa guiada en la mañana, la tarde o la noche."],
+ ["dudas-banca.jpg","Fe en medio del proceso","¿Te cuesta <i>sostener tu fe</i> cuando atraviesas un momento difícil?","paso","Un paso diario con Dios","Un versículo para tu vida real, explicado con sencillez, que te acompaña en lo que vives."],
+ ["campo.jpg","Propósito y sentido","¿Sientes que avanzas <i>sin un rumbo claro</i> en tu vida?","ruta","Un camino con propósito","Cada mes recorres un camino de 28 pasos para vivir con más sentido, un día a la vez."]
+];
+const chips=$('chips'),panel=$('ads');
+chips.innerHTML=A.map((a,i)=>`<button class="chip" role="tab" type="button" aria-selected="${i===0}"><span>0${i+1}</span>${a[1]}</button>`).join('');
+const cb=[...chips.children];
+const showAd=i=>{cb.forEach((b,k)=>b.setAttribute('aria-selected',k===i));const a=A[i];panel.style.setProperty('--img',`url(img/${a[0]})`);
+ panel.innerHTML=`<div><span class="tag">${a[1]}</span><h3>${a[2]}</h3></div><div class="sol"><span class="coin"><svg viewBox="0 0 24 24">${ic[a[3]]}</svg></span><span><b>${a[4]}</b>${a[5]}</span></div>`};
+cb.forEach((b,i)=>b.addEventListener('click',()=>showAd(i)));showAd(0);
+
+// Carrusel de lo esencial
+const S=[
+ ["04-paso-dia.jpg","Un paso al día","Un versículo para tu vida real y un ejercicio interactivo, de 3 a 8 minutos."],
+ ["13-reproductor.jpg","La voz de Camila","Audios que unen la Palabra con herramientas de la psicología."],
+ ["05-mapa.jpg","Tu Camino del mes","28 pasos con un tema para tu vida. Avanzas a tu ritmo y nunca empiezas de cero."],
+ ["12-situacion.jpg","Cuando lo necesites","Un mensaje de Camila para los momentos difíciles del día."],
+ ["08-insignia.jpg","Premios e insignias","Cada paso te da semillas y cada semana una insignia que celebra tu avance."],
+ ["20-gracias-logros.jpg","Gracias y logros","Cada noche anotas tus bendiciones y tus logros, y ves cómo creces."]
+];
+const sl=$('slider');
+sl.innerHTML=S.map(s=>`<figure class="sl"><div class="phone"><div class="scr"><img class="on" src="img/${s[0]}" alt="" loading="lazy"></div></div><figcaption><b>${s[1]}</b>${s[2]}</figcaption></figure>`).join('');
+$('sdots').innerHTML=S.map(()=>'<i></i>').join('');
+const dots=[...$('sdots').children];
+const step=()=>sl.firstElementChild.getBoundingClientRect().width+20;
+const go=d=>sl.scrollBy({left:d*step(),behavior:'smooth'});
+$('sp').addEventListener('click',()=>go(-1));$('sn').addEventListener('click',()=>go(1));
+sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+const mark=()=>{const k=Math.round(sl.scrollLeft/step());dots.forEach((d,i)=>d.classList.toggle('on',i===k))};
+sl.addEventListener('scroll',mark,{passive:true});mark();
+
+// Temporizador del precio de lanzamiento (termina el 7 de enero de 2027, 11:59 p. m., hora de Colombia)
+const FIN=new Date('2027-01-07T23:59:59-05:00').getTime();
+const tick=()=>{let r=Math.max(0,FIN-Date.now())/1000;const v={d:Math.floor(r/86400),h:Math.floor(r%86400/3600),m:Math.floor(r%3600/60),s:Math.floor(r%60)};
+ document.querySelectorAll('[data-t]').forEach(b=>b.textContent=String(v[b.dataset.t]).padStart(2,'0'))};
+tick();setInterval(tick,1000);
+
+// Semana 1
+const D=["Más que metas: para qué vives","Meta o propósito: no son lo mismo","Lo que de verdad te importa","Contar tus días con sabiduría","Cuando los pendientes mandan","Tus valores caben en lo pequeño","Tu frase para este año"];
+$('wk').innerHTML=D.map((t,i)=>i<6?`<div class="day"><i>${i+1}</i><span><b>Día ${i+1}</b><strong>${t}</strong><em>${i===0?'+ audio de la semana':'+ premio del día'}</em></span></div>`
+ :`<div class="day last"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5-1.5-7.5"/></svg></i><span><b>Día 7</b><strong>${t}</strong><em>+ tu primera insignia</em></span></div>`).join('');
+
+// Las 4 semanas de enero
+const M=[["semana-1.jpg","Más que metas: para qué vives"],["semana-2.jpg","Lo que Dios ya puso en tus manos"],["semana-3.jpg","No menosprecies los pasos pequeños"],["semana-4.jpg","Cuando el camino cambia de rumbo"]];
+$('month').innerHTML=M.map((w,i)=>`<div class="wkc" style="--img:url(img/${w[0]})">${i===0?'<span class="free">Gratis</span>':''}<small>Semana ${i+1}</small><b>${w[1]}</b></div>`).join('');
+
+// Planes: anual (lanzamiento) o mensual
+const gc=$('gcard'),ops=[...gc.querySelectorAll('.opt')];
+ops.forEach(o=>o.addEventListener('click',()=>{const p=o.dataset.p;gc.dataset.plan=p;ops.forEach(x=>x.setAttribute('aria-checked',x===o));
+ $('gamt').textContent=p==='a'?'9':'2';const u=p==='a'?PAGO.ano:PAGO.mes;$('gcta').href=url(u)?u:'#semana'}));
+// Todos los botones de pago llevan al plan anual (misma pestaña); el de la tarjeta sigue el plan elegido
+if(url(PAGO.ano))document.querySelectorAll('a.go').forEach(a=>{a.href=PAGO.ano;a.removeAttribute('target')});
+// Píxel: InitiateCheckout al tocar un botón de pago
+document.querySelectorAll('a.go').forEach(a=>a.addEventListener('click',()=>{
+ if(!window.fbq||!/^https?:/.test(a.getAttribute('href')))return;
+ const m=a.id==='gcta'&&gc.dataset.plan==='m';
+ fbq('track','InitiateCheckout',{value:m?2:(Date.now()<=FIN?9:12),currency:'USD',content_name:m?'Plan mensual':'Plan anual'});
+}));
+}
+</script>
+</body>
+</html>

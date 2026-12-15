@@ -166,6 +166,18 @@ details.guia p{margin:8px 0 0}
 footer{text-align:center;padding:16px 16px 40px;color:#93a1a4;font-size:.78rem}
 footer svg{width:22px;height:22px}
 #guardado{position:fixed;right:12px;top:10px;z-index:90;font:700 .78rem Nunito;color:var(--verde)}
+/* 🖥️ Vista para compartir pantalla */
+#portada{display:none}
+.mostrar .guia,.mostrar .interruptor,.mostrar #compartir,.mostrar #guardado,.mostrar #demo,.mostrar #sesBuscar{display:none!important}
+.mostrar .wrap{max-width:1040px}.mostrar header h1{font-size:2.9rem}.mostrar header p{font-size:2rem}
+.mostrar .llegaron{font-size:2.1rem}.mostrar .sobre .nom{font-size:1.8rem}.mostrar .sobre .nom small{font-size:.76rem}.mostrar #sesAyuda{font-size:1.05rem;color:#5b6d72}
+.mostrar .sobres{gap:34px 28px}.mostrar .sobre .sello{width:46px;height:46px;margin:-25px 0 0 -23px}
+.mostrar .abierta{max-width:860px;padding:38px 44px 34px}.mostrar .abierta .de{font-size:2.4rem}.mostrar .abierta h3{font-size:.95rem;margin-top:22px}
+.mostrar .abierta .txt{font-size:2rem;line-height:46px;background-size:100% 46px;--r:35px}
+.mostrar .polaroid{max-width:400px}.mostrar .polaroid span{font-size:1.45rem}
+.mostrar.tapado #v-ses{display:none}.mostrar.tapado #portada{display:block;text-align:center;padding:26px 0}
+#portada .sobre{width:250px;margin:0 auto 26px;cursor:default}#portada p{font-size:1.15rem;max-width:520px;margin:0 auto 20px;color:#4c5f64}
+@media (max-width:640px){.mostrar .abierta{padding:30px 20px 24px}.mostrar .abierta .txt{font-size:1.6rem;line-height:38px;background-size:100% 38px;--r:29px}.mostrar .sobre .nom{font-size:1.35rem}}
 /* Computador: ocupa la pantalla, más ancho y letra un poco más grande */
 @media (min-width:1024px){.wrap{max-width:780px}body{font-size:17px}.sobres{grid-template-columns:repeat(3,1fr)}header h1{font-size:2.5rem}}
 </style>
@@ -263,6 +275,13 @@ footer svg{width:22px;height:22px}
   </div>
 </section>
 
+<!-- ========== 🖥️ Portada para compartir pantalla (.pm) ========== -->
+<section id="portada">
+  <div class="sobre sellado"><div class="fondo-s"></div><div class="papel"></div><div class="frente"></div><div class="tapa"></div><svg class="sello" style="color:#165a6c"><use href="#sello"/></svg></div>
+  <p>Personas que te quieren escribieron unas palabras para ti. Hoy las abrimos juntos, a tu ritmo.</p>
+  <button class="btn" id="portadaIr" disabled>Buscando tus cartas…</button>
+</section>
+
 <!-- ========== EN SESIÓN (.p) ========== -->
 <section class="vista" id="v-ses">
   <p class="llegaron" style="margin-top:16px" id="sesCuantas"></p>
@@ -358,7 +377,10 @@ const FAM=H.match(/^c\.([0-9a-f]{16})\.([A-Za-z0-9_-]{43})(?:\.([A-Za-z0-9_-]*))
 /* 👁 Vista previa desde la app con el token (#vt.TOKEN.estado): solo lectura, pero busca las cartas nuevas del buzón */
 const VT=H.match(/^vt\.([A-Za-z0-9]{4,16})(?:\.([A-Za-z0-9_-]*))?$/);
 const VISTA=!!VT||/^vista/i.test(H);
-const ENL=VT?[H,'vista','',VT[2]||'x']:FAM?[]:(H.match(/^([A-Za-z0-9]{4,16})(?:\.(\d{8,15})?)?(?:\.([A-Za-z0-9_-]*))?(\.p)?$/)||[]);
+const ENL=VT?[H,'vista','',VT[2]||'x']:FAM?[]:(H.match(/^([A-Za-z0-9]{4,16})(?:\.(\d{8,15})?)?(?:\.([A-Za-z0-9_-]*))?(\.pm?)?$/)||[]);
+/* 🖥️ Vista para compartir pantalla (….pm): solo portada, sobres y cartas. Sin guía, ajustes ni cartas ocultas */
+const MOSTRAR=/\.pm$/.test(H)||/^vistamostrar/.test(H);
+if(MOSTRAR) document.body.classList.add('mostrar');
 const TOKEN=VT?VT[1]:(VISTA||FAM)?'':(ENL[1]||''), EN_SESION=!!ENL[4];
 const MI_WA=ENL[2]||'573150898447';
 const MODO=FAM?'fam':VISTA?'vista':TOKEN?(EN_SESION?'ses':'pac'):(H?'err':'vista');
@@ -505,12 +527,13 @@ function sobreHtml(c,i,modo){ const T=tono(i), abierta=!!estado.abiertas[c.id], 
     (sellado?'<div class="nom" style="font-size:1.2rem">🔒</div>':'<div class="nom">'+esc(c.de)+(c.rel?'<small>'+esc(c.rel)+'</small>':'')+'</div>')+'</div>'; }
 function listaCartas(){ return (VISTA&&!VISTA_REAL)?EJEMPLO:estado.cartas; }
 function pintarSobres(){
-  const L=listaCartas();
+  const L=listaCartas(), M=MOSTRAR?L.filter(c=>!estado.ocultas[c.id]):L;   // al compartir pantalla, las ocultas no existen
   /* En sesión */
-  const n=L.length, cargando=buscando&&!n;
+  const n=M.length, cargando=buscando&&!n;
   $('sesCuantas').textContent=cargando?'Buscando cartas…':n?(n===1?'1 carta llegó con cariño 💌':n+' cartas llegaron con cariño 💌'):'Aún no ha llegado ninguna carta';
-  $('sesAyuda').textContent=n?'Toca un sobre para abrirlo. Él elige el orden.':(errorRed?'⚠️ No pude revisar el buzón. Revisa la conexión y toca «Buscar cartas nuevas».':'Cuando alguien escriba, su sobre aparecerá aquí.');
-  $('sesSobres').innerHTML=L.map((c,i)=>sobreHtml(c,i,'ses')).join('');
+  $('sesAyuda').textContent=n?(MOSTRAR?'Elige el sobre que quieras abrir primero.':'Toca un sobre para abrirlo. Él elige el orden.'):(errorRed?'⚠️ No pude revisar el buzón. Revisa la conexión y toca «Buscar cartas nuevas».':'Cuando alguien escriba, su sobre aparecerá aquí.');
+  $('sesSobres').innerHTML=M.map(c=>sobreHtml(c,L.indexOf(c),'ses')).join('');
+  if(MOSTRAR){ const b=$('portadaIr'); b.disabled=buscando; b.textContent=buscando?'Buscando tus cartas…':n?'Ver mis cartas':'Volver a buscar'; }
   /* Paciente: solo las no ocultas */
   const V=L.filter(c=>!estado.ocultas[c.id]), ab=V.filter(c=>estado.abiertas[c.id]).length;
   $('pacSobres').innerHTML=V.length
@@ -532,7 +555,7 @@ function verCarta(id,modo){
     h('💛','Lo que representas en mi vida')+'<p class="txt">'+esc(c.q1)+'</p>'+
     h('✨','Lo que más valoro de cómo eres')+'<p class="txt">'+esc(c.q3)+'</p>'+
     (c.q2?h('🌄','Un momento bonito juntos')+'<p class="txt">'+esc(c.q2)+'</p>':'')+
-    (modo==='ses'?'<div class="conversar"><b>🧭 Para conversar</b><p>💭 ¿Qué sentiste al leerla? ¿En qué parte del cuerpo?</p><p>🗯 ¿Qué pensamiento apareció?</p><p>🪞 ¿Qué dice de quién eres, más allá de lo que haces?</p></div>'
+    (modo==='ses'&&!MOSTRAR?'<div class="conversar"><b>🧭 Para conversar</b><p>💭 ¿Qué sentiste al leerla? ¿En qué parte del cuerpo?</p><p>🗯 ¿Qué pensamiento apareció?</p><p>🪞 ¿Qué dice de quién eres, más allá de lo que haces?</p></div>'
       +'<div class="solo-yo"><button class="btn ligero chico" id="ocultarCarta">'+(estado.ocultas[c.id]?'👁 Mostrársela a él':'🙈 No mostrársela')+'</button></div>':'');
   $('velo').classList.add('on');
   if(modo==='ses'&&!$('sesPrever').checked&&!estado.abiertas[c.id]&&!VISTA){ estado.abiertas[c.id]=hoyISO(); guardar(); }
@@ -625,10 +648,13 @@ function iniciarSesion(){
   $('sesBuscar').onclick=()=>{ if(!VISTA||VT) traerCartas(); };
 }
 iniciarPaciente(); iniciarSesion();
+/* Si está abierta en dos ventanas (la mía y la que comparto), lo de una llega a la otra: abiertas y ocultas */
+window.addEventListener('storage',e=>{ if(VISTA||FAM||e.key!==KEY||!e.newValue) return; try{ const o=JSON.parse(e.newValue); if((+o._t||0)>(+estado._t||0)){ estado=Object.assign(base(),o); pintarSobres(); } }catch(_){} });
+if(MOSTRAR){ document.body.classList.add('tapado'); $('portadaIr').onclick=()=>{ if(listaCartas().some(c=>!estado.ocultas[c.id])){ document.body.classList.remove('tapado'); window.scrollTo(0,0); } else if(!VISTA) traerCartas(); }; }
 if(MODO==='fam'){ mostrar('fam'); iniciarFamiliar(false); }
 else if(MODO==='err') mostrar('err');
 else if(MODO==='vista'){
-  if(VISTA_REAL){ mostrar('ses'); pintarSobres(); if(TOKEN) traerCartas(); }
+  if(VISTA_REAL||MOSTRAR){ mostrar('ses'); pintarSobres(); if(TOKEN) traerCartas(); }
   else{ $('demo').classList.add('on'); iniciarFamiliar(true); mostrar('fam'); pintarSobres();
     $('demo').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; document.querySelectorAll('#demo button').forEach(x=>x.classList.toggle('on',x===b)); mostrar(b.dataset.v); pintarSobres(); }; }
 }

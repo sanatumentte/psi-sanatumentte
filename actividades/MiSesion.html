@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Mi sesión · Sana tu Mentte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#f5e8da;color:#4a6566;font:500 16px/1.55 Quicksand,'Trebuchet MS',sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 14px}
+main{width:100%;max-width:460px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 8px 30px rgba(22,90,108,.12);text-align:center}
+.cab{background:#e7decf;padding:24px 20px 16px}.cab img{width:140px;height:auto;display:block;margin:auto}
+.tira{height:6px;background:linear-gradient(90deg,#81a9a7,#dabb81,#c9987c)}
+.cu{padding:28px 26px 30px}
+.sello{width:84px;height:84px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;background:#e9f1f0}
+.sello svg{width:44px;height:44px;fill:none;stroke:#047578;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.sello.esp svg{animation:g 1.1s linear infinite}@keyframes g{to{transform:rotate(360deg)}}
+.sello.no{background:#fbeede}.sello.no svg{stroke:#b0762a}
+h1{font:500 27px/1.25 Fraunces,Georgia,serif;color:#165a6c;margin:0 0 8px}
+p{margin:0 0 6px}
+.cita{background:#f5e8da;border-left:6px solid #dabb81;border-radius:16px;padding:14px 18px;margin:20px 0;text-align:left;color:#165a6c;font-weight:700;font-size:17px}
+.cita small{display:block;font-weight:500;font-size:13px;color:#5f7f80}
+.b{display:block;width:100%;border:2px solid #81a9a7;background:#fff;color:#165a6c;border-radius:999px;padding:13px 16px;font:700 16px Quicksand,sans-serif;text-decoration:none;margin-top:10px;cursor:pointer}
+.b.pr{background:#047578;border-color:#047578;color:#fff}
+.firma{font:500 17px Fraunces,Georgia,serif;color:#165a6c;margin:22px 0 0}
+[hidden]{display:none!important}
+</style></head><body><main>
+<div class="cab"><img src="/img/logo.png" alt="Sana tu Mentte"></div><div class="tira"></div>
+<div class="cu" aria-live="polite">
+  <div class="sello esp" id="sello"></div>
+  <h1 id="tit">Un momento…</h1><p id="sub"></p>
+  <div class="cita" id="cita" hidden></div>
+  <a class="b pr" id="b1" hidden></a><a class="b" id="b2" hidden></a>
+  <p class="firma" id="firma" hidden>Con cariño, tu psicóloga Camila</p>
+</div></main>
+<script>
+/* Enlace del correo: #c|r . id . inicio(ms) . link de Koalendar (opcional, codificado)
+   c = confirma · r = quiere reprogramar. Al buzón solo llega: id de la cita, hora del clic y c/r. Sin nombres. */
+(function(){
+  var BUZON='https://script.google.com/macros/s/AKfycbxSe9W1iauLBNlA7BZIOuLlm8vrZOjEmAVPY16sx1YMiu_RtFT4UVVLVzufufBURMFE/exec', WA='573150898447';
+  var $=function(i){return document.getElementById(i)};
+  var IC={esp:'<path d="M24 6a18 18 0 1 1-18 18"/>',ok:'<path d="M11 25l9 9 18-20"/>',no:'<path d="M24 11v16M24 36v.5"/>',cal:'<path d="M8 13h32v27H8zM8 21h32M16 7v8M32 7v8"/>'};
+  function pinta(c,ic,t,s){ $('sello').className='sello '+c; $('sello').innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true">'+IC[ic]+'</svg>'; $('tit').textContent=t; $('sub').textContent=s||''; }
+  function boton(id,t,href,fn){ var b=$(id); b.hidden=false; b.textContent=t; if(href) b.href=href; else b.removeAttribute('href'); b.onclick=fn||null; }
+  pinta('esp','esp','Un momento…','');
+  var m=location.hash.slice(1).match(/^([cr])\.([0-9a-f]{32})\.(\d{12,14})(?:\.(.+))?$/), vista=/^#vista/.test(location.hash);
+  if(vista) m=[0,'c','0',String(Date.now()+864e5),''];
+  var otro='https://wa.me/'+WA+'?text=';
+  if(!m){ pinta('no','no','Este enlace está incompleto','Ábrelo de nuevo desde el correo, o escríbeme y lo confirmamos.'); boton('b1','Escribirle a Camila',otro+encodeURIComponent('Hola Camila, quiero confirmar mi sesión.')); return; }
+  var d=new Date(+m[3]), f=function(o){ o.timeZone='America/Bogota'; return d.toLocaleString('es-CO',o); };
+  var dia=f({weekday:'long',day:'numeric',month:'long'}).replace(',',''), hora=f({hour:'numeric',minute:'2-digit',hour12:true});
+  $('cita').innerHTML='<span></span><small></small>'; $('cita').firstChild.textContent=dia.charAt(0).toUpperCase()+dia.slice(1)+' · '+hora; $('cita').lastChild.textContent='Hora Colombia'; $('cita').hidden=false;
+  /* solo se acepta el enlace de Koalendar; cualquier otro se ignora */
+  var koa=''; try{ var u=new URL(decodeURIComponent(m[4]||'')); if(u.protocol==='https:'&&/(^|\.)koalendar\.com$/.test(u.hostname)) koa=u.href; }catch(e){}
+  var waRep=otro+encodeURIComponent('Hola Camila, necesito reprogramar mi sesión del '+dia+' a las '+hora+'.'), rep=koa||waRep;
+  if(+m[3]<Date.now()){ pinta('no','cal','Esta sesión ya pasó','Si quieres un nuevo espacio, escríbeme.'); boton('b1','Escribirle a Camila',otro+encodeURIComponent('Hola Camila, quiero agendar una nueva sesión.')); return; }
+  function avisar(e){
+    if(vista) return Promise.resolve();
+    var t=Date.now(), ver=function(){ return fetch(BUZON+'?id='+m[2],{cache:'no-store'}).then(function(r){return r.json()}).then(function(r){ if(!(r&&+r.t>=t-1000)) throw 0; }); };
+    return fetch(BUZON,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:m[2],t:t,app:'SBC1.'+m[2]+'.'+t+'.'+e,eq:e})})
+      .then(function(r){return r.json()}).then(function(r){ if(!r||!r.ok) throw 0; }).catch(ver);
+  }
+  function irRep(ev){ if(ev) ev.preventDefault();
+    $('b1').hidden=$('b2').hidden=$('firma').hidden=true; pinta('','cal','Busquemos otro horario','Te llevo a elegir el nuevo día…');
+    var ido=false, ir=function(){ if(!ido){ ido=true; boton('b1',koa?'Elegir otro horario':'Escribirle a Camila',rep); if(!vista) location.href=rep; } };
+    avisar('r').then(ir,ir); setTimeout(ir,5000); }
+  function confirmar(){
+    $('b1').hidden=$('b2').hidden=true; pinta('esp','esp','Confirmando tu sesión…','');
+    avisar('c').then(function(){ pinta('','ok','Tu sesión ya está confirmada','Gracias por avisarme. Te espero en nuestro espacio.'); $('firma').hidden=false; boton('b2','Necesito reprogramar',rep,irRep); },
+      function(){ pinta('no','no','No se pudo confirmar','Parece que falló la conexión. Inténtalo otra vez o avísame por WhatsApp.');
+        boton('b1','Intentar de nuevo','',confirmar); boton('b2','Confirmar por WhatsApp',otro+encodeURIComponent('Hola Camila, confirmo mi sesión del '+dia+' a las '+hora+'. ¡Gracias!')); });
+  }
+  if(m[1]==='r') irRep(); else confirmar();
+})();
+</script></body></html>

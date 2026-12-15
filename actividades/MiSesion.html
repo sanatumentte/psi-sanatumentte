@@ -17,7 +17,7 @@ main{width:100%;max-width:460px;background:#fff;border-radius:24px;overflow:hidd
 h1{font:500 27px/1.25 Fraunces,Georgia,serif;color:#165a6c;margin:0 0 8px}
 p{margin:0 0 6px}
 .cita{background:#f5e8da;border-left:6px solid #dabb81;border-radius:16px;padding:14px 18px;margin:20px 0;text-align:left;color:#165a6c;font-weight:700;font-size:17px}
-.cita small{display:block;font-weight:500;font-size:13px;color:#5f7f80}
+.cita small{display:block;font-weight:700;font-size:15px;color:#5f7f80}
 .b{display:block;width:100%;border:2px solid #81a9a7;background:#fff;color:#165a6c;border-radius:999px;padding:13px 16px;font:700 16px Quicksand,sans-serif;text-decoration:none;margin-top:10px;cursor:pointer}
 .b.pr{background:#047578;border-color:#047578;color:#fff}
 .firma{font:500 17px Fraunces,Georgia,serif;color:#165a6c;margin:22px 0 0}
@@ -47,7 +47,7 @@ p{margin:0 0 6px}
   if(!m){ pinta('no','no','Este enlace está incompleto','Ábrelo de nuevo desde el correo, o escríbeme y lo confirmamos.'); boton('b1','Escribirle a Camila',otro+encodeURIComponent('Hola Camila, quiero confirmar mi sesión.')); return; }
   var d=new Date(+m[3]), f=function(o){ o.timeZone='America/Bogota'; return d.toLocaleString('es-CO',o); };
   var dia=f({weekday:'long',day:'numeric',month:'long'}).replace(',',''), hora=f({hour:'numeric',minute:'2-digit',hour12:true});
-  $('cita').innerHTML='<span></span><small></small>'; $('cita').firstChild.textContent=dia.charAt(0).toUpperCase()+dia.slice(1)+' · '+hora; $('cita').lastChild.textContent='Hora Colombia'; $('cita').hidden=false;
+  $('cita').innerHTML='<span></span><small></small>'; $('cita').firstChild.textContent=dia.charAt(0).toUpperCase()+dia.slice(1); $('cita').lastChild.textContent=hora+' · hora Colombia'; $('cita').hidden=false;
   /* solo se acepta el enlace de Koalendar; cualquier otro se ignora */
   var koa=''; try{ var u=new URL(decodeURIComponent(m[4]||'')); if(u.protocol==='https:'&&/(^|\.)koalendar\.com$/.test(u.hostname)) koa=u.href; }catch(e){}
   var waRep=otro+encodeURIComponent('Hola Camila, necesito reprogramar mi sesión del '+dia+' a las '+hora+'.'), rep=koa||waRep;

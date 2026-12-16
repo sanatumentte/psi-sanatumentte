@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700;800&family=Shadows+Into+Light+Two&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700;800&family=Shadows+Into+Light+Two&family=Fredoka:wght@500;600&family=Quicksand:wght@600;700&family=Dancing+Script:wght@600&family=Lora:ital,wght@1,500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: cálida y cercana, pocas palabras: primero lo que la persona siente, luego la salida.
    IDEA: anuncios que nombran el dolor; un refugio al que volver; el precio como gesto de servicio.
@@ -245,25 +245,6 @@ h1{font-size:clamp(36px,5vw,58px);line-height:1.05;color:var(--ink)}
 .founder{margin-top:18px;padding:16px 18px;border-radius:18px;background:var(--bg);border:1.5px dashed var(--acento);font-size:15px}
 .founder b{color:var(--terra)}
 
-/* regalo */
-.gift{--img:url(img/regalo-cofre.jpg);--veil:linear-gradient(rgba(12,38,56,.78),rgba(18,63,75,.9));color:#EFE3D3}
-.giftg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.gimg{border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.8),0 0 0 3px var(--oro)}
-.gimg img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.gift h2{color:#fff}.gift h2 i{color:var(--oro)}.gift .lab{color:var(--oro)}.gift .lead{color:#E3D6C6}
-.gsteps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
-.gsteps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center;background:rgba(255,253,247,.96);color:var(--ink);border-radius:18px;padding:13px 16px;font-size:15px;line-height:1.4}
-.gsteps .coin{font:600 18px "Playfair Display",serif;color:#5e4520}
-.gsteps b{display:block;color:var(--pet);font-size:16px}
-.gbuy{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:24px}
-.gbuy p{margin:0;line-height:1.3;font-size:14px}.gbuy s{color:#BFD3D1;font-size:17px;margin-right:8px}
-.gbuy strong{font:700 46px/1.1 "Playfair Display",serif;color:var(--oro);white-space:nowrap}
-.gbuy .btn{font-size:17px}
-.paraotro{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;color:var(--terra);font-weight:700;font-size:15px}
-.paraotro svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:900px){.giftg{grid-template-columns:minmax(0,1fr)}.gimg{width:min(340px,100%);margin:0 auto}}
-@media(max-width:600px){.gbuy .btn{width:100%}}
-
 /* preguntas frecuentes */
 .faq h2{color:var(--ink)}
 .faqs{max-width:760px;margin:30px auto 0;display:grid;gap:12px}
@@ -316,21 +297,171 @@ footer b{color:var(--menu)}
  .bar .btn{padding:0 16px;font-size:14px}.bar .lg{display:none}.bar .sm{display:inline}.bar .bcd{display:none}.bar .bl b{font-size:26px}.bar em{display:none}.bar .bl{flex:1}.bar small{font-size:10px}
  .wkc b{font-size:16px}
 }
+
+/* regalo */
+.hgift{display:inline-flex;align-items:center;min-height:48px;margin-top:14px;padding:0 20px;border-radius:14px;background:var(--sup);border:2px solid var(--oro);color:var(--pet);font-weight:700;text-decoration:none;box-shadow:var(--sh)}
+.gift{--img:url(img/regalo-cumbre.jpg);--veil:linear-gradient(rgba(12,30,52,.8),rgba(12,30,52,.9));color:#EFE3D3}
+.gift h2{color:#fff}.gift h2 i,.gift .lab{color:var(--oro)}.gift .lead{color:#EFE3D3}
+.gfg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center;max-width:1080px;margin:0 auto}
+.gpics{position:relative;display:flex;justify-content:center;align-items:center;padding:14px 0}
+.gpics img{border-radius:18px;box-shadow:0 30px 50px -18px rgba(0,0,0,.8),0 0 0 2px var(--oro)}
+.gpics .c1{width:56%;transform:rotate(-5deg)}.gpics .c2{width:37%;margin-left:-8%;transform:rotate(5deg) translateY(16px)}
+.gsteps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
+.gsteps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.gsteps i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font:normal 600 19px "Playfair Display",serif;color:#5e4520;background:radial-gradient(circle at 35% 30%,#fff3d4,#DABB81 55%,#a8834a)}
+.gsteps b{display:block;color:#fff;font-size:17px}.gsteps span span{font-size:15px;color:#E3D6C6}
+.gpay{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
+.gpay p{margin:0;line-height:1.3;font-size:14px}.gpay p b{display:block;font:700 36px/1.1 "Playfair Display",serif;color:var(--oro)}
+.wk.dic{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:46px}.wk.dic::before{display:none}
+.after{text-align:center;margin:30px auto 0;max-width:34em;font-weight:700;color:var(--pet);background:var(--sup);border-radius:16px;padding:12px 18px}
+@media(max-width:900px){.gfg{grid-template-columns:minmax(0,1fr)}.wk.dic{grid-template-columns:minmax(0,1fr);row-gap:14px}}
+@media(max-width:600px){.gpay .btn{width:100%}.hgift{justify-content:center;width:100%}}
+
+/* ===== Navidad: la experiencia del juego ===== */
+.nav .solo-normal,.normal .solo-nav{display:none!important}
+.jg{font-family:Quicksand,Montserrat,sans-serif;font-weight:600}
+.jg h2{font-family:Fredoka,Montserrat,sans-serif;font-weight:600;line-height:1.1}
+.nhero{position:relative;isolation:isolate;overflow:hidden;color:#FFFDF7;padding:22px max(5vw,20px) 0;background:linear-gradient(180deg,rgba(9,24,52,.72),rgba(9,24,52,.28) 48%,rgba(20,18,40,.05) 70%,rgba(12,22,40,.8)),url(img/regalo-cumbre.jpg) center 62%/cover}
+.nhero .logo{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6);margin-bottom:18px;font-size:clamp(24px,3vw,34px)}
+.nhero .logo img{width:46px;background:#FFFDF7;border-radius:50%;padding:5px}
+.ngrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(16px,4vw,56px);align-items:center}
+.nhero h1{color:#fff;font-size:clamp(38px,5.4vw,66px);text-shadow:0 3px 20px rgba(5,15,40,.7)}.nhero h1 i{color:#FFE1A0}
+.nhero .lead{color:#fff;font-size:clamp(18px,1.8vw,21px);text-shadow:0 2px 12px rgba(5,15,40,.8)}
+.nbtn{display:grid;gap:12px;margin-top:24px;max-width:430px}
+.nbtn .btn{min-height:60px;font-size:18px;text-align:center}.nbtn .claro{background:#FFFDF7;color:var(--pet)}
+.nmes{margin:0;background:rgba(9,24,52,.72);border-radius:14px;padding:10px 16px;font-size:15px;text-align:center;color:#fff}.nmes b{color:#FFE1A0}
+.fila{display:flex;justify-content:center;align-items:flex-end;gap:clamp(2px,2vw,26px);margin:8px auto 0;max-width:860px;padding-bottom:14px}
+.fila img{width:clamp(58px,10vw,112px);height:auto;animation:brinca 2.6s ease-in-out infinite;filter:drop-shadow(0 10px 8px rgba(0,0,0,.4))}
+.fila img:nth-child(2){animation-delay:-.5s}.fila img:nth-child(3){animation-delay:-1.1s}.fila img:nth-child(4){animation-delay:-1.6s}.fila img:nth-child(5){animation-delay:-2.1s}
+@keyframes brinca{0%,60%,100%{transform:none}75%{transform:translateY(-16px) rotate(3deg)}88%{transform:translateY(0) scaleY(.96)}}
+@keyframes flota{50%{transform:translateY(-10px)}}
+.chispa{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.chispa i{position:absolute;bottom:-12px;border-radius:50%;background:radial-gradient(#FFF3C4,#E9B949 55%,transparent 72%);animation:polvo linear infinite}
+@keyframes polvo{0%{transform:none;opacity:0}15%,75%{opacity:.9}100%{transform:translate(24px,-900px);opacity:0}}
+/* cofre */
+.caja{position:relative;width:min(100%,400px);aspect-ratio:836/727;perspective:900px;margin:0 auto;animation:flota 4.5s ease-in-out infinite;border:0;background:none;padding:0;display:block;cursor:pointer}
+.caja img{display:block;width:100%}
+.aura{position:absolute;inset:-30% -18%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,220,130,.95),rgba(255,206,100,.35) 55%,rgba(255,206,100,0));opacity:.5}
+.rayos{position:absolute;left:50%;top:40%;width:260%;aspect-ratio:1;translate:-50% -50%;opacity:0;transform:scale(.3);transition:opacity .9s,transform 1.4s ease-out;pointer-events:none;background:repeating-conic-gradient(from 4deg,rgba(255,232,160,.5) 0 5deg,rgba(255,232,160,0) 9deg 17deg,rgba(255,232,160,.28) 21deg 23deg,rgba(255,232,160,0) 27deg 30deg);-webkit-mask:radial-gradient(closest-side,#000 10%,transparent 92%);mask:radial-gradient(closest-side,#000 10%,transparent 92%)}
+.tapa,.forro{position:absolute;left:0;top:0;width:100%;height:41.4%;transform-origin:50% 100%;backface-visibility:hidden}
+.tapa{transition:transform .5s ease-in}
+.forro{left:4.5%;width:91%;border:7px solid #D9A63A;background:radial-gradient(90% 120% at 50% 100%,#FFF3C4,#F3C558 45%,#A86C1C);transform:rotateX(90deg);transition:transform .55s .45s cubic-bezier(.2,1.5,.5,1)}
+.base{position:absolute;left:0;bottom:0;z-index:3}
+.hue{position:absolute;z-index:4;left:21.5%;right:21.5%;bottom:30.5%;display:flex;justify-content:space-between}
+.hue span{width:25%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;transform:scale(0);transition:transform .5s cubic-bezier(.2,1.6,.5,1)}
+.ins{background:radial-gradient(circle at 35% 28%,#FFE9A6,#F0BE4C 55%,#C98F22);color:#5B3A0C;box-shadow:0 0 14px rgba(255,214,110,.8)}
+.ins svg{width:58%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.telw{position:absolute;z-index:2;left:28%;width:44%;bottom:54%;height:92%;overflow:hidden;border-radius:24px 24px 0 0}
+.tele{display:block;height:125%;border-radius:24px;border:6px solid #123F4B;overflow:hidden;transform:translateY(82%);opacity:0;transition:transform 1.5s 1.1s cubic-bezier(.2,.9,.3,1),opacity .2s 1s}
+.abierto .caja{animation:none}.abierto .aura{opacity:1}.abierto .rayos{opacity:.7;transform:none}.abierto .tapa{transform:rotateX(90deg)}.abierto .forro{transform:rotateX(-16deg)}
+.abierto .tele{transform:none;opacity:1}.abierto .hue span{transform:none}
+/* el camino: elegir personaje y 3 lugares */
+.camino{background:linear-gradient(rgba(255,250,238,.86),rgba(255,250,238,.7)),url(img/j-valle.jpg) center/cover;color:#3B3A22}
+.camino h2{color:#2F3A1C}.camino .lead{color:#4D4C36}.camino .lab,.lee .lab{color:#8A4A2E}
+.elige{display:flex;justify-content:center;gap:clamp(4px,1.5vw,14px);margin:24px auto 0;padding:10px;max-width:560px;background:rgba(255,255,255,.88);border-radius:26px;box-shadow:0 12px 26px rgba(50,50,20,.2)}
+.elige button{flex:1;border:3px solid transparent;border-radius:20px;background:none;padding:6px 2px;cursor:pointer;min-height:84px}.elige img{height:74px;margin:0 auto;object-fit:contain}
+.elige button[aria-pressed=true]{background:#FFF0C2;border-color:#EDBB4A}
+.niv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.lugar{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;min-height:520px;padding:16px;display:flex;flex-direction:column;align-items:center;background:var(--f) center bottom/cover;box-shadow:0 22px 40px -16px rgba(40,40,20,.55),0 0 0 4px #FFFDF7;text-align:center}
+.lugar .tit{background:rgba(255,255,255,.93);border-radius:18px;padding:10px 18px;width:100%}.lugar .tit b{display:block;font:600 21px/1.2 Fredoka,sans-serif;color:#2E2E1E}.lugar .tit small{font-size:15px;color:#5B5A45}
+.lugar .msj{position:relative;margin-top:50px;background:#fff;border-radius:22px;padding:28px 18px 18px;width:100%;box-shadow:0 14px 30px rgba(40,35,10,.28);font:600 19px/1.35 Quicksand,sans-serif;color:#33321F;opacity:0;transform:scale(.85);transition:.35s}
+.lugar .msj img{position:absolute;left:50%;top:-44px;width:54px;margin-left:-27px}
+.lugar.ya .msj{opacity:1;transform:none}
+.lugar .per{position:absolute;left:12%;bottom:22px;height:128px;width:auto;filter:drop-shadow(0 8px 6px rgba(0,0,0,.35));transition:left .8s ease}
+.lugar.ya .per{left:42%;animation:salta .8s}
+@keyframes salta{50%{transform:translateY(-70px)}}
+.dest{position:absolute;right:14%;bottom:66px;width:74px;height:74px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle,#FFFBE2 10%,#FFD75E 42%,rgba(255,200,70,.3) 66%,transparent 72%);animation:late2 1.5s ease-in-out infinite}
+.dest::after{content:"Toca aquí";position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#3B3A22;border-radius:12px;padding:4px 10px;font:700 13px Quicksand,sans-serif}
+@keyframes late2{50%{transform:scale(1.14)}}
+.lugar.ya .dest{display:none}
+.lugar>.ins{position:absolute;right:16px;bottom:18px;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;transform:scale(0);transition:transform .5s .5s cubic-bezier(.2,1.6,.5,1)}.lugar.ya>.ins{transform:none}
+/* cofre que se abre */
+.abrir{background:linear-gradient(rgba(12,20,48,.62),rgba(12,20,48,.35) 60%,rgba(12,20,48,.75)),url(img/regalo-cumbre.jpg) center/cover;color:#fff;overflow:hidden}
+.abrir h2{color:#fff}.abrir .lab{color:#FFE1A0}.abrir .lead{color:#fff}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center;max-width:1080px;margin:0 auto}
+.dos>*{position:relative;z-index:2}.dos>.escena{z-index:1}
+.abrir .escena{padding:clamp(180px,20vw,220px) 0 10px}
+.amarillo{background:#EFB93F;color:#3B2A08}.amarillo:hover{background:#f6c95c}
+.abrir .btn{margin-top:22px}
+/* carta */
+.lee{background:linear-gradient(rgba(255,250,240,.88),rgba(255,250,240,.6)),url(img/j-rio.jpg) center/cover}
+.sobre{--w:min(82vw,380px);position:relative;display:block;width:var(--w);height:calc(var(--w)*.66);margin:0 auto;padding:0;border:0;border-radius:12px;background:#165A6C;cursor:pointer;box-shadow:0 24px 36px rgba(20,50,55,.4);overflow:hidden}
+.sobre svg{position:absolute;inset:0;width:100%;height:100%}
+.sobre img{position:absolute;left:50%;top:56%;width:104px;height:104px;margin:-52px;padding:6px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#FBE7A6,#E0AF45 48%,#B17C22);animation:late2 1.9s ease-in-out infinite}
+.pista{display:table;margin:18px auto 0;font-weight:600;font-size:15px;color:#0F4655;background:rgba(255,252,244,.95);padding:10px 18px;border-radius:20px}
+.papel{position:relative;max-width:470px;margin:40px auto 0;padding:58px 26px 30px;border-radius:8px;background:#FFFBF1;border-top:6px solid #DABB81;box-shadow:0 18px 40px rgba(20,50,55,.3)}
+.papel>img{position:absolute;left:50%;top:-44px;width:84px;margin-left:-42px;padding:5px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#FBE7A6,#E0AF45 48%,#B17C22)}
+.papel p{margin:0 0 20px;font:italic 500 clamp(21px,2vw,24px)/1.6 Lora,Georgia,serif}
+.papel p.gr{font:600 36px/1.2 "Dancing Script",cursive;color:#165A6C}
+.papel .w{color:#BDB5A8;transition:color .9s}.papel .w.si{color:#174F5E}.papel .w.k{font:600 1.3em/1 "Dancing Script",cursive}.papel .w.k.si{color:#A2543F}
+.papel p.rde{text-align:right;margin:0;font-size:29px}
+/* entrega */
+.gpics.ent{gap:18px;align-items:flex-end}.ent figure{margin:0;flex:1;text-align:center}.ent figcaption{margin-top:14px;font-weight:700;color:#fff}
+/* tres precios */
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:40px auto 0;max-width:1080px}
+.pr{position:relative;display:flex;flex-direction:column;background:#fff;border:2px solid var(--linea);border-radius:26px;padding:30px 24px 24px;text-align:center;box-shadow:var(--sh)}
+.pr h3{font-size:25px}.pr .n{margin:12px 0 0;font:700 54px/1 "Playfair Display",serif;font-variant-numeric:lining-nums;color:var(--ink)}.pr .n small{font:700 17px Montserrat,sans-serif;margin-right:6px}
+.pr .d{margin:8px 0 0;font-weight:700;font-size:15px}.pr s{color:var(--soft);font-weight:500}.pr .t{flex:1;margin:14px 0 20px;color:var(--soft);font-size:15px}
+.pr .btn{width:100%;padding:0 12px;text-align:center}
+.pr.re{background:linear-gradient(rgba(10,26,54,.78),rgba(10,26,54,.86)),url(img/regalo-cumbre.jpg) center/cover;border-color:var(--oro);color:#fff}.pr.re h3,.pr.re .d{color:#fff}.pr.re .n{color:#FFE1A0}.pr.re .t,.pr.re s{color:#EFE3D3}
+.pr .cinta{position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--terra);color:#fff;border-radius:999px;padding:5px 14px;font-size:12px;font-weight:800}
+.why.solo{max-width:760px;margin:54px auto 0;text-align:center}.why.solo .sign{justify-content:center}
+@media(max-width:900px){.ngrid,.dos,.tres,.niv{grid-template-columns:minmax(0,1fr)}.tres{gap:30px}.lugar{min-height:440px}.nbtn{max-width:none}.nhero{padding-top:16px}.nhero .caja{width:min(72vw,300px)}.abrir .caja{width:min(82vw,340px)}.lugar .per{height:112px}
+.launch .wrap,.launch{flex-direction:row!important}.launch .lt span{display:none}.launch .lt b{font-size:12px;letter-spacing:.06em}.nhero .logo{margin-bottom:12px}.nhero .logo img{width:38px}
+.nbtn{margin-top:18px;gap:10px}.nbtn .btn{min-height:54px;font-size:16.5px;padding:0 10px}.nmes{font-size:14px;padding:8px 6px}.nhero .fila{margin-top:-54px;z-index:5;position:relative}.ngrid{gap:14px}}
+.gpics.ent img{width:100%!important;height:auto!important;aspect-ratio:auto!important;max-height:none!important}
+html:not(.regnav) .solo-reg{display:none!important}
+/* regalo: tarjetas que se deslizan */
+.tira{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 6px 18px;scrollbar-width:none}.tira::-webkit-scrollbar{display:none}
+.tj.lugar{flex:none;width:min(78vw,310px);min-height:0;height:500px;scroll-snap-align:center;padding:12px}
+.tj .tit{padding:9px 8px}.tj .tit b{font-size:20px}.tj .tit small{display:block;font-size:14px;line-height:1.3;margin-top:3px}
+.tit em{display:block;font:700 13px Quicksand,sans-serif;color:#A2543F;margin-bottom:2px}.gift .lead{max-width:720px;margin-left:auto;margin-right:auto}
+.prue{text-align:center;margin-top:26px}.prue p{margin:0;font-size:17px;font-weight:700;color:#FFE1A0}.prue .elige{margin-top:12px;max-width:440px;padding:6px}.prue .elige button{min-height:64px;padding:4px 0}.prue .elige img{height:54px}
+.marca{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:16px;color:#fff}.marca span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:2px dashed rgba(255,225,160,.6);color:rgba(255,225,160,.75);transition:.4s}.marca svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.marca .si{border:0;background:radial-gradient(circle at 35% 28%,#FFE9A6,#F0BE4C 55%,#C98F22);color:#5B3A0C;transform:scale(1.12)}.marca b{margin-left:6px;font:600 18px Fredoka,sans-serif}
+.tj .msj{margin-top:46px;font-size:17px;padding:24px 14px 14px}.tj .per{height:112px;left:9%}.tj .dest{right:12%}
+.tj .caja{width:88%;margin-top:150px}.tj #sob{margin:auto 0}.tj .sobre{--w:min(70vw,262px)}.tj .sobre img{width:84px;height:84px;margin:-42px}
+.tj .papel{margin:64px 0 0;padding:48px 18px 18px;text-align:left}.tj .papel p{font-size:20px;line-height:1.5;margin-bottom:12px}.tj .papel p.gr{font-size:30px}.tj .papel p.rde{font-size:25px;margin:0}
+.aba{margin:34px auto 6px;max-width:640px;text-align:center}.abf{position:relative;height:clamp(390px,104vw,540px);--w:clamp(205px,55vw,290px)}
+.abf button{position:absolute;left:50%;top:50%;width:var(--w);padding:0;border:4px solid #FFFDF7;border-radius:26px;overflow:hidden;background:#FFFDF7;cursor:pointer;box-shadow:0 22px 44px rgba(0,0,0,.5);transform:translate(-50%,-50%);transition:transform .6s cubic-bezier(.2,.8,.3,1);z-index:1}.abf img{width:100%;display:block}
+.abf .cen{z-index:3}.abf .izq{transform:translate(calc(-50% - var(--w)*.56),-50%) rotate(-7deg) scale(.76)}.abf .der{transform:translate(calc(-50% + var(--w)*.56),-50%) rotate(7deg) scale(.76)}
+.abf button i{position:absolute;left:50%;bottom:10px;width:38px;height:38px;margin-left:-19px;border-radius:50%;display:grid;place-items:center;background:#FFFDF7;color:#A2543F;font:600 20px Fredoka,sans-serif}
+.sel3{position:absolute;z-index:4;right:calc(50% - var(--w)*.5 - 34px);bottom:-4px;width:94px;height:94px;border-radius:50%;display:grid;place-content:center;background:#165A6C;border:2px dashed #DABB81;outline:5px solid #165A6C;color:#fff;font:700 14px Quicksand,sans-serif;pointer-events:none}.sel3 b{font:600 32px/1 Fredoka,sans-serif;color:#FFE1A0}
+.toca{position:absolute;left:50%;bottom:16px;margin:0;transform:translateX(-50%);white-space:nowrap}.abierto .toca{display:none}#abp p{margin:26px 0 0;color:#fff;font-size:17px}#abp b{display:block;font:600 21px Fredoka,sans-serif;color:#FFE1A0}
+@media(min-width:1020px){.tira{justify-content:center}.snav{display:none}}
+.ent2{flex:1;display:flex;align-items:center;gap:10px;width:100%}.ent2 img{width:calc(50% - 5px);border-radius:12px;box-shadow:0 12px 22px rgba(0,0,0,.5),0 0 0 2px var(--oro)}
+#regalo{overflow:clip}.ent2{align-items:flex-end}.ent2 button{flex:1;min-width:0;padding:0;border:0;background:none;cursor:pointer}.ent2 button img{width:100%}.ent2 span{display:block;margin-top:10px;padding:9px 4px;border-radius:12px;background:#FFFDF7;color:#165A6C;font:700 14px Quicksand,sans-serif}
+.dem{max-width:640px;margin:30px auto 0;text-align:center}.dem p{margin:0 0 12px;color:#fff;font-weight:600;font-size:17px}.dem>div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.dem .btn{flex:1 1 240px;border:2px solid var(--oro);background:#FFFDF7;color:var(--pet);cursor:pointer;font-size:16px;padding:0 12px}
+#vis{width:min(94vw,760px);max-height:92vh;padding:0;border:0;border-radius:24px;background:#FFFDF7;color:var(--ink);overflow:hidden}#vis::backdrop{background:rgba(8,20,40,.8)}
+#vis[open]{display:flex;flex-direction:column}#vis.marco{width:min(94vw,420px);height:min(92vh,860px)}.vc{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px 20px;font-size:16px;background:var(--menu);color:#fff}.vc button{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--oro);color:var(--menu);font:700 15px Montserrat,sans-serif;cursor:pointer}
+.vb{flex:1;min-height:0;overflow:auto}.vb iframe{display:block;width:100%;height:100%;border:0}.marco .vb{overflow:hidden}
+.vt3{display:grid;align-items:center;grid-template-columns:1fr 2fr;gap:16px;padding:22px}.vt3 figure{margin:0;text-align:center}.vt3 img,.vm img{width:100%;border-radius:12px;box-shadow:0 10px 22px rgba(20,40,50,.3)}.vt3 figcaption{margin-top:10px;font-size:15px}.vm{padding:22px;max-width:380px;margin:0 auto;text-align:center}
+@media(max-width:600px){.vt3{grid-template-columns:1fr;gap:24px;padding:22px 40px}#vis.marco{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}}
+.gfin{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 30px;margin-top:22px}.gfin b{display:block;font:700 36px/1.1 "Playfair Display",serif;font-variant-numeric:lining-nums;color:var(--oro)}.gfin small{font-size:15px;color:#EFE3D3}
+.gfin s{font:500 18px Montserrat,sans-serif;color:#EFE3D3}
+.pr.re{background:linear-gradient(160deg,#165A6C,#123F4B)}
+@media(min-width:1100px){.tj.lugar{width:310px}}
+@media(max-width:600px){.hprice{flex-wrap:nowrap!important}.hprice .hp1{flex:1;min-width:0;padding-left:12px;padding-right:8px}.hprice .hp1{gap:2px 6px;flex-wrap:wrap}.hprice .hp1 b{font-size:20px;white-space:nowrap}.hprice .hp1 small{font-size:10.5px;letter-spacing:.04em;white-space:nowrap}.hgift{font-size:15px;padding:0 8px;white-space:nowrap}.hprice .hp1 small .solo-nav{display:none!important}.hprice .hp1 s{font-size:13px}.gfin{text-align:center}.gfin .btn{width:100%}.launch .lt s,.launch .lt strong{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 [hidden]{display:none!important}
 </style>
-<!-- Píxel «Pixel Sana tu Mentte». autoConfig en false: no se envía a Meta el texto de los botones. -->
+<!-- Píxel «Pixel Sana tu Mentte» -->
 <script>
-window.PIXEL_ID="2299623120829511";
+window.PIXEL_ID=location.hostname.endsWith("sanatumentte.net")?"2299623120829511":""; // solo mide en la página publicada
 if(/^\d+$/.test(window.PIXEL_ID)){
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('set','autoConfig',false,window.PIXEL_ID);fbq('init',window.PIXEL_ID);fbq('track','PageView');
 }
 </script>
+<script>
+// Lanzamiento de Navidad: hasta el 25 de diciembre de 2026, 11:59 p. m. (Colombia). Después la página vuelve sola al inicio y a los precios normales.
+window.FIN=Date.parse('2026-12-25T23:59:59-05:00');
+window.AHORA=(!location.hostname.endsWith('sanatumentte.net')&&Date.parse(new URLSearchParams(location.search).get('dia')||''))||Date.now(); // ?dia= solo funciona en el borrador
+window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD&&AHORA>=Date.parse('2026-12-18T00:00:00-05:00');document.documentElement.className=(NAVIDAD?'nav':'normal')+(REGNAV?' regnav':'');
+</script>
 </head>
 <body>
 
-<div class="launch"><div class="wrap">
+<div class="launch solo-nav"><div class="wrap">
  <span class="lt"><b>Precio de lanzamiento · plan anual</b><s>USD 12</s><strong>USD 9</strong><span>el primer año</span></span>
  <span class="cd" aria-label="Tiempo que queda del precio de lanzamiento"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span>
 </div></div>
@@ -344,14 +475,14 @@ fbq('set','autoConfig',false,window.PIXEL_ID);fbq('init',window.PIXEL_ID);fbq('t
     <h1>Cuando tu mente no descansa, <i>vuelve a tu refugio.</i></h1>
     <p class="lead">Una pausa de 3 a 8 minutos al día para cuidar tu bienestar emocional desde la fe, con la voz de <a href="#camila" style="color:var(--pet);font-weight:700">Camila Salazar Ramírez</a>, psicóloga cristiana.</p>
     <div class="hprice">
-     <span class="hp1"><small>lanzamiento · plan anual</small><s>USD 12</s><b>USD 9</b></span>
+     <span class="hp1"><small><span class="solo-nav">lanzamiento · </span>plan anual</small><s class="solo-nav">USD 12</s><b>USD <span class="ap">9</span></b></span>
      <span class="hp1 hp2"><small>o plan mensual</small><b>desde USD 2</b></span>
     </div>
     <div class="ctas">
      <a class="btn go" href="#semana">Prueba tu semana gratis</a>
-     <small>7 días gratis · precio de lanzamiento</small>
+     <small>7 días gratis<span class="solo-nav"> · precio hasta el 25 de diciembre</span></small>
     </div>
-    <a class="paraotro" href="#regalo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7S10.500 3 8 3.500 8 7 12 7zM12 7s1.500-4 4-3.500S16 7 12 7z"/></svg>Regálalo a alguien que quieres</a>
+    <a class="hgift" id="hreg" href="#regalo"><span class="solo-nav">Regálalo esta Navidad · <span class="rp">10</span> USD</span><span class="solo-normal">Regala un año</span></a>
    </div>
    <div class="stage" aria-label="Pantallas de la app">
     <div class="halo"></div>
@@ -366,6 +497,26 @@ fbq('set','autoConfig',false,window.PIXEL_ID);fbq('init',window.PIXEL_ID);fbq('t
  </div>
 </header>
 
+<section class="band gift ph" id="regalo">
+ <div class="wrap">
+  <div class="center"><p class="lab">para regalar</p><h2>Haz que tu regalo de Refugio Diario <i>sea toda una experiencia</i></h2>
+  <p class="lead">Quien lo recibe pasa por tres misiones, gana el cofre y adentro encuentra un año de Refugio Diario y una carta tuya.</p></div>
+  <div class="aba jg"><div class="abf" id="abf"><button type="button" class="izq" data-k="1" aria-label="Misión 1: El Valle del Cansancio"><img src="img/mision-1.jpg" alt=""><i>1</i></button><button type="button" class="cen" data-k="2" aria-label="Misión 2: El Puente del Río"><img src="img/mision-2.jpg" alt=""><i>2</i></button><button type="button" class="der" data-k="3" aria-label="Misión 3: La Cumbre del Amanecer"><img src="img/mision-3.jpg" alt=""><i>3</i></button><span class="sel3"><b>3</b>misiones</span></div><div id="abp" aria-live="polite"><p data-k="1" hidden><b>Misión 1: El Valle del Cansancio</b>Suelta lo que le pesa</p><p data-k="2"><b>Misión 2: El Puente del Río</b>Arma el puente con lo que le sostiene</p><p data-k="3" hidden><b>Misión 3: La Cumbre del Amanecer</b>Enciende las estrellas hasta que amanece</p></div></div>
+  <div class="tira jg" id="tira" tabindex="0" aria-label="Lo que gana al final">
+   <article class="tj lugar" id="cofre" style="--f:url(img/regalo-cumbre.jpg)"><div class="tit"><em>Al terminar</em><b>Gana el cofre</b><small>Adentro está su año de Refugio Diario</small></div>
+    <button class="caja" type="button" id="caja" aria-label="Abrir el cofre"><span class="rayos"></span><span class="aura"></span><span class="forro"></span><img class="tapa" src="img/j-cofre-tapa.webp" alt=""><span class="telw"><span class="tele"><img src="img/j-app-inicio.webp" alt=""></span></span><img class="base" src="img/j-cofre-base.webp" alt=""><span class="hue"><span class="ins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 15 9M6 18C4 10 10 4 20 4c0 10-5 15-13 13M10 14h5M13 11V7"/></svg></span><span class="ins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 16Q12 6 21.5 16M2.5 16v4M21.5 16v4M7.5 12.3V18M12 11v7M16.5 12.3V18"/></svg></span><span class="ins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L12 17.1l-5.8 3.5 1.6-6.5-5.1-4.4 6.7-.5z"/></svg></span></span></button><span class="pista toca">Toca el cofre</span></article>
+   <article class="tj lugar" id="carta" style="--f:url(img/j-valle.jpg)"><div class="tit"><em>Adentro del cofre</em><b>Encuentra tu carta</b><small>La escribes tú, con foto si quieres</small></div>
+    <div id="sob"><button class="sobre" type="button" id="sobre" aria-label="Abrir la carta"><svg viewBox="0 0 340 224" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#DABB81" stroke-width="1.6" d="M1 223 130 112M339 223 210 112"/><path fill="#1B6679" stroke="#DABB81" stroke-width="1.6" d="M1 1h338L188 122q-18 14-36 0z"/></svg><img src="img/j-sello-carta.webp" alt=""></button><span class="pista">Toca el sobre</span></div>
+    <div class="papel" id="papel" hidden><img src="img/j-sello-carta.webp" alt=""><p class="gr">Para Laura</p><div id="ctx"><p>Gracias por estar, por escuchar y por tu manera de cuidar a los demás. Esta vez te toca a ti.</p></div><p class="gr rde">Con cariño, Andrés</p></div></article>
+   <article class="tj lugar" style="--f:url(img/regalo-cumbre.jpg)"><div class="tit"><em>Para entregarlo</em><b>Tú eliges cómo</b><small>Impreso o por WhatsApp</small></div>
+    <div class="ent2"><button type="button" data-ver="tarjeta"><img src="img/regalo-tarjeta.jpg" alt="Tarjeta con el cofre y el nombre"><span>Ver la tarjeta</span></button><button type="button" data-ver="mensaje"><img src="img/regalo-mensaje.jpg" alt="Mensaje de WhatsApp con el cofre"><span>Ver el mensaje</span></button></div></article>
+  </div>
+  <div class="snav"><button type="button" id="tp" aria-label="Anterior">‹</button><button type="button" id="tn" aria-label="Siguiente">›</button></div>
+  <div class="dem"><p>¿Quieres verlo completo antes de regalarlo?</p><div><a class="btn" href="ver-regalar/index.html" data-ver="regalar">Ver cómo lo preparas</a><a class="btn" href="ver-recibir/index.html" data-ver="recibir">Ver lo que va a vivir</a></div></div>
+  <div class="gfin"><div><b><s class="solo-reg">USD 13</s> USD <span class="rp">10</span></b><small>El juego, tu carta y un año completo. Un solo pago, no se renueva.</small></div><a class="btn gold gre" href="https://app.sanatumentte.net/regalar/">Quiero regalarlo</a></div>
+ </div>
+</section>
+
 <section class="band video" id="video" hidden><!-- Oculta hasta poner el enlace en VIDEO (abajo); aparece sola -->
  <div class="wrap">
   <div class="center"><p class="lab">dale play · 1 minuto</p>
@@ -374,6 +525,7 @@ fbq('set','autoConfig',false,window.PIXEL_ID);fbq('init',window.PIXEL_ID);fbq('t
  </div>
 </section>
 
+<div id="quien">
 <section class="band ads ph">
  <div class="wrap">
   <div class="center"><p class="lab">lo que vives cada día</p>
@@ -395,6 +547,24 @@ fbq('set','autoConfig',false,window.PIXEL_ID);fbq('init',window.PIXEL_ID);fbq('t
  </div>
 </section>
 
+<section class="band offer ph" id="semana">
+ <div class="wrap">
+  <div class="center"><p class="lab">tu semana de regalo</p>
+  <h2>Vive tu primera semana <i>gratis</i></h2>
+</div>
+  <div class="week ph">
+   <div class="whead">
+    <div class="seal"><b>7</b><small>días<br>gratis</small></div>
+    <div><p class="lab" id="wlab">enero · un año con propósito · semana 1</p>
+    <h3 id="wtit">Más que metas: <i>para qué vives</i></h3>
+    <p id="wsub">Esta es la semana que vives gratis, paso a paso.</p></div>
+   </div>
+   <div class="wk" id="wk"></div>
+  </div>
+  <div class="month" id="month"></div>
+ </div>
+</section>
+
 <section class="band cam ph" id="camila">
  <div class="wrap cgrid">
   <div class="photo"><img src="img/camila-recorte.png" alt="Camila Salazar Ramírez, psicóloga cristiana"></div>
@@ -413,66 +583,19 @@ fbq('set','autoConfig',false,window.PIXEL_ID);fbq('init',window.PIXEL_ID);fbq('t
  </div>
 </section>
 
-<section class="band offer ph" id="semana">
- <div class="wrap">
-  <div class="center"><p class="lab">tu semana de regalo</p>
-  <h2>Vive tu primera semana <i>gratis</i></h2>
 </div>
-  <div class="week ph">
-   <div class="whead">
-    <div class="seal"><b>7</b><small>días<br>gratis</small></div>
-    <div><p class="lab">enero · un año con propósito · semana 1</p>
-    <h3>Más que metas: <i>para qué vives</i></h3>
-    <p>Esta es la semana que vives gratis, paso a paso.</p></div>
-   </div>
-   <div class="wk" id="wk"></div>
-  </div>
-  <div class="month" id="month"></div>
- </div>
-</section>
-
 <section class="band price" id="precio">
- <div class="wrap pgrid">
-  <div class="pframe ph">
-  <div class="gcard" id="gcard" data-plan="a">
-   <p class="gmano">elige cómo quieres empezar</p>
-   <div class="opts" role="radiogroup" aria-label="Plan">
-    <button class="opt" type="button" role="radio" aria-checked="true" data-p="a"><span class="ribbon">Lanzamiento</span><b>Anual</b><span class="op">USD 9</span><small>el primer año</small></button>
-    <button class="opt" type="button" role="radio" aria-checked="false" data-p="m"><b>Mensual</b><span class="op">desde USD 2</span><small>al mes</small></button>
-   </div>
-   <div class="grow"><p class="gamt"><sup>USD</sup><span id="gamt">9</span></p><div class="gtx"><p class="gper lz">tu primer año</p><p class="gwas lz"><s>USD 12</s> · menos de USD 1 al mes</p><p class="gper only-m">al mes</p><p class="gwas only-m">cancelas cuando quieras</p></div></div>
-   <a class="btn gbtn go" id="gcta" href="#semana">Prueba tu semana gratis</a>
-   <p class="gfine">7 días gratis en los dos planes. Cancelas cuando quieras.</p>
+ <div class="wrap">
+  <div class="center"><p class="lab">precios</p><h2>Elige <i>cómo empezar</i></h2><p class="lead solo-nav">Precio de lanzamiento hasta el 25 de diciembre.</p></div>
+  <div class="tres">
+   <div class="pr re"><span class="cinta solo-nav">Lanzamiento</span><h3>Un año para mí</h3><p class="n"><small>USD</small><span class="ap">9</span></p><p class="d"><span class="solo-nav"><s>USD 12</s> · El primer año</span><span class="solo-normal">Al año</span></p><p class="t">Empiezas con 7 días gratis. <span class="solo-nav">Después del primer año se renueva a USD 12. </span>Cancelas cuando quieras.</p><a class="btn gold go" href="#precio">Probar 7 días gratis</a></div>
+   <div class="pr"><h3>Mes a mes</h3><p class="n"><small>desde USD</small>2</p><p class="d">Al mes</p><p class="t">Empiezas con 7 días gratis y pagas solo el mes. Cancelas cuando quieras.</p><a class="btn gomes" href="#precio">Probar 7 días gratis</a></div>
+   <div class="pr"><span class="cinta">Para regalar</span><h3>Regala un año</h3><p class="n"><small>USD</small><span class="rp">10</span></p><p class="d"><span class="solo-reg"><s>USD 13</s> · </span>Un solo pago</p><p class="t">El juego, tu carta y un año completo de Refugio Diario. No se renueva.</p><a class="btn gre" href="https://app.sanatumentte.net/regalar/">Quiero regalarlo</a></div>
   </div>
-  </div>
-  <div class="why">
-   <p class="lab">¿por qué tan económico?</p>
-   <h2>Porque esta app nació para ayudarte a <i>vivir con sentido</i></h2>
+  <div class="why solo"><p class="lab">¿por qué tan económico?</p><h2>Porque esta app nació para ayudarte a <i>vivir con sentido</i></h2>
    <p>Refugio Diario no nació para vender. Nació porque muchas personas viven cansadas, ansiosas o sin rumbo, y quieren volver a Dios y a sí mismas, pero no saben por dónde empezar.</p>
    <p>Quiero que <b>el precio nunca sea la razón</b> para no cuidar tu mente y tu corazón. Por eso su precio normal es desde USD 2 al mes o USD 12 al año.</p>
-   <div class="founder"><b>Precio de lanzamiento</b> hasta el 25 de diciembre: USD 9 el primer año en el plan anual (precio normal USD 12).</div>
-   <div class="sign"><img src="img/camila-recorte.png" alt="">Camila Salazar Ramírez</div>
-  </div>
- </div>
-</section>
-
-<section class="band gift ph" id="regalo">
- <div class="wrap giftg">
-  <div class="gimg"><img src="img/regalo-cofre.jpg" alt="Un cofre cerrado frente a las montañas, al amanecer" loading="lazy" width="1000" height="1000"></div>
-  <div>
-   <p class="lab">para alguien que quieres</p>
-   <h2>Regala un año de <i>calma y fe</i></h2>
-   <p class="lead">Un camino para recorrer, un cofre por abrir y una carta tuya adentro. Y después, un año completo de Refugio Diario.</p>
-   <ol class="gsteps">
-    <li><span class="coin">1</span><span><b>Pagas una sola vez</b>Con tu propio correo.</span></li>
-    <li><span class="coin">2</span><span><b>Escribes los nombres y tu carta</b>Puedes sumar una foto.</span></li>
-    <li><span class="coin">3</span><span><b>Eliges cómo entregarlo</b>Tarjeta para imprimir o mensaje por WhatsApp.</span></li>
-   </ol>
-   <div class="gbuy">
-    <p><s id="gantes" hidden>USD 13</s><strong id="gprecio">USD 13</strong><br><span id="gnota">Pago único, no se renueva</span></p>
-    <a class="btn gold" id="gregalo" href="https://app.sanatumentte.net/regalar/">Quiero regalarlo</a>
-   </div>
-  </div>
+   <div class="sign"><img src="img/camila-recorte.png" alt="">Camila Salazar Ramírez</div></div>
  </div>
 </section>
 
@@ -482,34 +605,37 @@ fbq('set','autoConfig',false,window.PIXEL_ID);fbq('init',window.PIXEL_ID);fbq('t
   <h2>Lo que <i>quizás te preguntas</i></h2></div>
   <div class="faqs">
    <details><summary>¿Cómo entro a Refugio Diario?</summary><p>Abres app.sanatumentte.net en tu celular o computador y escribes el mismo correo con el que te suscribiste en Hotmart. Te llega un código de 6 números para entrar, sin contraseñas, y puedes dejarla en tu pantalla de inicio como una app.</p></details>
-   <details><summary>¿Me cobran después de los 7 días gratis?</summary><p>Solo si no cancelas antes. Al terminar los 7 días, Hotmart cobra el plan que elegiste con la tarjeta que registraste: desde 2 USD al mes, según tu país, o 9 USD el primer año del plan anual con el precio de lanzamiento.</p></details>
+   <details><summary>¿Me cobran después de los 7 días gratis?</summary><p>Solo si no cancelas antes. Al terminar los 7 días, Hotmart cobra el plan que elegiste con la tarjeta que registraste: desde 2 USD al mes, según tu país, o el plan anual: <span class="solo-nav">9 USD el primer año con el precio de lanzamiento, hasta el 25 de diciembre</span><span class="solo-normal">12 USD al año</span>.</p></details>
    <details><summary>¿Cómo cancelo?</summary><p>Cuando quieras, desde tu cuenta de Hotmart, en tus suscripciones. No se te vuelve a cobrar y sigues entrando hasta la fecha del siguiente cobro.</p></details>
+   <details><summary>¿Cómo funciona el regalo?</summary><p>Pagas con tu correo y ahí te llega un enlace para escribir los nombres y tu carta. Quien lo recibe juega un camino corto, abre su cofre, lee tu carta y activa su año con su propio correo.</p></details>
+   <details><summary>¿Desde cuándo cuenta el año de regalo?</summary><p>Desde el día en que la persona lo activa, no desde el día en que lo compras. Puedes comprarlo hoy y entregarlo el 24. Al terminar el año no se cobra nada.</p></details>
    <details><summary>¿Puedo pagar desde mi país?</summary><p>Pagas desde cualquier país con tarjeta débito o crédito. Tu banco lo convierte a tu moneda.</p></details>
    <details><summary>¿Esto es terapia?</summary><p>No. Es un acompañamiento de fe y bienestar emocional; no reemplaza la atención profesional.</p></details>
   </div>
  </div>
 </section>
 
-<footer><b>Acompañamiento de fe y bienestar.</b> No es terapia ni reemplaza la atención profesional.<br>Refugio Diario · Sana tu Mentte · Para personas mayores de 18 años<br>Esta página usa el píxel de Meta para medir los anuncios.
+<footer><b>Acompañamiento de fe y bienestar.</b> No es terapia ni reemplaza la atención profesional.<br>Refugio Diario · Sana tu Mentte · Para personas mayores de 18 años
+ <small style="display:block;margin-top:8px">Esta página usa el píxel de Meta para medir los anuncios.</small>
  <div class="fcont"><span>WhatsApp: <a id="fwa" href="https://wa.me/573150898447" target="_blank" rel="noopener">+573150898447</a></span><a id="fterm">Términos</a><a id="fpriv">Privacidad</a></div>
 </footer>
 
+<dialog id="vis" aria-labelledby="vt"><div class="vc"><b id="vt"></b><button type="button" id="vx">Cerrar</button></div><div class="vb" id="vb"></div></dialog>
 <div class="bar"><div class="wrap">
- <div class="bl"><small>Precio de lanzamiento<span class="lg"> · plan anual</span></small><s>USD 12</s><b id="bp">USD 9</b><em>el primer año</em></div>
- <span class="cd bcd" aria-label="Tiempo que queda del precio de lanzamiento"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span>
- <a class="btn gold go" href="#semana"><span class="lg">Prueba tu semana gratis</span><span class="sm">Prueba gratis</span></a>
+ <div class="bl solo-nav"><small>Anual · hasta el 25 dic</small><s>USD 12</s><b>USD 9</b><em>el primer año</em></div>
+ <div class="bl solo-normal"><small>Plan anual</small><b>USD 12</b><em>al año</em></div>
+ <span class="cd bcd solo-nav" aria-label="Tiempo que queda del precio de lanzamiento"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span>
+ <a class="btn gold go" href="#precio"><span class="lg">Prueba tu semana gratis</span><span class="sm">Prueba gratis</span></a>
 </div></div>
 
 <script>
 {
 // Enlaces de pago (Hotmart): cambia lo que está entre [corchetes] por el enlace real (https://...).
-const PAGO = { mes: "https://pay.hotmart.com/D108909123T?off=kfp26jlx", ano: "https://pay.hotmart.com/D108909123T?off=p7oats02&offDiscount=FUNDADORANUAL" }; // anual con precio fundador: quitar "&offDiscount=FUNDADORANUAL" el 25 dic 2026 por la noche
+const PAGO = { mes: "https://pay.hotmart.com/D108909123T?off=kfp26jlx", ano: "https://pay.hotmart.com/D108909123T?off=p7oats02&offDiscount=FUNDADORANUAL" };
+if(!NAVIDAD)PAGO.ano=PAGO.ano.replace("&offDiscount=FUNDADORANUAL",""); // el precio de lanzamiento se quita solo después del 25 de diciembre
 // Origen de la venta: si la persona llega con ?src=NOMBRE, la marca pasa a los dos enlaces de pago (mensual y anual).
 const SRC = new URLSearchParams(location.search).get('src');
 if(SRC && /^[\w-]{1,30}$/.test(SRC)) for(const k in PAGO){ if(!/^https:\/\/pay\.hotmart\.com\//.test(PAGO[k])) continue; const u = new URL(PAGO[k]); u.searchParams.set('src', SRC); PAGO[k] = u.toString(); }
-// Regalo: la marca pasa a la página de compra; del 18 al 25 de diciembre muestra el precio de Navidad.
-if(SRC && /^[\w-]{1,30}$/.test(SRC)) document.getElementById('gregalo').href += '?src=' + SRC;
-if(Date.now()>=Date.parse('2026-12-18T00:00:00-05:00')&&Date.now()<Date.parse('2026-12-26T00:00:00-05:00')){document.getElementById('gantes').hidden=false;document.getElementById('gprecio').textContent='USD 10';document.getElementById('gnota').textContent='Precio de Navidad hasta el 25 de diciembre. Pago único, no se renueva'}
 // Video: enlace de YouTube o ruta del .mp4 (por ejemplo "video/refugio.mp4").
 const VIDEO = "[ENLACE DEL VIDEO DE YOUTUBE o ruta del archivo .mp4]";
 // Pie de página: WhatsApp (solo números, con indicativo) y enlaces legales.
@@ -575,8 +701,7 @@ sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go
 const mark=()=>{const k=Math.round(sl.scrollLeft/step());dots.forEach((d,i)=>d.classList.toggle('on',i===k))};
 sl.addEventListener('scroll',mark,{passive:true});mark();
 
-// Temporizador del precio de lanzamiento (termina el 25 de diciembre de 2026, 11:59 p. m., hora de Colombia)
-const FIN=new Date('2026-12-25T23:59:59-05:00').getTime();
+// Temporizador del precio de lanzamiento
 const tick=()=>{let r=Math.max(0,FIN-Date.now())/1000;const v={d:Math.floor(r/86400),h:Math.floor(r%86400/3600),m:Math.floor(r%3600/60),s:Math.floor(r%60)};
  document.querySelectorAll('[data-t]').forEach(b=>b.textContent=String(v[b.dataset.t]).padStart(2,'0'))};
 tick();setInterval(tick,1000);
@@ -590,18 +715,37 @@ $('wk').innerHTML=D.map((t,i)=>i<6?`<div class="day"><i>${i+1}</i><span><b>Día 
 const M=[["semana-1.jpg","Más que metas: para qué vives"],["semana-2.jpg","Lo que Dios ya puso en tus manos"],["semana-3.jpg","No menosprecies los pasos pequeños"],["semana-4.jpg","Cuando el camino cambia de rumbo"]];
 $('month').innerHTML=M.map((w,i)=>`<div class="wkc" style="--img:url(img/${w[0]})">${i===0?'<span class="free">Gratis</span>':''}<small>Semana ${i+1}</small><b>${w[1]}</b></div>`).join('');
 
-// Planes: anual (lanzamiento) o mensual
-const gc=$('gcard'),ops=[...gc.querySelectorAll('.opt')];
-ops.forEach(o=>o.addEventListener('click',()=>{const p=o.dataset.p;gc.dataset.plan=p;ops.forEach(x=>x.setAttribute('aria-checked',x===o));
- $('gamt').textContent=p==='a'?'9':'2';const u=p==='a'?PAGO.ano:PAGO.mes;$('gcta').href=url(u)?u:'#semana'}));
-// Todos los botones de pago llevan al plan anual (misma pestaña); el de la tarjeta sigue el plan elegido
-if(url(PAGO.ano))document.querySelectorAll('a.go').forEach(a=>{a.href=PAGO.ano;a.removeAttribute('target')});
-// Píxel: InitiateCheckout al tocar un botón de pago
-document.querySelectorAll('a.go').forEach(a=>a.addEventListener('click',()=>{
- if(!window.fbq||!/^https?:/.test(a.getAttribute('href')))return;
- const m=a.id==='gcta'&&gc.dataset.plan==='m';
- fbq('track','InitiateCheckout',{value:m?2:(Date.now()<=FIN?9:12),currency:'USD',content_name:m?'Plan mensual':'Plan anual'});
-}));
+// Precios y enlaces: regalo, anual y mensual
+document.querySelectorAll('.rp').forEach(x=>x.textContent=REGNAV?'10':'13');document.querySelectorAll('.ap').forEach(x=>x.textContent=NAVIDAD?'9':'12');
+document.querySelectorAll('a.go').forEach(a=>a.href=PAGO.ano);document.querySelectorAll('a.gomes').forEach(a=>a.href=PAGO.mes);
+if(SRC&&/^[\w-]{1,30}$/.test(SRC))document.querySelectorAll('a.gre').forEach(a=>a.href+='?src='+SRC);
+// Píxel: InitiateCheckout al tocar un botón de pago (el del regalo se mide en su propia página)
+document.querySelectorAll('a.go,a.gomes').forEach(a=>a.addEventListener('click',()=>{if(!window.fbq)return;const m=a.classList.contains('gomes');
+ fbq('track','InitiateCheckout',{value:m?2:(NAVIDAD?9:12),currency:'USD',content_name:m?'Plan mensual':'Plan anual'});}));
+
+// Destellos de luz
+document.querySelectorAll('[data-chispa]').forEach(c=>{c.innerHTML=Array.from({length:+c.dataset.chispa},(_,i)=>{const t=5+i*7%9;return `<i style="left:${(i*37+9)%100}%;width:${t}px;height:${t}px;animation-duration:${9+i*5%8}s;animation-delay:-${i*3%13}s"></i>`}).join('')});
+// El juego: elegir personaje y tocar el destello de cada lugar
+// Las tres misiones: al tocar una foto pasa al frente
+$('abf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.className==='cen')return;const c=$('abf').querySelector('.cen');c.className=b.className;b.className='cen';document.querySelectorAll('#abp p').forEach(p=>p.hidden=p.dataset.k!==b.dataset.k)});
+// El cofre y la carta se abren al tocarlos, o solos cuando llevan un momento a la vista
+const abrirCofre=()=>{$('cofre').classList.add('abierto')};
+$('caja').addEventListener('click',abrirCofre);
+$('ctx').querySelectorAll('p').forEach(p=>{p.innerHTML=p.textContent.split(' ').map(w=>`<span class="w${/^(calma|Gracias)/.test(w)?' k':''}">${w}</span>`).join(' ')});
+const abrirCarta=()=>{if(!$('papel').hidden)return;$('sob').hidden=true;$('papel').hidden=false;$('ctx').querySelectorAll('.w').forEach((w,i)=>setTimeout(()=>w.classList.add('si'),500+i*110))};
+$('sobre').addEventListener('click',abrirCarta);
+const solo=(el,fn,ms)=>{let t;new IntersectionObserver(([x])=>{clearTimeout(t);if(x.isIntersecting)t=setTimeout(fn,ms)},{threshold:.7}).observe(el)};
+const mv=d=>$('tira').scrollBy({left:d*($('tira').firstElementChild.offsetWidth+16),behavior:'smooth'});
+// Ver en grande la tarjeta y el mensaje, y las dos muestras completas (no cobran ni envían nada)
+const VER={tarjeta:['Así es la tarjeta','<div class="vt3"><figure><img src="img/t-portada.jpg" alt="Portada con el cofre y el nombre"><figcaption>Portada</figcaption></figure><figure><img src="img/t-dentro.jpg" alt="Interior con el código para entrar al juego"><figcaption>Adentro: apunta la cámara al código y empieza</figcaption></figure></div>'],
+ mensaje:['Así llega por WhatsApp','<div class="vm"><img src="img/regalo-mensaje.jpg" alt="Mensaje: Laura, guardé un tesoro para ti"><p>Le llega con su nombre y tus palabras. Toca el enlace y empieza el camino, aunque esté lejos.</p></div>'],
+ regalar:['Muestra: así lo preparas','ver-regalar/index.html#nombres',1],recibir:['Muestra: así lo vive','ver-recibir/index.html',1]};
+document.querySelectorAll('[data-ver]').forEach(b=>{const [t,c,ext]=VER[b.dataset.ver];b.addEventListener('click',e=>{e.preventDefault();
+ $('vt').textContent=t;$('vb').innerHTML=ext?`<iframe src="${c}" title="${t}" allow="autoplay"></iframe>`:c;$('vis').className=ext?'marco':'';$('vis').showModal()})});
+$('vx').onclick=()=>$('vis').close();$('vis').addEventListener('close',()=>{if(!$('vis').open)$('vb').replaceChildren()});
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='regalar')location.href=document.querySelector('a.gre').href});
+$('tp').onclick=()=>mv(-1);$('tn').onclick=()=>mv(1);
+solo($('caja'),abrirCofre,1800);solo($('sobre'),abrirCarta,3000);
 }
 </script>
 </body>

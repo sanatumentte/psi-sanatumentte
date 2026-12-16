@@ -456,7 +456,7 @@ fbq('set','autoConfig',false,window.PIXEL_ID);fbq('init',window.PIXEL_ID);fbq('t
 // Lanzamiento de Navidad: hasta el 25 de diciembre de 2026, 11:59 p. m. (Colombia). Después la página vuelve sola al inicio y a los precios normales.
 window.FIN=Date.parse('2026-12-25T23:59:59-05:00');
 window.AHORA=(!location.hostname.endsWith('sanatumentte.net')&&Date.parse(new URLSearchParams(location.search).get('dia')||''))||Date.now(); // ?dia= solo funciona en el borrador
-window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD&&AHORA>=Date.parse('2026-12-18T00:00:00-05:00');document.documentElement.className=(NAVIDAD?'nav':'normal')+(REGNAV?' regnav':'');
+window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.className=(NAVIDAD?'nav':'normal')+(REGNAV?' regnav':'');
 </script>
 </head>
 <body>

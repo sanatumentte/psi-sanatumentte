@@ -245,6 +245,25 @@ h1{font-size:clamp(36px,5vw,58px);line-height:1.05;color:var(--ink)}
 .founder{margin-top:18px;padding:16px 18px;border-radius:18px;background:var(--bg);border:1.5px dashed var(--acento);font-size:15px}
 .founder b{color:var(--terra)}
 
+/* regalo */
+.gift{--img:url(img/regalo-cofre.jpg);--veil:linear-gradient(rgba(12,38,56,.78),rgba(18,63,75,.9));color:#EFE3D3}
+.giftg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.gimg{border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.8),0 0 0 3px var(--oro)}
+.gimg img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.gift h2{color:#fff}.gift h2 i{color:var(--oro)}.gift .lab{color:var(--oro)}.gift .lead{color:#E3D6C6}
+.gsteps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.gsteps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center;background:rgba(255,253,247,.96);color:var(--ink);border-radius:18px;padding:13px 16px;font-size:15px;line-height:1.4}
+.gsteps .coin{font:600 18px "Playfair Display",serif;color:#5e4520}
+.gsteps b{display:block;color:var(--pet);font-size:16px}
+.gbuy{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:24px}
+.gbuy p{margin:0;line-height:1.3;font-size:14px}.gbuy s{color:#BFD3D1;font-size:17px;margin-right:8px}
+.gbuy strong{font:700 46px/1.1 "Playfair Display",serif;color:var(--oro);white-space:nowrap}
+.gbuy .btn{font-size:17px}
+.paraotro{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;color:var(--terra);font-weight:700;font-size:15px}
+.paraotro svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:900px){.giftg{grid-template-columns:minmax(0,1fr)}.gimg{width:min(340px,100%);margin:0 auto}}
+@media(max-width:600px){.gbuy .btn{width:100%}}
+
 /* preguntas frecuentes */
 .faq h2{color:var(--ink)}
 .faqs{max-width:760px;margin:30px auto 0;display:grid;gap:12px}
@@ -300,12 +319,12 @@ footer b{color:var(--menu)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 [hidden]{display:none!important}
 </style>
-<!-- Meta Pixel: cambia [MI PIXEL ID] por tu ID (solo números). Mientras no esté, no se carga. -->
+<!-- Píxel «Pixel Sana tu Mentte». autoConfig en false: no se envía a Meta el texto de los botones. -->
 <script>
-window.PIXEL_ID="[MI PIXEL ID]";
+window.PIXEL_ID="2299623120829511";
 if(/^\d+$/.test(window.PIXEL_ID)){
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init',window.PIXEL_ID);fbq('track','PageView');
+fbq('set','autoConfig',false,window.PIXEL_ID);fbq('init',window.PIXEL_ID);fbq('track','PageView');
 }
 </script>
 </head>
@@ -332,6 +351,7 @@ fbq('init',window.PIXEL_ID);fbq('track','PageView');
      <a class="btn go" href="#semana">Prueba tu semana gratis</a>
      <small>7 días gratis · precio de lanzamiento</small>
     </div>
+    <a class="paraotro" href="#regalo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7S10.500 3 8 3.500 8 7 12 7zM12 7s1.500-4 4-3.500S16 7 12 7z"/></svg>Regálalo a alguien que quieres</a>
    </div>
    <div class="stage" aria-label="Pantallas de la app">
     <div class="halo"></div>
@@ -436,6 +456,26 @@ fbq('init',window.PIXEL_ID);fbq('track','PageView');
  </div>
 </section>
 
+<section class="band gift ph" id="regalo">
+ <div class="wrap giftg">
+  <div class="gimg"><img src="img/regalo-cofre.jpg" alt="Un cofre cerrado frente a las montañas, al amanecer" loading="lazy" width="1000" height="1000"></div>
+  <div>
+   <p class="lab">para alguien que quieres</p>
+   <h2>Regala un año de <i>calma y fe</i></h2>
+   <p class="lead">Un camino para recorrer, un cofre por abrir y una carta tuya adentro. Y después, un año completo de Refugio Diario.</p>
+   <ol class="gsteps">
+    <li><span class="coin">1</span><span><b>Pagas una sola vez</b>Con tu propio correo.</span></li>
+    <li><span class="coin">2</span><span><b>Escribes los nombres y tu carta</b>Puedes sumar una foto.</span></li>
+    <li><span class="coin">3</span><span><b>Eliges cómo entregarlo</b>Tarjeta para imprimir o mensaje por WhatsApp.</span></li>
+   </ol>
+   <div class="gbuy">
+    <p><s id="gantes" hidden>USD 13</s><strong id="gprecio">USD 13</strong><br><span id="gnota">Pago único, no se renueva</span></p>
+    <a class="btn gold" id="gregalo" href="https://app.sanatumentte.net/regalar/">Quiero regalarlo</a>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="band faq" id="preguntas">
  <div class="wrap">
   <div class="center"><p class="lab">preguntas frecuentes</p>
@@ -450,7 +490,7 @@ fbq('init',window.PIXEL_ID);fbq('track','PageView');
  </div>
 </section>
 
-<footer><b>Acompañamiento de fe y bienestar.</b> No es terapia ni reemplaza la atención profesional.<br>Refugio Diario · Sana tu Mentte · Para personas mayores de 18 años
+<footer><b>Acompañamiento de fe y bienestar.</b> No es terapia ni reemplaza la atención profesional.<br>Refugio Diario · Sana tu Mentte · Para personas mayores de 18 años<br>Esta página usa el píxel de Meta para medir los anuncios.
  <div class="fcont"><span>WhatsApp: <a id="fwa" href="https://wa.me/573150898447" target="_blank" rel="noopener">+573150898447</a></span><a id="fterm">Términos</a><a id="fpriv">Privacidad</a></div>
 </footer>
 
@@ -467,6 +507,9 @@ const PAGO = { mes: "https://pay.hotmart.com/D108909123T?off=kfp26jlx", ano: "ht
 // Origen de la venta: si la persona llega con ?src=NOMBRE, la marca pasa a los dos enlaces de pago (mensual y anual).
 const SRC = new URLSearchParams(location.search).get('src');
 if(SRC && /^[\w-]{1,30}$/.test(SRC)) for(const k in PAGO){ if(!/^https:\/\/pay\.hotmart\.com\//.test(PAGO[k])) continue; const u = new URL(PAGO[k]); u.searchParams.set('src', SRC); PAGO[k] = u.toString(); }
+// Regalo: la marca pasa a la página de compra; del 18 al 25 de diciembre muestra el precio de Navidad.
+if(SRC && /^[\w-]{1,30}$/.test(SRC)) document.getElementById('gregalo').href += '?src=' + SRC;
+if(Date.now()>=Date.parse('2026-12-18T00:00:00-05:00')&&Date.now()<Date.parse('2026-12-26T00:00:00-05:00')){document.getElementById('gantes').hidden=false;document.getElementById('gprecio').textContent='USD 10';document.getElementById('gnota').textContent='Precio de Navidad hasta el 25 de diciembre. Pago único, no se renueva'}
 // Video: enlace de YouTube o ruta del .mp4 (por ejemplo "video/refugio.mp4").
 const VIDEO = "[ENLACE DEL VIDEO DE YOUTUBE o ruta del archivo .mp4]";
 // Pie de página: WhatsApp (solo números, con indicativo) y enlaces legales.

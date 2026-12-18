@@ -616,7 +616,7 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
 
 <footer><b>Acompañamiento de fe y bienestar.</b> No es terapia ni reemplaza la atención profesional.<br>Refugio Diario · Sana tu Mentte · Para personas mayores de 18 años
  <small style="display:block;margin-top:8px">Esta página usa el píxel de Meta para medir los anuncios.</small>
- <div class="fcont"><span>WhatsApp: <a id="fwa" href="https://wa.me/573150898447" target="_blank" rel="noopener">+573150898447</a></span><a id="fterm">Términos</a><a id="fpriv">Privacidad</a></div>
+ <div class="fcont"><span>Escríbenos: <a href="mailto:sanatumentte@gmail.com?subject=Refugio%20Diario">sanatumentte@gmail.com</a></span><a id="fterm">Términos</a><a id="fpriv">Privacidad</a></div>
 </footer>
 
 <dialog id="vis" aria-labelledby="vt"><div class="vc"><b id="vt"></b><button type="button" id="vx">Cerrar</button></div><div class="vb" id="vb"></div></dialog>
@@ -637,14 +637,13 @@ const SRC = new URLSearchParams(location.search).get('src');
 if(SRC && /^[\w-]{1,30}$/.test(SRC)) for(const k in PAGO){ if(!/^https:\/\/pay\.hotmart\.com\//.test(PAGO[k])) continue; const u = new URL(PAGO[k]); u.searchParams.set('src', SRC); PAGO[k] = u.toString(); }
 // Video: enlace de YouTube o ruta del .mp4 (por ejemplo "video/refugio.mp4").
 const VIDEO = "[ENLACE DEL VIDEO DE YOUTUBE o ruta del archivo .mp4]";
-// Pie de página: WhatsApp (solo números, con indicativo) y enlaces legales.
-const CONTACTO = { whatsapp: "573150898447", terminos: "terminos.html", privacidad: "privacidad.html" };
+// Pie de página: enlaces legales.
+const CONTACTO = { terminos: "terminos.html", privacidad: "privacidad.html" };
 const $=id=>document.getElementById(id);
 const listo=v=>!!v&&!/^\[/.test(v);
 const url=v=>listo(v)&&/^https?:\/\//.test(v);
 
 // Contacto y enlaces legales: solo se vuelven enlace cuando el dato real está puesto
-if(/^\d+$/.test(CONTACTO.whatsapp)){$('fwa').href='https://wa.me/'+CONTACTO.whatsapp;$('fwa').textContent='+'+CONTACTO.whatsapp}
 if(listo(CONTACTO.terminos))$('fterm').href=CONTACTO.terminos;
 if(listo(CONTACTO.privacidad))$('fpriv').href=CONTACTO.privacidad;
 

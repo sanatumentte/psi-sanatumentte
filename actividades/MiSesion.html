@@ -58,13 +58,17 @@ p{margin:0 0 6px}
     return fetch(BUZON,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:m[2],t:t,app:'SBC1.'+m[2]+'.'+t+'.'+e,eq:e})})
       .then(function(r){return r.json()}).then(function(r){ if(!r||!r.ok) throw 0; }).catch(ver);
   }
+  /* se reprograma hasta el día anterior (hora Colombia); el mismo día ya no */
+  function puedeRep(){ var k=function(x){ return x.toLocaleDateString('en-CA',{timeZone:'America/Bogota'}); }; return k(new Date())<k(d); }
   function irRep(ev){ if(ev) ev.preventDefault();
+    if(!puedeRep()){ $('b2').hidden=$('firma').hidden=true; pinta('no','cal','Ya no es posible reprogramar','Las sesiones se pueden reprogramar hasta un día antes. Si tuviste un imprevisto, escríbeme.');
+      boton('b1','Escribirle a Camila',otro+encodeURIComponent('Hola Camila, tuve un imprevisto con mi sesión de hoy a las '+hora+'.')); return; }
     $('b1').hidden=$('b2').hidden=$('firma').hidden=true; pinta('','cal','Busquemos otro horario','Te llevo a elegir el nuevo día…');
     var ido=false, ir=function(){ if(!ido){ ido=true; boton('b1',koa?'Elegir otro horario':'Escribirle a Camila',rep); if(!vista) location.href=rep; } };
     avisar('r').then(ir,ir); setTimeout(ir,5000); }
   function confirmar(){
     $('b1').hidden=$('b2').hidden=true; pinta('esp','esp','Confirmando tu sesión…','');
-    avisar('c').then(function(){ pinta('','ok','Tu sesión ya está confirmada','Gracias por avisarme. Te espero en nuestro espacio.'); $('firma').hidden=false; boton('b2','Necesito reprogramar',rep,irRep); },
+    avisar('c').then(function(){ pinta('','ok','Tu sesión ya está confirmada','Gracias por avisarme. Te espero en nuestro espacio.'); $('firma').hidden=false; if(puedeRep()) boton('b2','Necesito reprogramar',rep,irRep); },
       function(){ pinta('no','no','No se pudo confirmar','Parece que falló la conexión. Inténtalo otra vez o avísame por WhatsApp.');
         boton('b1','Intentar de nuevo','',confirmar); boton('b2','Confirmar por WhatsApp',otro+encodeURIComponent('Hola Camila, confirmo mi sesión del '+dia+' a las '+hora+'. ¡Gracias!')); });
   }

@@ -451,6 +451,14 @@ html:not(.regnav) .solo-reg{display:none!important}
 /* Planes del inicio: se tocan */
 a.hp1{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}a.hp1:hover{transform:translateY(-2px);box-shadow:0 12px 20px -12px rgba(18,63,75,.7)}a.hp1:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
 .hp1 em{grid-column:1/-1;flex-basis:100%;font-style:normal;font-weight:700;font-size:13px;color:var(--pet);text-decoration:underline;text-underline-offset:3px;margin-top:4px}
+/* Muestra de audio: dentro de la imagen del reproductor */
+.oye{position:absolute;inset:0;z-index:2;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:33px;-webkit-tap-highlight-color:transparent}.oye:focus-visible{outline:3px solid var(--oro);outline-offset:-4px}
+.oye .inv{position:absolute;left:50%;top:37%;transform:translateX(-50%);width:84%;padding:7px 6px 8px;border-radius:16px;background:rgba(18,63,75,.6);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border:1px solid rgba(218,187,129,.65);color:#FFF6E4;font:400 17px/1.15 "Shadows Into Light Two",cursive;transition:opacity .6s}
+.oye .pl{position:absolute;left:71.3%;top:89.7%;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#FFF8EC;display:grid;place-items:center}.oye svg{width:46%;fill:var(--pet)}
+.oye .pl::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px var(--oro);animation:late 2.8s ease-out infinite}
+@keyframes late{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.55);opacity:0}}
+.oye .ln{position:absolute;left:7.1%;top:81.8%;width:85.8%;height:3px;border-radius:3px;transform:translateY(-50%);overflow:hidden}.oye .ln i{display:block;height:100%;width:0;background:var(--oro)}
+.oye.son .inv{opacity:0}.oye.son .pl::before{animation:none;opacity:0}
 /* Qué sigue después del mes */
 .sigue{position:relative;z-index:1;max-width:1080px;margin:18px auto 0;padding:22px 24px;border-radius:20px;background:#FFFDF7;color:var(--ink);box-shadow:0 0 0 2px var(--oro)}.sigue h3{font-size:23px;margin:0 0 8px;color:var(--pet)}.sigue p{margin:0;font-size:16px}
 [hidden]{display:none!important}
@@ -689,14 +697,21 @@ cb.forEach((b,i)=>b.addEventListener('click',()=>showAd(i)));showAd(0);
 // Carrusel de lo esencial
 const S=[
  ["04-paso-dia.jpg","Un paso al día","Un versículo para tu vida real y un ejercicio interactivo, de 3 a 8 minutos."],
- ["13-reproductor.jpg","La voz de Camila","Audios meditativos: bajas el ritmo, respiras y reflexionas en la Palabra con herramientas de la psicología."],
+ ["13-reproductor.jpg","La voz de Camila","Audios meditativos: bajas el ritmo, respiras y reflexionas en la Palabra con herramientas de la psicología.",1],
  ["05-mapa.jpg","Tu Camino del mes","28 pasos con un tema para tu vida. Avanzas a tu ritmo y nunca empiezas de cero."],
  ["12-situacion.jpg","Cuando lo necesites","Un mensaje de Camila para los momentos difíciles del día."],
  ["08-insignia.jpg","Premios e insignias","Cada paso te da semillas y cada semana una insignia que celebra tu avance."],
  ["20-gracias-logros.jpg","Gracias y logros","Cada noche anotas tus bendiciones y tus logros, y ves cómo creces."]
 ];
+const OYE='<button type="button" class="oye" id="oye" aria-label="Escuchar un fragmento"><span class="inv">Da clic y escucha<br>un fragmento</span><span class="ln"><i></i></span><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></button>';
 const sl=$('slider');
-sl.innerHTML=S.map(s=>`<figure class="sl"><div class="phone"><div class="scr"><img class="on" src="img/${s[0]}" alt="" loading="lazy"></div></div><figcaption><b>${s[1]}</b>${s[2]}</figcaption></figure>`).join('');
+sl.innerHTML=S.map(s=>`<figure class="sl"><div class="phone"><div class="scr"><img class="on" src="img/${s[0]}" alt="" loading="lazy">${s[3]?OYE:''}</div></div><figcaption><b>${s[1]}</b>${s[2]}</figcaption></figure>`).join('');
+// Muestra de 1 minuto de un audio real (semana 1 de enero)
+{const b=$('oye'),a=new Audio();a.preload='none';a.src='audio/muestra-voz.mp3';
+ const pinta=()=>{b.classList.toggle('son',!a.paused);b.querySelector('path').setAttribute('d',a.paused?'M7 4l13 8-13 8z':'M6 4h4v16H6zM14 4h4v16h-4z');b.setAttribute('aria-label',a.paused?'Escuchar un fragmento':'Pausar el fragmento')};
+ b.addEventListener('click',()=>a.paused?a.play().catch(()=>{}):a.pause());a.addEventListener('play',pinta);a.addEventListener('pause',pinta);
+ a.addEventListener('timeupdate',()=>{if(!a.duration)return;b.querySelector('.ln i').style.width=a.currentTime/a.duration*100+'%';});
+ a.addEventListener('ended',()=>{a.currentTime=0;pinta()})}
 $('sdots').innerHTML=S.map(()=>'<i></i>').join('');
 const dots=[...$('sdots').children];
 const step=()=>sl.firstElementChild.getBoundingClientRect().width+20;

@@ -443,6 +443,16 @@ html:not(.regnav) .solo-reg{display:none!important}
 @media(min-width:1100px){.tj.lugar{width:310px}}
 @media(max-width:600px){.hprice{flex-wrap:nowrap!important}.hprice .hp1{flex:1;min-width:0;padding-left:12px;padding-right:8px}.hprice .hp1{gap:2px 6px;flex-wrap:wrap}.hprice .hp1 b{font-size:20px;white-space:nowrap}.hprice .hp1 small{font-size:10.5px;letter-spacing:.04em;white-space:nowrap}.hgift{font-size:15px;padding:0 8px;white-space:nowrap}.hprice .hp1 small .solo-nav{display:none!important}.hprice .hp1 s{font-size:13px}.gfin{text-align:center}.gfin .btn{width:100%}.launch .lt s,.launch .lt strong{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Contador junto al precio */
+.cdp{display:grid;gap:6px;justify-items:start;margin-top:14px}.cdp small{font-size:13px;font-weight:700;line-height:1.3}.cdp .cd span{background:var(--terra);color:#fff}
+.hero .cdp small{color:var(--terra)}.pr .cdp{justify-items:center;margin-top:16px}.pr.re .cdp small{color:#FFE1A0}.pr .cdp small{color:var(--terra)}
+.gfin .cdp small{color:#FFE7B8;font-size:14px}.gfin .cdp .cd b{font:700 18px/1.1 Montserrat,sans-serif;color:#fff}.bar .smt{display:none;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.gfin .cdp{justify-items:center}.bar .lgt{display:none}.bar .smt{display:inline}.bar .bl small{letter-spacing:.03em}}
+/* Planes del inicio: se tocan */
+a.hp1{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}a.hp1:hover{transform:translateY(-2px);box-shadow:0 12px 20px -12px rgba(18,63,75,.7)}a.hp1:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.hp1 em{grid-column:1/-1;flex-basis:100%;font-style:normal;font-weight:700;font-size:13px;color:var(--pet);text-decoration:underline;text-underline-offset:3px;margin-top:4px}
+/* Qué sigue después del mes */
+.sigue{position:relative;z-index:1;max-width:1080px;margin:18px auto 0;padding:22px 24px;border-radius:20px;background:#FFFDF7;color:var(--ink);box-shadow:0 0 0 2px var(--oro)}.sigue h3{font-size:23px;margin:0 0 8px;color:var(--pet)}.sigue p{margin:0;font-size:16px}
 [hidden]{display:none!important}
 </style>
 <!-- Píxel «Pixel Sana tu Mentte» -->
@@ -462,11 +472,6 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
 </head>
 <body>
 
-<div class="launch solo-nav"><div class="wrap">
- <span class="lt"><b>Precio de lanzamiento · plan anual</b><s>USD 12</s><strong>USD 9</strong><span>el primer año</span></span>
- <span class="cd" aria-label="Tiempo que queda del precio de lanzamiento"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span>
-</div></div>
-
 <header class="band hero ph">
  <div class="wrap">
   <div class="logo"><img src="img/logo-isotipo.png" alt="">Refugio Diario</div>
@@ -476,9 +481,10 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
     <h1>Cuando tu mente no descansa, <i>vuelve a tu refugio.</i></h1>
     <p class="lead">Una pausa de 3 a 8 minutos al día para cuidar tu bienestar emocional desde la fe, con la voz de <a href="#camila" style="color:var(--pet);font-weight:700">Camila Salazar Ramírez</a>, psicóloga cristiana.</p>
     <div class="hprice">
-     <span class="hp1"><small><span class="solo-nav">lanzamiento · </span>plan anual</small><s class="solo-nav">USD 12</s><b>USD <span class="ap">9</span></b></span>
-     <span class="hp1 hp2"><small>o plan mensual</small><b>desde USD 2</b></span>
+     <a class="hp1 go" href="#precio"><small><span class="solo-nav">lanzamiento · </span>plan anual</small><s class="solo-nav">USD 12</s><b>USD <span class="ap">9</span></b><em>Elegir anual</em></a>
+     <a class="hp1 hp2 gomes" href="#precio"><small>o plan mensual</small><b>desde USD 2</b><em>Elegir mensual</em></a>
     </div>
+    <div class="cdp solo-nav"><small>El precio anual de USD 9 termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div>
     <div class="ctas">
      <a class="btn go" href="#semana">Empezar mi Refugio</a>
      <small>Cancelas cuando quieras<span class="solo-nav"> · precio hasta el 25 de diciembre</span></small>
@@ -513,7 +519,7 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
   </div>
   <div class="snav"><button type="button" id="tp" aria-label="Anterior">‹</button><button type="button" id="tn" aria-label="Siguiente">›</button></div>
   <div class="dem"><p>¿Quieres verlo completo antes de regalarlo?</p><div><a class="btn" href="ver-regalar/index.html" data-ver="regalar">Ver cómo lo preparas</a><a class="btn" href="ver-recibir/index.html" data-ver="recibir">Ver lo que va a vivir</a></div></div>
-  <div class="gfin"><div><b><s class="solo-reg">USD 13</s> USD <span class="rp">10</span></b><small>El juego, tu carta y un año completo. Un solo pago, no se renueva.</small></div><a class="btn gold gre" href="https://app.sanatumentte.net/regalar/">Quiero regalarlo</a></div>
+  <div class="gfin"><div><b><s class="solo-reg">USD 13</s> USD <span class="rp">10</span></b><small>El juego, tu carta y un año completo. Un solo pago, no se renueva.</small><div class="cdp solo-nav"><small>El precio de USD 10 termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div></div><a class="btn gold gre" href="https://app.sanatumentte.net/regalar/">Quiero regalarlo</a></div>
  </div>
 </section>
 
@@ -528,10 +534,10 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
 <div id="quien">
 <section class="band ads ph">
  <div class="wrap">
-  <div class="center"><p class="lab">lo que vives cada día</p>
-  <h2>¿Te identificas con <i>alguna de estas situaciones?</i></h2>
-  <p class="lead">Refugio Diario trabaja seis áreas del bienestar emocional, uniendo herramientas de la psicología con la Palabra de Dios.</p></div>
-  <div class="sel"><div class="chips" id="chips" role="tablist" aria-label="Situaciones"></div><div class="ad panel" id="ads" role="tabpanel" aria-live="polite"></div></div>
+  <div class="center"><p class="lab">lo que hay adentro</p>
+  <h2>Lo que vas a encontrar <i>en Refugio Diario</i></h2>
+  <p class="lead">Audios, versículos y ejercicios cortos que unen la psicología con la Palabra de Dios. Toca un tema y mira qué trae.</p></div>
+  <div class="sel"><div class="chips" id="chips" role="tablist" aria-label="Temas"></div><div class="ad panel" id="ads" role="tabpanel" aria-live="polite"></div></div>
   <div class="adcta"><a class="btn gold go" href="#semana">Empezar mi Refugio</a></div>
  </div>
 </section>
@@ -561,6 +567,7 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
    <div class="wk" id="wk"></div>
   </div>
   <div class="month" id="month"></div>
+  <div class="sigue"><h3>¿Y cuando terminas las 4 semanas?</h3><p>No se repite lo mismo. Empiezas un Camino nuevo de 28 pasos, con otro tema, otros audios y otras lecciones. Vas a tu ritmo: si un día no puedes, tu paso te espera.</p></div>
  </div>
 </section>
 
@@ -587,9 +594,9 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
  <div class="wrap">
   <div class="center"><p class="lab">precios</p><h2>Elige <i>cómo empezar</i></h2><p class="lead solo-nav">Precio de lanzamiento hasta el 25 de diciembre.</p></div>
   <div class="tres">
-   <div class="pr re"><span class="cinta solo-nav">Lanzamiento</span><h3>Un año para mí</h3><p class="n"><small>USD</small><span class="ap">9</span></p><p class="d"><span class="solo-nav"><s>USD 12</s> · El primer año</span><span class="solo-normal">Al año</span></p><p class="t"><span class="solo-nav">Después del primer año se renueva a USD 12. </span>Cancelas cuando quieras.</p><a class="btn gold go" href="#precio">Quiero mi año</a></div>
+   <div class="pr re"><span class="cinta solo-nav">Lanzamiento</span><h3>Un año para mí</h3><p class="n"><small>USD</small><span class="ap">9</span></p><p class="d"><span class="solo-nav"><s>USD 12</s> · El primer año</span><span class="solo-normal">Al año</span></p><div class="cdp solo-nav"><small>Este precio termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div><p class="t"><span class="solo-nav">Después del primer año se renueva a USD 12. </span>Cancelas cuando quieras.</p><a class="btn gold go" href="#precio">Quiero mi año</a></div>
    <div class="pr"><h3>Mes a mes</h3><p class="n"><small>desde USD</small>2</p><p class="d">Al mes</p><p class="t">Pagas solo el mes. Cancelas cuando quieras.</p><a class="btn gomes" href="#precio">Empezar por un mes</a></div>
-   <div class="pr"><span class="cinta">Para regalar</span><h3>Regala un año</h3><p class="n"><small>USD</small><span class="rp">10</span></p><p class="d"><span class="solo-reg"><s>USD 13</s> · </span>Un solo pago</p><p class="t">El juego, tu carta y un año completo de Refugio Diario. No se renueva.</p><a class="btn gre" href="https://app.sanatumentte.net/regalar/">Quiero regalarlo</a></div>
+   <div class="pr"><span class="cinta">Para regalar</span><h3>Regala un año</h3><p class="n"><small>USD</small><span class="rp">10</span></p><p class="d"><span class="solo-reg"><s>USD 13</s> · </span>Un solo pago</p><div class="cdp solo-nav"><small>Este precio termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div><p class="t">El juego, tu carta y un año completo de Refugio Diario. No se renueva.</p><a class="btn gre" href="https://app.sanatumentte.net/regalar/">Quiero regalarlo</a></div>
   </div>
   <div class="why solo"><p class="lab">¿por qué tan económico?</p><h2>Porque esta app nació para ayudarte a <i>vivir con sentido</i></h2>
    <p>Refugio Diario no nació para vender. Nació porque muchas personas viven cansadas, ansiosas o sin rumbo, y quieren volver a Dios y a sí mismas, pero no saben por dónde empezar.</p>
@@ -621,7 +628,7 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
 
 <dialog id="vis" aria-labelledby="vt"><div class="vc"><b id="vt"></b><button type="button" id="vx">Cerrar</button></div><div class="vb" id="vb"></div></dialog>
 <div class="bar"><div class="wrap">
- <div class="bl solo-nav"><small>Anual · hasta el 25 dic</small><s>USD 12</s><b>USD 9</b><em>el primer año</em></div>
+ <div class="bl solo-nav"><small>Anual · <span class="lgt">hasta el 25 dic</span><span class="smt">termina en <i data-t="d" style="font-style:normal">00</i>d <i data-t="h" style="font-style:normal">00</i>:<i data-t="m" style="font-style:normal">00</i>:<i data-t="s" style="font-style:normal">00</i></span></small><s>USD 12</s><b>USD 9</b><em>el primer año</em></div>
  <div class="bl solo-normal"><small>Plan anual</small><b>USD 12</b><em>al año</em></div>
  <span class="cd bcd solo-nav" aria-label="Tiempo que queda del precio de lanzamiento"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span>
  <a class="btn gold go" href="#precio"><span class="lg">Empezar mi Refugio</span><span class="sm">Empezar</span></a>
@@ -665,12 +672,12 @@ setInterval(()=>{hi=(hi+1)%ims.length;ims.forEach((m,k)=>m.classList.toggle('on'
 const ic={luna:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',paso:'<path d="M5 19h4v-4h4v-4h4V7h3"/>',sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',cor:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>'};
 ic.lazo='<circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/>';ic.ola='<path d="M3 10c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/>';ic.ruta='<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>';
 const A=[
- ["rodillas.jpg","Ansiedad y preocupación","¿La preocupación por lo que viene <i>ocupa tu mente</i> la mayor parte del día?","luna","Herramientas para calmar la ansiedad","Ejercicios breves para volver al presente y audios guiados para soltar la preocupación."],
- ["abrazo.jpg","Autoestima e identidad","¿Te cuesta <i>reconocer tu valor</i> y lo que ya has logrado?","cor","Tu identidad, a la luz de Dios","Reconoces tus fortalezas y registras cada día tus logros y bendiciones."],
- ["cuando.jpg","Relaciones","¿Hay relaciones que <i>te desgastan</i> o te cuesta poner límites?","lazo","Vínculos más sanos","Herramientas para comunicarte con calma y cuidar tu corazón sin perderte a ti."],
- ["escribe.jpg","Regulación emocional","¿Sientes que tus emociones <i>te desbordan</i> o vives en piloto automático?","ola","Pausas para regularte","Identificas lo que sientes y lo atiendes con una pausa guiada en la mañana, la tarde o la noche."],
- ["dudas-banca.jpg","Fe en medio del proceso","¿Te cuesta <i>sostener tu fe</i> cuando atraviesas un momento difícil?","paso","Un paso diario con Dios","Un versículo para tu vida real, explicado con sencillez, que te acompaña en lo que vives."],
- ["campo.jpg","Propósito y sentido","¿Sientes que avanzas <i>sin un rumbo claro</i> en tu vida?","ruta","Un camino con propósito","Cada mes recorres un camino de 28 pasos para vivir con más sentido, un día a la vez."]
+ ["rodillas.jpg","Ansiedad y preocupación","¿La preocupación por lo que viene <i>ocupa tu mente</i> la mayor parte del día?","ola","Audios para calmar tu mente","Uno te guía para respirar y volver al presente. Otro te ayuda a distinguir entre preocuparte y resolver."],
+ ["abrazo.jpg","Autoestima e identidad","¿Te cuesta <i>reconocer tu valor</i> y lo que ya has logrado?","cor","Audios para hablarte mejor","Sobre la autocrítica y la comparación. Además, un espacio para anotar cada día tus bendiciones y tus logros."],
+ ["cuando.jpg","Relaciones","¿Hay una relación que <i>te desgasta</i> o algo que te cuesta perdonar?","lazo","Audios para cuidar tu corazón","Para reconocer qué depende de ti, y para entender que perdonar no es olvidar ni siempre volver."],
+ ["cansancio.jpg","Cansancio y descanso","¿Llegas a la noche <i>sin fuerzas</i> y tu mente sigue repasando pendientes?","luna","Pausas para soltar la carga","Audios para cuando el agotamiento te supera, una pausa en la mañana, otra en la tarde y una más larga para cerrar tu día."],
+ ["dudas-banca.jpg","Fe en medio del proceso","¿Te cuesta <i>sostener tu fe</i> cuando atraviesas un momento difícil?","paso","Un versículo en cada paso","Explicado con sencillez y con una pregunta para tu vida. También hay audios para cuando dudas de ti o de Dios."],
+ ["campo.jpg","Propósito y sentido","¿Sientes que avanzas <i>sin un rumbo claro</i> en tu vida?","ruta","Un Camino de 28 pasos","El primero se llama «Un año con propósito»: 4 audios largos y 24 lecciones cortas con ejercicios, un paso al día."]
 ];
 const chips=$('chips'),panel=$('ads');
 chips.innerHTML=A.map((a,i)=>`<button class="chip" role="tab" type="button" aria-selected="${i===0}"><span>0${i+1}</span>${a[1]}</button>`).join('');
@@ -682,7 +689,7 @@ cb.forEach((b,i)=>b.addEventListener('click',()=>showAd(i)));showAd(0);
 // Carrusel de lo esencial
 const S=[
  ["04-paso-dia.jpg","Un paso al día","Un versículo para tu vida real y un ejercicio interactivo, de 3 a 8 minutos."],
- ["13-reproductor.jpg","La voz de Camila","Audios que unen la Palabra con herramientas de la psicología."],
+ ["13-reproductor.jpg","La voz de Camila","Audios meditativos: bajas el ritmo, respiras y reflexionas en la Palabra con herramientas de la psicología."],
  ["05-mapa.jpg","Tu Camino del mes","28 pasos con un tema para tu vida. Avanzas a tu ritmo y nunca empiezas de cero."],
  ["12-situacion.jpg","Cuando lo necesites","Un mensaje de Camila para los momentos difíciles del día."],
  ["08-insignia.jpg","Premios e insignias","Cada paso te da semillas y cada semana una insignia que celebra tu avance."],

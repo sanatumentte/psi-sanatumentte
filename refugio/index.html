@@ -409,7 +409,11 @@ footer b{color:var(--menu)}
 .opa .sw button{min-height:44px;border:0;border-radius:10px;background:transparent;color:#fff;font:800 14px Montserrat,sans-serif;cursor:pointer}
 .opa .sw button[aria-checked=true]{background:var(--oro);color:var(--menu)}
 .pr .opa .ds{margin:10px 0 0;background:var(--sup);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;text-align:left}
-.pr .opa .ds b{color:var(--pet)}
+.pr .opa .ds b,.opah .ds b{color:var(--pet)}
+.opah{margin-top:12px;background:var(--pet);border-radius:16px;padding:10px;max-width:520px}.opah small{display:block;margin:0 0 6px 4px;font-size:12px;font-weight:800;color:#FFE7B8}
+.opah .ds{margin:8px 0 0;background:var(--sup);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:13.5px;line-height:1.45}
+.bar .opab{display:block;margin-top:8px}.bar .opab .sw{max-width:460px;margin-left:auto;background:rgba(0,0,0,.25)}.bar .opab .sw button{min-height:34px;font-size:13px}
+.bar .opab .sw{grid-template-columns:1.6fr 1fr}.bar .opab .sw button{white-space:nowrap;padding:0 6px}@media(max-width:380px){.bar .opab .sw button{font-size:12px}}
 .pr .cinta{position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--terra);color:#fff;border-radius:999px;padding:5px 14px;font-size:12px;font-weight:800}
 .why.solo{max-width:760px;margin:54px auto 0;text-align:center}.why.solo .sign{justify-content:center}
 @media(max-width:900px){.ngrid,.dos,.tres,.niv{grid-template-columns:minmax(0,1fr)}.tres{gap:30px}.lugar{min-height:440px}.nbtn{max-width:none}.nhero{padding-top:16px}.nhero .caja{width:min(72vw,300px)}.abrir .caja{width:min(82vw,340px)}.lugar .per{height:112px}
@@ -497,6 +501,7 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
      <a class="hp1 go" href="#precio"><small><span class="solo-nav">lanzamiento · </span>plan anual</small><s class="solo-nav">USD 12</s><b>USD <span class="ap">9</span></b><em>Elegir anual</em></a>
      <a class="hp1 hp2 gomes" href="#precio"><small>o plan mensual</small><b>desde USD 2</b><em>Elegir mensual</em></a>
     </div>
+    <div class="opa opah"><small>¿Cómo quieres pagar el año?</small><div class="sw" role="radiogroup" aria-label="Forma de pago del año"><button type="button" role="radio" aria-checked="true" data-m="unico">Pago único</button><button type="button" role="radio" aria-checked="false" data-m="auto">Automático</button></div><p class="ds" data-m="unico"><b>Pago único.</b> PSE, Nequi, Bancolombia, tarjeta o PayPal. No se renueva solo: te avisamos antes de que termine.</p><p class="ds" data-m="auto" hidden><b>Renovación automática.</b> Tarjeta o PayPal. <span class="solo-nav">Después del primer año se renueva a USD 12. </span><span class="solo-normal">Se renueva cada año. </span>Cancelas cuando quieras.</p></div>
     <div class="cdp solo-nav"><small>El precio anual de USD 9 termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div>
     <div class="ctas">
      <a class="btn go" href="#semana">Empezar mi Refugio</a>
@@ -645,7 +650,7 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
  <div class="bl solo-normal"><small>Plan anual</small><b>USD 12</b><em>al año</em></div>
  <span class="cd bcd solo-nav" aria-label="Tiempo que queda del precio de lanzamiento"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span>
  <a class="btn gold go" href="#precio"><span class="lg">Empezar mi Refugio</span><span class="sm">Empezar</span></a>
-</div></div>
+</div><div class="wrap opa opab"><div class="sw" role="radiogroup" aria-label="Forma de pago del año"><button type="button" role="radio" aria-checked="true" data-m="unico">Pago único · PSE, Nequi</button><button type="button" role="radio" aria-checked="false" data-m="auto">Automático</button></div></div></div>
 
 <script>
 {
@@ -744,9 +749,9 @@ $('month').innerHTML=M.map((w,i)=>`<div class="wkc" style="--img:url(img/${w[0]}
 document.querySelectorAll('.rp').forEach(x=>x.textContent=REGNAV?'10':'13');document.querySelectorAll('.ap').forEach(x=>x.textContent=NAVIDAD?'9':'12');
 document.querySelectorAll('a.go').forEach(a=>a.href=PAGO.ano);document.querySelectorAll('a.goa').forEach(a=>a.href=PAGO.unico);
 // Tarjeta anual: pago único (PSE, Nequi) o renovación automática
-document.querySelectorAll('.opa').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;const m=b.dataset.m;
- o.querySelectorAll('button[data-m]').forEach(x=>x.setAttribute('aria-checked',x===b));o.querySelectorAll('.ds').forEach(p=>p.hidden=p.dataset.m!==m);
- const a=o.parentElement.querySelector('a.goa');if(a)a.href=m==='unico'?PAGO.unico:PAGO.ano;}));document.querySelectorAll('a.gomes').forEach(a=>a.href=PAGO.mes);
+const ponPago=m=>{document.querySelectorAll('.sw button[data-m]').forEach(x=>x.setAttribute('aria-checked',x.dataset.m===m));document.querySelectorAll('.opa .ds').forEach(p=>p.hidden=p.dataset.m!==m);
+ document.querySelectorAll('a.go').forEach(a=>a.href=m==='unico'?PAGO.unico:PAGO.ano);};
+document.querySelectorAll('.sw').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b)ponPago(b.dataset.m);}));ponPago('unico');document.querySelectorAll('a.gomes').forEach(a=>a.href=PAGO.mes);
 if(SRC&&/^[\w-]{1,30}$/.test(SRC))document.querySelectorAll('a.gre').forEach(a=>a.href+='?src='+SRC);
 // Píxel: InitiateCheckout al tocar un botón de pago (el del regalo se mide en su propia página)
 document.querySelectorAll('a.go,a.gomes').forEach(a=>a.addEventListener('click',()=>{if(!window.fbq)return;const m=a.classList.contains('gomes');const u=a.href.includes('W109115729T');

@@ -14,6 +14,7 @@ h1{font:500 27px/1.25 Fraunces,serif;color:#165a6c;margin:0 0 6px}p{margin:0 0 8
 .g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;justify-items:center}.g span{font-size:14px;font-weight:700;color:#5f7f80;padding:6px 0}
 .g button{width:44px;height:44px;border-radius:50%;border:0;background:#e0eeec;color:#047578;font:700 16px Quicksand,sans-serif;cursor:pointer;position:relative}
 .g button:disabled{background:none;color:#75878a;font-weight:500;text-decoration:line-through;cursor:default}.g button.on{background:#047578;color:#fff}.g button.ya{background:#dabb81;color:#4a3405}
+.g button.no,.g button.no:disabled{background:#fbe1de;color:#b3261e;font-weight:700;box-shadow:inset 0 0 0 2px #b3261e}.av .rj{color:#b3261e}
 .ti{background:#f5e8da;color:#165a6c;font-weight:700;text-align:center;border-radius:10px;padding:12px;margin:0 0 18px}
 .et{font-weight:700;color:#165a6c;margin:0 0 4px}.zo{font-size:14px;color:#5f7f80;margin:0 0 10px}
 .h,.b{display:block;width:100%;min-height:52px;border:1px solid #81a9a7;background:#fff;color:#165a6c;border-radius:10px;margin:0 0 10px;font:700 17px Quicksand,sans-serif;cursor:pointer}.h:hover{background:#e9f1f0}
@@ -82,7 +83,7 @@ button:focus-visible{outline:3px solid #dabb81;outline-offset:2px}
     el("ant").onclick=function(){ mes=meses[im-1]; d0=""; pinta(); }; el("sig").onclick=function(){ mes=meses[im+1]; d0=""; pinta(); };
     var ult=new Date(Date.UTC(+mes.slice(0,4),+mes.slice(5),0)).getUTCDate(), h=["lu","ma","mi","ju","vi","sá","do"].map(function(x){return "<span>"+x+"</span>"}).join("");
     for(var v=(dw(mes+"-01")+6)%7;v>0;v--) h+="<span></span>";
-    for(var i=1;i<=ult;i++){ var d=mes+"-"+("0"+i).slice(-2), y=elegida(d), c=tomado(d), puede=y||(!c&&!lleno&&libresDe(d).length); h+='<button data-d="'+d+'" class="'+(y||c?"ya":d===d0?"on":"")+'" '+(puede?"":"disabled ")+'aria-label="'+tx(d)+(y?", elegido":c?", ya tienes sesión":"")+'">'+i+'</button>'; }
+    for(var i=1;i<=ult;i++){ var d=mes+"-"+("0"+i).slice(-2), y=elegida(d), c=tomado(d), no=!y&&!c&&aviso&&(aviso.mal||[]).indexOf(d)>=0, puede=y||(!c&&!lleno&&libresDe(d).length); h+='<button data-d="'+d+'" class="'+(y||c?"ya":d===d0?"on":no?"no":"")+'" '+(puede?"":"disabled ")+'aria-label="'+tx(d)+(y?", elegido":c?", ya tienes sesión":no?", no se pudo agendar a esa hora":"")+'">'+i+'</button>'; }
     el("dias").innerHTML=h; derecha(N,lleno);
     el("dias").querySelectorAll("button").forEach(function(b){ b.onclick=function(){ var d=b.dataset.d, y=elegida(d); if(y) S=S.filter(function(t){return t!==y}); ir(d); }; }); }
   function ir(d){ d0=d; mes=d.slice(0,7); pinta(); if(innerWidth<=760) el("de").scrollIntoView({behavior:"smooth",block:"start"}); }
@@ -112,7 +113,7 @@ button:focus-visible{outline:3px solid #dabb81;outline-offset:2px}
     P.forEach(function(d){ if(S.length>=total()||tomado(d)) return; var t=libresDe(d).filter(function(t){return hora(t)===h0})[0]; if(t) S.push(t); else no.push(d); });
     no.sort(); aviso=null;
     if(no.length){ var dias=[]; no.forEach(function(d){ semanaLibre(d).forEach(function(x){ dias.push([x,"Ver horas del "+tx(x)]); }); });
-      var una=no.length===1; aviso={t:"<b>El "+lista(no.map(tx))+" a las "+h0+" no está"+(una?"":"n")+" disponible"+(una?"":"s")+"</b>, así que no "+(una?"la":"las")+" incluí. "+(S.length<total()?(dias.length?"Elige otra hora para "+(una?"esa semana":"esas semanas")+":":"Elige otro día en el calendario."):"Completé tus sesiones con las otras semanas. Revisa las fechas antes de reservar."),dias:dias}; }
+      var una=no.length===1; aviso={mal:no,t:"<b class=\"rj\">El "+lista(no.map(tx))+" a las "+h0+" no está"+(una?"":"n")+" disponible"+(una?"":"s")+"</b>, así que no "+(una?"la":"las")+" incluí. "+(S.length<total()?(dias.length?"Elige otra hora para "+(una?"esa semana":"esas semanas")+":":"Elige otro día en el calendario."):"Completé tus sesiones con las otras semanas. Revisa las fechas antes de reservar."),dias:dias}; }
     else if(S.length<total()) aviso={t:"Dentro de las fechas de tu paquete no caben más "+SEM[dw(b)]+(/s$/.test(SEM[dw(b)])?"":"s")+". Elige otro día para "+(total()-S.length===1?"la que falta":"las que faltan")+"."};
     pinta(); }
 
@@ -126,7 +127,7 @@ button:focus-visible{outline:3px solid #dabb81;outline-offset:2px}
     if(r.error==="enlace"||r.error==="vencido") return problema(r.error);
     if(r.libres){ D=Object.assign(r,{ok:1}); }
     if(r.error==="ocupada"){ var oc=r.ocupadas; S=H.filter(function(t){return oc.indexOf(t)<0}); mueve=era; d0=""; var L=oc.map(function(t){return tx(dia(t))+" a las "+hora(t)}), dias=[]; oc.forEach(function(t){ semanaLibre(dia(t)).forEach(function(x){ if(!dias.some(function(q){return q[0]===x})) dias.push([x,"Ver horas del "+tx(x)]); }); });
-      aviso={t:"<b>El "+lista(L)+" se ocupó hace un momento.</b> Todavía no reservé nada. Elige otra hora:",dias:dias}; }
+      mes=dia(oc[0]).slice(0,7); aviso={mal:oc.map(dia),t:"<b class=\"rj\">El "+lista(L)+" se ocupó hace un momento.</b> Todavía no reservé nada. Elige otra hora:",dias:dias}; }
     else if(r.libres){ aviso=null; abrir(); aviso={t:"Tu agenda cambió mientras elegías. Todavía no reservé nada: revisa las fechas y elige de nuevo."}; if(!el("k").hidden) pinta(); return; }
     else { S=H; mueve=era; aviso={t:"<b>No se reservó nada.</b> Inténtalo otra vez en un momento."}; }
     pinta(); }

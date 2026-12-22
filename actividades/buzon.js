@@ -1,4 +1,4 @@
-/* buzon.js — Sana tu Mentte (2026-11-25). Lo carga sesion-segura en cada recurso compartido.
+/* buzon.js — Sana tu Mentte (2026-11-25; 2026-12-21: enlace desactivable). Lo carga sesion-segura en cada recurso compartido.
    Lo que se escribe (en sesión o en el celular) se guarda CIFRADO en el buzón a los pocos segundos.
    Al abrir el mismo enlace en otro equipo se baja lo más reciente. La app de Camila lo lee y lo pasa al caso sola.
    La llave sale del token del enlace: el buzón (Google) solo ve texto cifrado. */
@@ -47,6 +47,7 @@
   listo.then(function(){ return fetch(URL_BUZON+'?id='+ID).then(function(r){ return r.json(); }); }).then(function(r){
     /* hora de lo guardado en este equipo (también lo anterior al buzón: _t dentro de cada clave) */
     var tDatos=0, ks=misClaves(); Object.keys(ks).forEach(function(k){ try{ var o=JSON.parse(ks[k]); if(o&&+o._t>tDatos) tDatos=+o._t; }catch(e){} });
+    if(r && r.off){ apagar(ks); return; }                      /* enlace desactivado por Camila: se borra de este equipo */
     var hayDatos=Object.keys(ks).length>0;
     if(!r || !r.t || !r.eq){ if(hayDatos){ if(!(+ls.getItem(LC))) ls.setItem(LC, String(tDatos||Date.now())); subir(); } return; }
     var local = Math.max(+ls.getItem(LC)||0, +ls.getItem(LT)||0, tDatos);
@@ -61,6 +62,13 @@
       location.reload();
     });
   }).catch(function(){});
+
+  /* Enlace desactivado (2026-12-21): se borra lo de este enlace en este equipo y se tapa la página */
+  function apagar(ks){ window.__buzonRecargando = true; clearTimeout(tSub); window.__buzonCambio = function(){};
+    var borrar=[]; for(var i=0;i<ls.length;i++){ var k=ls.key(i); if(ks.hasOwnProperty(k.replace(/:hist$/,''))||k===LT||k===LC) borrar.push(k); }
+    borrar.forEach(function(k){ ls.removeItem(k); });
+    try{ history.replaceState(null,'',location.pathname); }catch(e){}
+    document.body.innerHTML='<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#eef6f3,#fbf3ec);font-family:Nunito,system-ui,sans-serif;color:#1f3d45;text-align:center"><div style="background:#fff;border-radius:24px;padding:28px 22px;max-width:340px;box-shadow:0 10px 40px rgba(31,61,69,.14)"><div style="font-size:2rem">🔒</div><h2 style="font-size:1.2rem;margin:.4em 0">Este enlace ya no está activo</h2><p style="color:#4a6670;line-height:1.45">Por tu seguridad se cerró. Si lo necesitas, pídele a tu psicóloga un enlace nuevo.</p></div></div>'; }
 
   /* Aviso discreto abajo a la izquierda */
   var av=null, tav=null;

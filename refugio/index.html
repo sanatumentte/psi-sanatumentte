@@ -485,6 +485,7 @@ html:not(.mregalo) .ver-reg{display:none!important}.mregalo .ver-yo{display:none
 .bar.ver-reg{transition:transform .25s}.bar.ver-reg.baja{transform:translateY(110%)}
 .greg .seg{margin:14px auto 0;max-width:34em;font-size:15px;line-height:1.5;color:#F3E9DB}.greg .seg.med{margin-top:8px;font-size:14px;color:#FFE7B8}
 .greg .vm2{display:inline-block;margin-top:16px;padding:6px;color:#fff;font-weight:600}
+[data-pl]{white-space:nowrap}.mon{font:600 .42em Montserrat,sans-serif;margin-left:.3em}.cdp .mon,.hgift .mon{font-size:.8em}.pr .n.loc{font-size:36px}
 </style>
 <!-- Píxel «Pixel Sana tu Mentte» -->
 <script>
@@ -511,12 +512,12 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
    <h1>Regala un año de calma <i class="solo-nav">esta Navidad</i></h1>
    <img class="cof" src="img/regalo-cofre.jpg" alt="El cofre que abre quien recibe el regalo">
    <p class="lead">Quien lo recibe vive un juego corto, abre un cofre y encuentra una carta tuya y un año de Refugio Diario.</p>
-   <p class="pz"><s class="solo-reg">USD 13</s>USD <span class="rp">10</span><small>Un solo pago, no se renueva</small></p>
+   <p class="pz"><s class="solo-reg" data-pl="n">USD 13</s><span data-pl="a">USD <span class="rp">10</span></span><small><span class="usdch" hidden>USD <span class="rp">10</span> · </span>Un solo pago, no se renueva</small></p>
    <a class="btn gold gre" href="https://app.sanatumentte.net/regalar/">Pagar ya</a>
    <a class="btn mas" href="#regalo">Quiero más información</a>
    <p class="seg">Pagas en Hotmart con tu correo y enseguida preparas los nombres y tu carta. <b>El año empieza cuando esa persona lo activa</b><span class="solo-nav">, así que puedes comprarlo hoy y entregarlo en Navidad</span>.</p>
    <p class="seg med">En Colombia: PSE, Nequi, Bancolombia, tarjeta o PayPal. Otros países: tarjeta o PayPal.</p>
-   <div class="cdp solo-nav"><small>El precio de USD 10 termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div>
+   <div class="cdp solo-nav"><small>El precio de <span data-pl="a">USD 10</span> termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div>
   </div>
   <div class="hgrid ver-yo">
    <div class="htext">
@@ -533,7 +534,7 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
      <a class="btn go" href="#semana">Empezar mi Refugio</a>
      <small>Cancelas cuando quieras<span class="solo-nav"> · precio hasta el 25 de diciembre</span></small>
     </div>
-    <a class="hgift" id="hreg" href="#regalo"><span class="solo-nav">Regálalo esta Navidad · <span class="rp">10</span> USD</span><span class="solo-normal">Regala un año</span></a>
+    <a class="hgift" id="hreg" href="#regalo"><span class="solo-nav">Regálalo esta Navidad · <span data-pl="a"><span class="rp">10</span> USD</span></span><span class="solo-normal">Regala un año</span></a>
    </div>
    <div class="stage" aria-label="Pantallas de la app">
     <div class="halo"></div>
@@ -563,7 +564,7 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
   </div>
   <div class="snav"><button type="button" id="tp" aria-label="Anterior">‹</button><button type="button" id="tn" aria-label="Siguiente">›</button></div>
   <div class="dem"><p>¿Quieres verlo completo antes de regalarlo?</p><div><a class="btn" href="ver-regalar/index.html" data-ver="regalar">Ver cómo lo preparas</a><a class="btn" href="ver-recibir/index.html" data-ver="recibir">Ver lo que va a vivir</a></div></div>
-  <div class="gfin"><div><b><s class="solo-reg">USD 13</s> USD <span class="rp">10</span></b><small>El juego, tu carta y un año completo. Un solo pago, no se renueva.</small><div class="cdp solo-nav"><small>El precio de USD 10 termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div></div><a class="btn gold gre" href="https://app.sanatumentte.net/regalar/">Quiero regalarlo</a></div>
+  <div class="gfin"><div><b><s class="solo-reg" data-pl="n">USD 13</s> <span data-pl="a">USD <span class="rp">10</span></span></b><small>El juego, tu carta y un año completo. Un solo pago, no se renueva.</small><div class="cdp solo-nav"><small>El precio de <span data-pl="a">USD 10</span> termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div></div><a class="btn gold gre" href="https://app.sanatumentte.net/regalar/">Quiero regalarlo</a></div>
  </div>
 </section>
 
@@ -640,7 +641,7 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
   <div class="tres">
    <div class="pr re"><span class="cinta solo-nav">Lanzamiento</span><h3>Un año para mí</h3><p class="n"><small>USD</small><span class="ap">9</span></p><p class="d"><span class="solo-nav"><s>USD 12</s> · El primer año</span><span class="solo-normal">Al año</span></p><div class="cdp solo-nav"><small>Este precio termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div><div class="t opa"><div class="sw" role="radiogroup" aria-label="Forma de pago"><button type="button" role="radio" aria-checked="true" data-m="unico">Pago único</button><button type="button" role="radio" aria-checked="false" data-m="auto">Automático</button></div><p class="ds" data-m="unico"><b>Pago único.</b> PSE, Nequi, Bancolombia, tarjeta o PayPal. No se renueva solo: te avisamos antes de que termine.</p><p class="ds" data-m="auto" hidden><b>Renovación automática.</b> Tarjeta o PayPal. <span class="solo-nav">Después del primer año se renueva a USD 12. </span><span class="solo-normal">Se renueva cada año. </span>Cancelas cuando quieras.</p></div><a class="btn gold go goa" href="#precio">Quiero mi año</a></div>
    <div class="pr"><h3>Mes a mes</h3><p class="n"><small>desde USD</small>2</p><p class="d">Al mes</p><p class="t">Pagas solo el mes. Cancelas cuando quieras.</p><a class="btn gomes" href="#precio">Empezar por un mes</a></div>
-   <div class="pr"><span class="cinta">Para regalar</span><h3>Regala un año</h3><p class="n"><small>USD</small><span class="rp">10</span></p><p class="d"><span class="solo-reg"><s>USD 13</s> · </span>Un solo pago</p><div class="cdp solo-nav"><small>Este precio termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div><p class="t">El juego, tu carta y un año completo de Refugio Diario. No se renueva.</p><a class="btn gre" href="https://app.sanatumentte.net/regalar/">Quiero regalarlo</a></div>
+   <div class="pr"><span class="cinta">Para regalar</span><h3>Regala un año</h3><p class="n" data-pl="a"><small>USD</small><span class="rp">10</span></p><p class="d"><span class="solo-reg"><s data-pl="n">USD 13</s> · </span>Un solo pago</p><div class="cdp solo-nav"><small>Este precio termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div><p class="t">El juego, tu carta y un año completo de Refugio Diario. No se renueva.</p><a class="btn gre" href="https://app.sanatumentte.net/regalar/">Quiero regalarlo</a></div>
   </div>
   <div class="why solo"><p class="lab">¿por qué tan económico?</p><h2>Porque esta app nació para ayudarte a <i>vivir con sentido</i></h2>
    <p>Refugio Diario no nació para vender. Nació porque muchas personas viven cansadas, ansiosas o sin rumbo, y quieren volver a Dios y a sí mismas, pero no saben por dónde empezar.</p>
@@ -671,7 +672,7 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
 </footer>
 
 <dialog id="vis" aria-labelledby="vt"><div class="vc"><b id="vt"></b><button type="button" id="vx">Cerrar</button></div><div class="vb" id="vb"></div></dialog>
-<div class="bar ver-reg"><div class="wrap"><div class="bl"><small>Para regalar<span class="solo-nav"> · termina en <i data-t="d" style="font-style:normal">00</i>d <i data-t="h" style="font-style:normal">00</i>:<i data-t="m" style="font-style:normal">00</i>:<i data-t="s" style="font-style:normal">00</i></span></small><s class="solo-reg">USD 13</s><b>USD <span class="rp">10</span></b><em>un solo pago</em></div><a class="btn gold gre" href="https://app.sanatumentte.net/regalar/">Pagar ya</a></div></div>
+<div class="bar ver-reg"><div class="wrap"><div class="bl"><small>Para regalar<span class="solo-nav"> · termina en <i data-t="d" style="font-style:normal">00</i>d <i data-t="h" style="font-style:normal">00</i>:<i data-t="m" style="font-style:normal">00</i>:<i data-t="s" style="font-style:normal">00</i></span></small><s class="solo-reg" data-pl="n">USD 13</s><b data-pl="a">USD <span class="rp">10</span></b><em>un solo pago</em></div><a class="btn gold gre" href="https://app.sanatumentte.net/regalar/">Pagar ya</a></div></div>
 <div class="bar ver-yo"><div class="wrap">
  <div class="bl solo-nav"><small>Anual · <span class="lgt">hasta el 25 dic</span><span class="smt">termina en <i data-t="d" style="font-style:normal">00</i>d <i data-t="h" style="font-style:normal">00</i>:<i data-t="m" style="font-style:normal">00</i>:<i data-t="s" style="font-style:normal">00</i></span></small><s>USD 12</s><b>USD 9</b><em>el primer año</em></div>
  <div class="bl solo-normal"><small>Plan anual</small><b>USD 12</b><em>al año</em></div>
@@ -775,6 +776,19 @@ $('month').innerHTML=M.map((w,i)=>`<div class="wkc" style="--img:url(img/${w[0]}
 // Precios y enlaces: regalo, anual y mensual
 document.querySelectorAll('.rp').forEach(x=>x.textContent=REGNAV?'10':'13');document.querySelectorAll('.ap').forEach(x=>x.textContent=NAVIDAD?'9':'12');
 document.querySelectorAll('a.go').forEach(a=>a.href=PAGO.ano);document.querySelectorAll('a.goa').forEach(a=>a.href=PAGO.unico);
+// Precio del regalo en la moneda de cada país: el valor que cobra Hotmart. Lo lee cada 4 horas la tarea «Precios de Hotmart por pais» (repositorio psi-sanatumentte) y queda en la rama precios.
+// El país sale de la zona horaria del celular. Sin país, sin lectura o con más de 14 horas: se queda en USD.
+(async()=>{const Z={Bogota:'CO',Lima:'PE',Santiago:'CL',Punta_Arenas:'CL',Coyhaique:'CL',Easter:'CL',La_Paz:'BO',Guatemala:'GT'};
+ 'Mexico_City Cancun Merida Monterrey Matamoros Chihuahua Ciudad_Juarez Ojinaga Mazatlan Bahia_Banderas Hermosillo Tijuana'.split(' ').forEach(z=>Z[z]='MX');
+ const F={CO:['$','COP','.'],PE:['S/ ','',','],MX:['$','MXN',','],CL:['$','CLP','.'],BO:['Bs ','',','],GT:['Q ','',',']};
+ try{const prueba=!location.hostname.endsWith('sanatumentte.net')&&new URLSearchParams(location.search).get('pais'); // ?pais= solo funciona en el borrador
+  const c=prueba||Z[Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop()];if(!F[c])return;
+  const j=await(await fetch('https://raw.githubusercontent.com/sanatumentte/psi-sanatumentte/precios/precios.json')).json();
+  const n=j.regalo.normal[c],a=REGNAV?j.regalo.promo[c]:n;if(!(n>0&&a>0)||Date.now()-Date.parse(j.leido)>14*36e5)return;
+  const t=v=>{const [e,d]=(Number.isInteger(v)?''+v:v.toFixed(2)).split('.');return F[c][0]+e.replace(/\B(?=(\d{3})+$)/g,F[c][2])+(d?(F[c][2]==='.'?',':'.')+d:'');};
+  document.querySelectorAll('[data-pl]').forEach(x=>{const act=x.dataset.pl==='a';x.textContent=t(act?a:n);x.classList.add('loc');if(act&&F[c][1]){const m=document.createElement('span');m.className='mon';m.textContent=F[c][1];x.append(m);}});
+  document.querySelectorAll('.usdch').forEach(x=>x.hidden=false);
+ }catch(e){}})();
 // Tarjeta anual: pago único (PSE, Nequi) o renovación automática
 const ponPago=m=>{document.querySelectorAll('.sw button[data-m]').forEach(x=>x.setAttribute('aria-checked',x.dataset.m===m));document.querySelectorAll('.opa .ds').forEach(p=>p.hidden=p.dataset.m!==m);
  document.querySelectorAll('a.go').forEach(a=>a.href=m==='unico'?PAGO.unico:PAGO.ano);};

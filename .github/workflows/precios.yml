@@ -1,0 +1,26 @@
+name: Precios de Hotmart por pais
+on:
+  schedule:
+    - cron: '17 */4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: precios
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leer precios (3 intentos)
+        run: |
+          mkdir /tmp/p && cp .github/precios/leer.mjs /tmp/p && cd /tmp/p
+          npm init -y >/dev/null && npm i playwright@1.56.1 --no-audit --no-fund
+          for i in 1 2 3; do CANAL=chrome timeout 90 node leer.mjs && break; sleep 15; done
+          test -s precios.json
+      - name: Guardar en la rama precios
+        run: |
+          mkdir /tmp/r && cp /tmp/p/precios.json /tmp/r && cd /tmp/r
+          git init -q -b precios && git add precios.json
+          git -c user.name=precios -c user.email=precios@users.noreply.github.com commit -qm "Precios de Hotmart"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" precios

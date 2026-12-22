@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Desactivar enlace · Sana tu Mentte</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#eef6f3,#fbf3ec);font-family:Nunito,system-ui,sans-serif;color:#1f3d45;text-align:center}
+.c{background:#fff;border-radius:24px;padding:28px 22px;max-width:360px;box-shadow:0 10px 40px rgba(31,61,69,.14)}
+h1{font-size:1.25rem;margin:.4em 0}p{color:#4a6670;line-height:1.45;margin:.4em 0}.i{font-size:2.2rem}
+</style>
+</head>
+<body>
+<div class="c"><div class="i" id="i">⏳</div><h1 id="t">Desactivando el enlace…</h1><p id="p">Un momento.</p></div>
+<script>
+/* Lo abre la app de Camila con 🚫 Desactivar enlace (2026-12-21). Solo con el token del enlace se calcula su id en el buzón. */
+(async function(){
+  var URL_BUZON='https://script.google.com/macros/s/AKfycbxSe9W1iauLBNlA7BZIOuLlm8vrZOjEmAVPY16sx1YMiu_RtFT4UVVLVzufufBURMFE/exec';
+  var tok=(location.hash||'').slice(1), $=function(i){return document.getElementById(i)};
+  try{ history.replaceState(null,'',location.pathname); }catch(e){}
+  function fin(ic,t,p){ $('i').textContent=ic; $('t').textContent=t; $('p').textContent=p; }
+  if(!/^[A-Za-z0-9]{4,16}$/.test(tok)) return fin('⚠️','Enlace no válido','Vuelve a tocar 🚫 Desactivar enlace desde la app.');
+  try{
+    var h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('sana-buzon:'+tok));
+    var id=Array.from(new Uint8Array(h)).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('').slice(0,32);
+    await fetch(URL_BUZON,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:id,off:1})});
+    var r=await fetch(URL_BUZON+'?id='+id).then(function(x){return x.json()});
+    if(r&&r.off) fin('✅','Enlace desactivado','Ese enlace ya no abre y se borrará del celular del paciente la próxima vez que lo abra. Sus respuestas siguen en tu app. Ya puedes cerrar esta pestaña.');
+    else fin('⚠️','No se pudo confirmar','Revisa tu conexión y vuelve a tocar 🚫 Desactivar enlace.');
+  }catch(e){ fin('⚠️','Sin conexión','Revisa tu internet y vuelve a tocar 🚫 Desactivar enlace.'); }
+})();
+</script>
+</body>
+</html>

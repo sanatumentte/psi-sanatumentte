@@ -227,8 +227,9 @@ function unir(a,b){
 let estado = base();
 if(!VISTA){ try{ const g = JSON.parse(localStorage.getItem(KEY)); if(g) estado = unir(base(), g); }catch(e){} }
 let ACTUALIZADA = false;
-if(ENL[3]){ try{ const b=ENL[3].replace(/-/g,'+').replace(/_/g,'/'), bin=atob(b+'==='.slice((b.length+3)%4));
-  const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))));
+if(ENL[3]){ try{ const z=ENL[3][0]==='z', b=(z?ENL[3].slice(1):ENL[3]).replace(/-/g,'+').replace(/_/g,'/'), b64=b+'==='.slice((b.length+3)%4);
+  /* «z…» = comprimido (así lo agregado en la plataforma siempre cabe en el enlace); si no, base64 normal */
+  const o=JSON.parse(z?LZString.decompressFromBase64(b64):new TextDecoder().decode(Uint8Array.from(atob(b64),c=>c.charCodeAt(0))));
   if(o&&typeof o==='object'){ const antes=JSON.stringify(estado); estado = unir(estado, o); ACTUALIZADA = !EN_SESION && antes!==JSON.stringify(base()) && antes!==JSON.stringify(estado);
     try{ localStorage.setItem(KEY, JSON.stringify(estado)); }catch(e){} } }catch(e){} }
 if(VISTA){ const h=hoyISO(); }

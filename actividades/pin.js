@@ -93,19 +93,19 @@
     if(document.getElementById('pinSana')) return;
     var css = document.createElement('style');
     css.textContent = '#pinSana{position:fixed;inset:0;z-index:2147483000;background:linear-gradient(160deg,#eef6f3,#fbf3ec);display:flex;align-items:center;justify-content:center;font-family:Nunito,Quicksand,system-ui,sans-serif;color:#1f3d45;padding:20px}'
-      + '#pinSana .c{background:#fff;border-radius:24px;box-shadow:0 10px 40px rgba(31,61,69,.14);padding:28px 24px;max-width:340px;width:100%;text-align:center}'
+      + '#pinSana *{box-sizing:border-box}#pinSana .pinC{margin:0;position:static;float:none;transform:none;background:#fff;border-radius:24px;box-shadow:0 10px 40px rgba(31,61,69,.14);padding:28px 24px;max-width:340px;width:100%;text-align:center}'
       + '#pinSana h2{font-size:1.25rem;margin:.3em 0 .2em}#pinSana p{font-size:.92rem;margin:.3em 0 1em;color:#4a6670;line-height:1.4}'
-      + '#pinSana .pts{display:flex;gap:12px;justify-content:center;margin:14px 0}#pinSana .pts i{width:16px;height:16px;border-radius:50%;border:2px solid #155e6b;display:block}#pinSana .pts i.on{background:#155e6b}'
-      + '#pinSana .tec{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}#pinSana .tec button{font-size:1.3rem;font-weight:700;font-family:inherit;padding:14px 0;border:0;border-radius:16px;background:#eef6f3;color:#1f3d45;cursor:pointer}'
-      + '#pinSana .tec button:active{background:#d5ebe4}#pinSana .msg{min-height:1.3em;font-size:.88rem;color:#b5654a;font-weight:700}'
-      + '#pinSana .olv{margin-top:14px;background:none;border:0;color:#155e6b;text-decoration:underline;font-size:.85rem;font-weight:600;font-family:inherit;cursor:pointer}';
+      + '#pinSana .pinPts{display:flex;gap:12px;justify-content:center;margin:14px 0}#pinSana .pinPts i{width:16px;height:16px;border-radius:50%;border:2px solid #155e6b;display:block}#pinSana .pinPts i.on{background:#155e6b}'
+      + '#pinSana .pinTec{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}#pinSana .pinTec button{font-size:1.3rem;font-weight:700;font-family:inherit;padding:14px 0;border:0;border-radius:16px;background:#eef6f3;color:#1f3d45;cursor:pointer}'
+      + '#pinSana .pinTec button:active{background:#d5ebe4}#pinSana .pinMsg{min-height:1.3em;font-size:.88rem;color:#b5654a;font-weight:700}'
+      + '#pinSana .pinOlv{margin-top:14px;background:none;border:0;color:#155e6b;text-decoration:underline;font-size:.85rem;font-weight:600;font-family:inherit;cursor:pointer}';
     document.head.appendChild(css);
     var d = document.createElement('div'); d.id = 'pinSana';
-    d.innerHTML = '<div class="c"><div style="font-size:2rem">🔒</div><h2></h2><p class="sub"></p><div class="pts"><i></i><i></i><i></i><i></i></div><div class="msg"></div>'
-      + '<div class="tec">' + [1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(function(x){ return x === '' ? '<span></span>' : '<button type="button" data-k="'+x+'">'+x+'</button>'; }).join('') + '</div>'
-      + (BLOQ ? '<button type="button" class="olv">Olvidé mi clave</button>' : '') + '</div>';
+    d.innerHTML = '<div class="pinC"><div style="font-size:2rem">🔒</div><h2></h2><p class="pinSub"></p><div class="pinPts"><i></i><i></i><i></i><i></i></div><div class="pinMsg"></div>'
+      + '<div class="pinTec">' + [1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(function(x){ return x === '' ? '<span></span>' : '<button type="button" data-k="'+x+'">'+x+'</button>'; }).join('') + '</div>'
+      + (BLOQ ? '<button type="button" class="pinOlv">Olvidé mi clave</button>' : '') + '</div>';
     document.body.appendChild(d); document.documentElement.style.overflow = 'hidden';
-    var h2 = d.querySelector('h2'), sub = d.querySelector('.sub'), pts = d.querySelectorAll('.pts i'), msg = d.querySelector('.msg');
+    var h2 = d.querySelector('h2'), sub = d.querySelector('.pinSub'), pts = d.querySelectorAll('.pinPts i'), msg = d.querySelector('.pinMsg');
     var pin = '', primero = '', fase = CREAR ? 'crear' : 'abrir';
     function textos(){
       if(fase === 'crear'){ h2.textContent = 'Crea tu clave'; sub.textContent = 'Elige 4 números. Con ellos se abren tus respuestas en este celular y nadie más puede verlas.'; }
@@ -129,9 +129,9 @@
         if(hex(sha(cat(k, te.encode('ver')))) === ver){ oRem.call(LS, K_INT); SS.setItem(S_LL, hex(k)); tocar(); location.reload(); return; }
         s(K_INT, String((+g(K_INT) || 0) + 1)); s('sana_pin_ultimo', String(Date.now()));
         pin = ''; pintar(); var w2 = espera(); msg.textContent = 'Clave incorrecta.' + (w2 ? ' Espera ' + w2 + ' s.' : ''); }, 30); }
-    d.querySelector('.tec').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; var k = b.getAttribute('data-k');
+    d.querySelector('.pinTec').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; var k = b.getAttribute('data-k');
       if(k === '⌫'){ pin = pin.slice(0, -1); return pintar(); } if(pin.length >= 4) return; pin += k; pintar(); if(pin.length === 4) setTimeout(listo, 120); });
-    var olv = d.querySelector('.olv');
+    var olv = d.querySelector('.pinOlv');
     if(olv) olv.onclick = function(){
       if(!confirm('Se borrará lo guardado en este celular y se volverá a traer lo que tu psicóloga tiene guardado de tus recursos. Luego crearás una clave nueva. ¿Continuar?')) return;
       var ks = []; for(var i=0;i<LS.length;i++){ var c = oKey.call(LS, i); if(protegida(c) || /^sana_pin_|^sana_buzon_/.test(c)) ks.push(c); }

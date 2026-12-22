@@ -9,6 +9,27 @@
 <script>/* Sesión segura (norma 2026-11-25): nada se pierde. Respaldo antes de reemplazar (últimas 15 en <clave>:hist),
    en sesión (.p) botón fijo «💾 Guardar en la plataforma» y aviso al cerrar si hay cambios sin pasar. */
 (function(){ if(window.__sesSegura) return; window.__sesSegura=1;
+  /* Enlace comprimido «z» (2026-12-21): lo guardado en el caso viaja completo aunque sea largo; aquí se expande antes de que lo lea el recurso */
+  try{ var hz=decodeURIComponent((location.hash||'').slice(1)), pz=hz.split('.'), cz=false;
+    for(var iz=1;iz<pz.length;iz++){ if(!/^z[A-Za-z0-9_-]{8,}$/.test(pz[iz])) continue;
+      var sz=pz[iz].slice(1).replace(/-/g,'+').replace(/_/g,'/'); sz+='==='.slice((sz.length+3)%4);
+      var jz=(function(s){var K='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=',M={},q;for(q=0;q<K.length;q++)M[K.charAt(q)]=q;
+        var L=s.length,R=32,gv=function(i){return M[s.charAt(i)]},D=[0,1,2],en=4,ds=4,nb=3,e='',out=[],w,c,d={v:gv(0),p:R,i:1};
+        function rd(n){var b=0,mp=Math.pow(2,n),p=1;while(p!=mp){var r=d.v&d.p;d.p>>=1;if(d.p==0){d.p=R;d.v=gv(d.i++);}b|=(r>0?1:0)*p;p<<=1;}return b;}
+        switch(rd(2)){case 0:c=String.fromCharCode(rd(8));break;case 1:c=String.fromCharCode(rd(16));break;default:return '';}
+        D[3]=c;w=c;out.push(c);
+        for(;;){ if(d.i>L) return '';
+          c=rd(nb);
+          if(c===0){D[ds++]=String.fromCharCode(rd(8));c=ds-1;en--;} else if(c===1){D[ds++]=String.fromCharCode(rd(16));c=ds-1;en--;} else if(c===2) return out.join('');
+          if(en==0){en=Math.pow(2,nb);nb++;}
+          if(D[c]) e=D[c]; else if(c===ds) e=w+w.charAt(0); else return null;
+          out.push(e); D[ds++]=w+e.charAt(0); en--; w=e;
+          if(en==0){en=Math.pow(2,nb);nb++;} } })(sz);
+      if(!jz||jz.charAt(0)!=='{') continue; JSON.parse(jz);
+      var by=new TextEncoder().encode(jz), bn=''; for(var k=0;k<by.length;k+=0x8000) bn+=String.fromCharCode.apply(null,by.subarray(k,k+0x8000));
+      pz[iz]=btoa(bn).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); cz=true; }
+    if(cz) history.replaceState(null,'',location.pathname+location.search+'#'+pz.join('.'));
+  }catch(e){}
   var H=location.hash||'', SES=/\.p$/.test(H), VISTA=/^#vista/i.test(H), t0=Date.now(), sucio=false;
   try{ var P=Storage.prototype, orig=P.setItem, hecho={};
     P.setItem=function(k,v){ try{ if(this===window.localStorage&&/^sana_/.test(k)&&!/:hist$|_enlace$|^sana_buzon_/.test(k)&&!window.__buzonRecargando){

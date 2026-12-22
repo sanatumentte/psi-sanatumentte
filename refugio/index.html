@@ -405,6 +405,11 @@ footer b{color:var(--menu)}
 .pr .d{margin:8px 0 0;font-weight:700;font-size:15px}.pr s{color:var(--soft);font-weight:500}.pr .t{flex:1;margin:14px 0 20px;color:var(--soft);font-size:15px}
 .pr .btn{width:100%;padding:0 12px;text-align:center}
 .pr.re{background:linear-gradient(rgba(10,26,54,.78),rgba(10,26,54,.86)),url(img/regalo-cumbre.jpg) center/cover;border-color:var(--oro);color:#fff}.pr.re h3,.pr.re .d{color:#fff}.pr.re .n{color:#FFE1A0}.pr.re .t,.pr.re s{color:#EFE3D3}
+.opa .sw{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.28)}
+.opa .sw button{min-height:44px;border:0;border-radius:10px;background:transparent;color:#fff;font:800 14px Montserrat,sans-serif;cursor:pointer}
+.opa .sw button[aria-checked=true]{background:var(--oro);color:var(--menu)}
+.pr .opa .ds{margin:10px 0 0;background:var(--sup);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;text-align:left}
+.pr .opa .ds b{color:var(--pet)}
 .pr .cinta{position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--terra);color:#fff;border-radius:999px;padding:5px 14px;font-size:12px;font-weight:800}
 .why.solo{max-width:760px;margin:54px auto 0;text-align:center}.why.solo .sign{justify-content:center}
 @media(max-width:900px){.ngrid,.dos,.tres,.niv{grid-template-columns:minmax(0,1fr)}.tres{gap:30px}.lugar{min-height:440px}.nbtn{max-width:none}.nhero{padding-top:16px}.nhero .caja{width:min(72vw,300px)}.abrir .caja{width:min(82vw,340px)}.lugar .per{height:112px}
@@ -602,7 +607,7 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
  <div class="wrap">
   <div class="center"><p class="lab">precios</p><h2>Elige <i>cómo empezar</i></h2><p class="lead solo-nav">Precio de lanzamiento hasta el 25 de diciembre.</p></div>
   <div class="tres">
-   <div class="pr re"><span class="cinta solo-nav">Lanzamiento</span><h3>Un año para mí</h3><p class="n"><small>USD</small><span class="ap">9</span></p><p class="d"><span class="solo-nav"><s>USD 12</s> · El primer año</span><span class="solo-normal">Al año</span></p><div class="cdp solo-nav"><small>Este precio termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div><p class="t"><span class="solo-nav">Después del primer año se renueva a USD 12. </span>Cancelas cuando quieras.</p><a class="btn gold go" href="#precio">Quiero mi año</a></div>
+   <div class="pr re"><span class="cinta solo-nav">Lanzamiento</span><h3>Un año para mí</h3><p class="n"><small>USD</small><span class="ap">9</span></p><p class="d"><span class="solo-nav"><s>USD 12</s> · El primer año</span><span class="solo-normal">Al año</span></p><div class="cdp solo-nav"><small>Este precio termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div><div class="t opa"><div class="sw" role="radiogroup" aria-label="Forma de pago"><button type="button" role="radio" aria-checked="true" data-m="unico">Pago único</button><button type="button" role="radio" aria-checked="false" data-m="auto">Automático</button></div><p class="ds" data-m="unico"><b>Pago único.</b> PSE, Nequi, Bancolombia, tarjeta o PayPal. No se renueva solo: te avisamos antes de que termine.</p><p class="ds" data-m="auto" hidden><b>Renovación automática.</b> Tarjeta o PayPal. <span class="solo-nav">Después del primer año se renueva a USD 12. </span><span class="solo-normal">Se renueva cada año. </span>Cancelas cuando quieras.</p></div><a class="btn gold go goa" href="#precio">Quiero mi año</a></div>
    <div class="pr"><h3>Mes a mes</h3><p class="n"><small>desde USD</small>2</p><p class="d">Al mes</p><p class="t">Pagas solo el mes. Cancelas cuando quieras.</p><a class="btn gomes" href="#precio">Empezar por un mes</a></div>
    <div class="pr"><span class="cinta">Para regalar</span><h3>Regala un año</h3><p class="n"><small>USD</small><span class="rp">10</span></p><p class="d"><span class="solo-reg"><s>USD 13</s> · </span>Un solo pago</p><div class="cdp solo-nav"><small>Este precio termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div><p class="t">El juego, tu carta y un año completo de Refugio Diario. No se renueva.</p><a class="btn gre" href="https://app.sanatumentte.net/regalar/">Quiero regalarlo</a></div>
   </div>
@@ -619,11 +624,11 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
   <h2>Lo que <i>quizás te preguntas</i></h2></div>
   <div class="faqs">
    <details><summary>¿Cómo entro a Refugio Diario?</summary><p>Al terminar el pago escribes tu correo y entras de una vez. Otro día, abres app.sanatumentte.net en tu celular o computador y escribes ese mismo correo: te llega un código de 6 números, sin contraseñas. Puedes dejarla en tu pantalla de inicio como una app.</p></details>
-   <details><summary>¿Cuándo me cobran?</summary><p>Al suscribirte. Hotmart cobra el plan que elegiste y lo renueva solo, cada mes o cada año, hasta que canceles: desde 2 USD al mes, según tu país, o el plan anual: <span class="solo-nav">9 USD el primer año con el precio de lanzamiento, hasta el 25 de diciembre</span><span class="solo-normal">12 USD al año</span>.</p></details>
+   <details><summary>¿Cuándo me cobran?</summary><p>Al pagar. El plan mensual se cobra cada mes, desde 2 USD según tu país, hasta que canceles. En el plan anual (<span class="solo-nav">9 USD el primer año con el precio de lanzamiento, hasta el 25 de diciembre</span><span class="solo-normal">12 USD al año</span>) eliges: renovación automática cada año, que cancelas cuando quieras, o un pago único por un año, sin cobros automáticos. Con el pago único te avisamos por correo antes de que termine tu año.</p></details>
    <details><summary>¿Cómo cancelo?</summary><p>Cuando quieras, desde tu cuenta de Hotmart, en tus suscripciones. No se te vuelve a cobrar y sigues entrando hasta la fecha del siguiente cobro.</p></details>
    <details><summary>¿Cómo funciona el regalo?</summary><p>Pagas, escribes tu correo y de una vez preparas los nombres y tu carta. Quien lo recibe juega un camino corto, abre su cofre, lee tu carta y activa su año con su propio correo.</p></details>
    <details><summary>¿Desde cuándo cuenta el año de regalo?</summary><p>Desde el día en que la persona lo activa, no desde el día en que lo compras. Puedes comprarlo hoy y entregarlo el 24. Al terminar el año no se cobra nada.</p></details>
-   <details><summary>¿Puedo pagar desde mi país?</summary><p>Pagas desde cualquier país con tarjeta débito o crédito. Tu banco lo convierte a tu moneda.</p></details>
+   <details><summary>¿Puedo pagar desde mi país?</summary><p>Sí. En Colombia, el plan anual con pago único y el regalo se pagan con PSE, Nequi, Bancolombia, tarjeta débito o crédito, o PayPal. El plan mensual, la renovación automática y los pagos desde otros países se hacen con tarjeta o PayPal. Tu banco lo convierte a tu moneda.</p></details>
    <details><summary>¿Esto es terapia?</summary><p>No. Es un acompañamiento de fe y bienestar emocional; no reemplaza la atención profesional.</p></details>
   </div>
  </div>
@@ -645,8 +650,8 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
 <script>
 {
 // Enlaces de pago (Hotmart): cambia lo que está entre [corchetes] por el enlace real (https://...).
-const PAGO = { mes: "https://pay.hotmart.com/D108909123T?off=kfp26jlx", ano: "https://pay.hotmart.com/D108909123T?off=p7oats02&offDiscount=FUNDADORANUAL" };
-if(!NAVIDAD)PAGO.ano=PAGO.ano.replace("&offDiscount=FUNDADORANUAL",""); // el precio de lanzamiento se quita solo después del 25 de diciembre
+const PAGO = { mes: "https://pay.hotmart.com/D108909123T?off=kfp26jlx", ano: "https://pay.hotmart.com/D108909123T?off=p7oats02&offDiscount=FUNDADORANUAL", unico: "https://pay.hotmart.com/W109115729T?off=ba7xafnr" };
+if(!NAVIDAD){PAGO.ano=PAGO.ano.replace("&offDiscount=FUNDADORANUAL","");PAGO.unico=PAGO.unico.replace("ba7xafnr","f0kstmfh");} // el precio de lanzamiento se quita solo después del 25 de diciembre
 // Origen de la venta: si la persona llega con ?src=NOMBRE, la marca pasa a los dos enlaces de pago (mensual y anual).
 const SRC = new URLSearchParams(location.search).get('src');
 if(SRC && /^[\w-]{1,30}$/.test(SRC)) for(const k in PAGO){ if(!/^https:\/\/pay\.hotmart\.com\//.test(PAGO[k])) continue; const u = new URL(PAGO[k]); u.searchParams.set('src', SRC); PAGO[k] = u.toString(); }
@@ -737,11 +742,15 @@ $('month').innerHTML=M.map((w,i)=>`<div class="wkc" style="--img:url(img/${w[0]}
 
 // Precios y enlaces: regalo, anual y mensual
 document.querySelectorAll('.rp').forEach(x=>x.textContent=REGNAV?'10':'13');document.querySelectorAll('.ap').forEach(x=>x.textContent=NAVIDAD?'9':'12');
-document.querySelectorAll('a.go').forEach(a=>a.href=PAGO.ano);document.querySelectorAll('a.gomes').forEach(a=>a.href=PAGO.mes);
+document.querySelectorAll('a.go').forEach(a=>a.href=PAGO.ano);document.querySelectorAll('a.goa').forEach(a=>a.href=PAGO.unico);
+// Tarjeta anual: pago único (PSE, Nequi) o renovación automática
+document.querySelectorAll('.opa').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;const m=b.dataset.m;
+ o.querySelectorAll('button[data-m]').forEach(x=>x.setAttribute('aria-checked',x===b));o.querySelectorAll('.ds').forEach(p=>p.hidden=p.dataset.m!==m);
+ const a=o.parentElement.querySelector('a.goa');if(a)a.href=m==='unico'?PAGO.unico:PAGO.ano;}));document.querySelectorAll('a.gomes').forEach(a=>a.href=PAGO.mes);
 if(SRC&&/^[\w-]{1,30}$/.test(SRC))document.querySelectorAll('a.gre').forEach(a=>a.href+='?src='+SRC);
 // Píxel: InitiateCheckout al tocar un botón de pago (el del regalo se mide en su propia página)
-document.querySelectorAll('a.go,a.gomes').forEach(a=>a.addEventListener('click',()=>{if(!window.fbq)return;const m=a.classList.contains('gomes');
- fbq('track','InitiateCheckout',{value:m?2:(NAVIDAD?9:12),currency:'USD',content_name:m?'Plan mensual':'Plan anual'});}));
+document.querySelectorAll('a.go,a.gomes').forEach(a=>a.addEventListener('click',()=>{if(!window.fbq)return;const m=a.classList.contains('gomes');const u=a.href.includes('W109115729T');
+ fbq('track','InitiateCheckout',{value:m?2:(NAVIDAD?9:12),currency:'USD',content_name:m?'Plan mensual':(u?'Plan anual pago único':'Plan anual')});}));
 
 // Destellos de luz
 document.querySelectorAll('[data-chispa]').forEach(c=>{c.innerHTML=Array.from({length:+c.dataset.chispa},(_,i)=>{const t=5+i*7%9;return `<i style="left:${(i*37+9)%100}%;width:${t}px;height:${t}px;animation-duration:${9+i*5%8}s;animation-delay:-${i*3%13}s"></i>`}).join('')});

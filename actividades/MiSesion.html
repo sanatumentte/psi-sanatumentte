@@ -41,13 +41,16 @@ p{margin:0 0 6px}
   function pinta(c,ic,t,s){ $('sello').className='sello '+c; $('sello').innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true">'+IC[ic]+'</svg>'; $('tit').textContent=t; $('sub').textContent=s||''; }
   function boton(id,t,href,fn){ var b=$(id); b.hidden=false; b.textContent=t; if(href) b.href=href; else b.removeAttribute('href'); b.onclick=fn||null; }
   pinta('esp','esp','Un momento…','');
-  var m=location.hash.slice(1).match(/^([cr])\.([0-9a-f]{32})\.(\d{12,14})(?:\.(.+))?$/), vista=/^#vista/.test(location.hash);
+  var m=location.hash.slice(1).match(/^([crv])\.([0-9a-f]{32})\.(\d{12,14})(?:\.(.+))?$/), vista=/^#vista/.test(location.hash);
   if(vista) m=[0,'c','0',String(Date.now()+864e5),''];
   var otro='https://wa.me/'+WA+'?text=';
   if(!m){ pinta('no','no','Este enlace está incompleto','Ábrelo de nuevo desde el correo, o escríbeme y lo confirmamos.'); boton('b1','Escribirle a Camila',otro+encodeURIComponent('Hola Camila, quiero confirmar mi sesión.')); return; }
   var d=new Date(+m[3]), f=function(o){ o.timeZone='America/Bogota'; return d.toLocaleString('es-CO',o); };
   var dia=f({weekday:'long',day:'numeric',month:'long'}).replace(',',''), hora=f({hour:'numeric',minute:'2-digit',hour12:true});
   $('cita').innerHTML='<span></span><small></small>'; $('cita').firstChild.textContent=dia.charAt(0).toUpperCase()+dia.slice(1); $('cita').lastChild.textContent=hora+' · hora Colombia'; $('cita').hidden=false;
+  /* hora del país: la toma sola del celular o computador; el paciente no elige nada */
+  try{ var g=function(o){ return d.toLocaleString('es-CO',o); }, dl=g({weekday:'long',day:'numeric',month:'long'}).replace(',',''), hl=g({hour:'numeric',minute:'2-digit',hour12:true});
+    if(dl+hl!==dia+hora){ $('cita').firstChild.textContent=dl.charAt(0).toUpperCase()+dl.slice(1); $('cita').lastChild.textContent=hl+', hora de tu país · '+hora+' en Colombia'; } }catch(e){}
   /* solo se acepta el enlace de Koalendar; cualquier otro se ignora */
   var koa=''; try{ var u=new URL(decodeURIComponent(m[4]||'')); if(u.protocol==='https:'&&/(^|\.)koalendar\.com$/.test(u.hostname)) koa=u.href; }catch(e){}
   var waRep=otro+encodeURIComponent('Hola Camila, necesito reprogramar mi sesión del '+dia+' a las '+hora+'.'), rep=koa||waRep;
@@ -72,6 +75,7 @@ p{margin:0 0 6px}
       function(){ pinta('no','no','No se pudo confirmar','Parece que falló la conexión. Inténtalo otra vez o avísame por WhatsApp.');
         boton('b1','Intentar de nuevo','',confirmar); boton('b2','Confirmar por WhatsApp',otro+encodeURIComponent('Hola Camila, confirmo mi sesión del '+dia+' a las '+hora+'. ¡Gracias!')); });
   }
+  if(m[1]==='v'){ pinta('','cal','Tu próxima sesión','Esta es la hora en tu país.'); $('firma').hidden=false; return; }
   if(m[1]==='r') irRep(); else confirmar();
 })();
 </script></body></html>

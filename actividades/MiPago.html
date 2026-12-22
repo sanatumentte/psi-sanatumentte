@@ -38,13 +38,13 @@ mark{background:#fbe7b5;color:#165a6c;font-weight:700;border-radius:5px;padding:
    Los medios de pago viajan en el enlace, NO están en esta página. Solo se muestran si coinciden con la HUELLA:
    así nadie puede armar un enlace de este sitio con otra cuenta. Al buzón solo llega: código del cobro, hora y respuesta. */
 (function(){
-  var HUELLA="053e13afa5734fc7b8883fb7a6004b03958de5426f7081debe5996ca911d6ad6";
+  var HUELLA="39155044907f001d3464427454878331c16adcb927cdb1cc7ca55e94045407ac";
   var BUZON="https://script.google.com/macros/s/AKfycbxSe9W1iauLBNlA7BZIOuLlm8vrZOjEmAVPY16sx1YMiu_RtFT4UVVLVzufufBURMFE/exec", WA="https://wa.me/573150898447?text=";
   var cu=document.getElementById("cu"), m=location.hash.slice(1).match(/^([snp])\.([0-9a-f]{32})\.([\w-]+)\.([\w-]+)$/), vista=/[?&]vista/.test(location.search);
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
   function sello(ic,no){ var s=el("div","sello"+(no?" no":"")); s.style.fontSize="38px"; s.textContent=ic; return s; }
   function wa(txt,msg,pr){ var a=el("a","b"+(pr?" pr":""),txt); a.href=WA+encodeURIComponent(msg); a.target="_blank"; a.rel="noopener"; return a; }
-  function pon(){ cu.textContent=""; for(var i=0;i<arguments.length;i++) if(arguments[i]) cu.appendChild(arguments[i]); window.scrollTo(0,0); }
+  function pon(){ cu.textContent=""; for(var i=0;i<arguments.length;i++) if(arguments[i]) cu.appendChild(arguments[i]); notaFalla(); window.scrollTo(0,0); }
   function par(partes){ var p=el("p"); partes.forEach(function(x){ p.appendChild(typeof x==="string"?document.createTextNode(x):x); }); return p; }
   function dec(s){ return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),function(c){return c.charCodeAt(0)}))); }
   function roto(){ pon(sello("🤍",1),el("h1","","Este enlace está incompleto"),el("p","","Ábrelo de nuevo desde el correo, o escríbeme y te ayudo."),wa("Escribirle a Camila","Hola Camila, no pude abrir el enlace de mi paquete.",1)); }
@@ -53,12 +53,21 @@ mark{background:#fbe7b5;color:#165a6c;font-weight:700;border-radius:5px;padding:
   function avisar(r){ if(vista) return Promise.resolve(); var t=Date.now();
     return fetch(BUZON,{method:"POST",keepalive:true,headers:{"Content-Type":"text/plain"},body:JSON.stringify({id:m[2],t:t,app:"SBP1."+m[2]+"."+t+"."+r,eq:r})})
       .then(function(x){return x.json()}).then(function(x){ if(!x||!x.ok) throw 0; }); }
+  /* La persona no espera: la pantalla avanza y la respuesta se guarda por detrás, en orden y con 3 intentos. Si se cierra la página, sale lo pendiente. */
+  var pend=[], cadena=Promise.resolve();
+  function guardaAtras(r){ if(vista) return; pend.push(r); var n=0;
+    function intenta(){ return avisar(r).catch(function(){ if(++n<3) return new Promise(function(k){ setTimeout(k,1500*n); }).then(intenta); throw 0; }); }
+    cadena=cadena.then(intenta).then(function(){ pend.splice(pend.indexOf(r),1); },function(){ pend.splice(pend.indexOf(r),1); falla=true; notaFalla(); }); }
+  var falla=false;
+  function notaFalla(){ if(!falla||document.getElementById("err")) return; var e=el("div"); e.id="err"; e.style.marginTop="18px";
+    e.appendChild(el("p","","No pude guardar tu respuesta. Escríbeme y la anoto yo.")); e.appendChild(wa("Escribirle a Camila","Hola Camila, respondí el correo de mi "+d[0]+", pero la página no pudo guardar mi respuesta.")); cu.appendChild(e); }
+  window.addEventListener("pagehide",function(){ pend.forEach(function(r){ var t=Date.now(); try{ navigator.sendBeacon(BUZON,new Blob([JSON.stringify({id:m[2],t:t,app:"SBP1."+m[2]+"."+t+"."+r,eq:r})],{type:"text/plain"})); }catch(e){} }); });
   function pasos(n){ var p=el("div","pasos"); ["1. Confirmar","2. Pagar","3. Comprobante"].forEach(function(t,i){ p.appendChild(el("span",i<n?"on":"",t)); }); return p; }
   function copiar(b,v){ function ok(){ b.textContent="✓ Copiado"; b.classList.add("ya"); setTimeout(function(){ b.textContent="Copiar"; b.classList.remove("ya"); },2200); }
     function viejo(){ var t=el("textarea"); t.value=v; t.style.position="fixed"; t.style.opacity=0; document.body.appendChild(t); t.select(); var k=false; try{ k=document.execCommand("copy"); }catch(e){} t.remove(); if(k) ok(); else b.textContent="Mantén presionado el dato"; }
     if(navigator.clipboard) navigator.clipboard.writeText(v).then(ok,viejo); else viejo(); }
   function boton(txt,fn,pr){ var b=el("button","b"+(pr?" pr":""),txt); b.type="button"; b.onclick=fn; return b; }
-  function resumen(){ var c=el("div","cita"); c.appendChild(el("span","",d[0].charAt(0).toUpperCase()+d[0].slice(1)+(d[1]?" · "+d[1]:""))); if(d[2]) c.appendChild(el("small","","Paga hasta el "+d[2])); return c; }
+  function resumen(ex){ var u=/^US\$ ?(\d+)$/.exec(d[1]), v=ex&&u?"US$ "+(+u[1]+ex):d[1], c=el("div","cita"); c.appendChild(el("span","",d[0].charAt(0).toUpperCase()+d[0].slice(1)+(v?" · "+v:""))); if(ex&&u) c.appendChild(el("small","",d[1]+" + US$ "+ex+" de comisión")); if(d[2]) c.appendChild(el("small","","Paga hasta el "+d[2])); return c; }
   function medios(L,sub){
     var caja=el("div"); L.forEach(function(x){ caja.appendChild(boton(x[1]+" "+x[0],function(){ datos(L,x); })); });
     pon(pasos(2),el("h1","",m[1]==="s"?"¡Qué alegría que continúes!":"Medios de pago"),sub,resumen(),par([el("b","","¿Con qué medio vas a pagar?")]),caja); }
@@ -66,16 +75,14 @@ mark{background:#fbe7b5;color:#165a6c;font-weight:700;border-radius:5px;padding:
     var D=el("div","med"), s=el("div","tt",x[1]+" "+x[0]); D.appendChild(s); if(x[2]) D.appendChild(el("p","nt",x[2]));
     x[3].forEach(function(f){ var r=el("div","dt"), t=el("div"), b=el("button","cp","Copiar"); t.appendChild(el("small","",f[0])); t.appendChild(document.createTextNode(f[1])); b.type="button"; b.setAttribute("aria-label","Copiar "+f[0]); b.onclick=function(){ copiar(b,f[1]); }; r.appendChild(t); r.appendChild(b); D.appendChild(r); });
     if(!x[3].length){ var w=el("div"); w.style.padding="4px 16px 16px"; w.appendChild(wa("Pedir el link de "+x[0],"Hola Camila, quiero pagar mi "+d[0]+" por "+x[0]+". ¿Me envías el link de pago?")); D.appendChild(w); }
-    pon(pasos(2),el("h1","","Paga con "+x[0]),x[3].length?par(["Toca ",el("b","","Copiar")," en cada dato."]):null,resumen(),D,
+    pon(pasos(2),el("h1","","Paga con "+x[0]),x[3].length?par(["Toca ",el("b","","Copiar")," en cada dato."]):null,resumen(x[4]),D,
       par([el("mark","","Último paso:")," cuando pagues, envíame tu comprobante."]),
       wa("💬 Enviar mi comprobante","Hola Camila, te envío el comprobante de pago de mi "+d[0]+". Pagué por "+x[0]+".",1),
       boton("Elegir otro medio de pago",function(){ medios(L,null); }),el("p","firma","Con cariño, tu psicóloga Camila")); }
   function verMedios(sub){ return crypto.subtle.digest("SHA-256",new TextEncoder().encode(m[4])).then(function(h){
       var x=Array.from(new Uint8Array(h)).map(function(b){return ("0"+b.toString(16)).slice(-2)}).join(""); if(x!==HUELLA) return roto(); medios(dec(m[4]).m,sub); }).catch(roto); }
-  /* Guarda la respuesta y muestra la pantalla de cierre; si falla, deja reintentar */
-  function guardar(b,cod,tit,sub,msg){ var txt=b.textContent; b.disabled=true; b.textContent="Un momento…";
-    avisar(cod).then(function(){ pon(sello("🤍"),el("h1","",tit),el("p","",sub),wa("Escribirle a Camila",msg),el("p","firma","Con cariño, tu psicóloga Camila")); },
-      function(){ b.disabled=false; b.textContent=txt; if(!document.getElementById("err")){ var e=el("p","","No se pudo guardar tu respuesta. Inténtalo otra vez o escríbeme."); e.id="err"; cu.appendChild(e); cu.appendChild(wa("Escribirle a Camila",msg)); } }); }
+  /* Muestra el cierre de una vez y guarda por detrás */
+  function guardar(b,cod,tit,sub,msg){ guardaAtras(cod); pon(sello("🤍"),el("h1","",tit),el("p","",sub),wa("Escribirle a Camila",msg),el("p","firma","Con cariño, tu psicóloga Camila")); }
   function no(){ if(!d[2]) return pausa(); /* viene del correo «¿Retomamos?»: ya está en pausa, solo elige el mes */
     pon(sello("🤍"),el("h1","","Gracias por contarme"),par(["¿Qué prefieres ",el("b","","por ahora"),"?"]),
       boton("Tener sesiones individuales",function(){ guardar(this,"i","Seguimos con sesiones individuales","Cada sesión se paga antes de tenerla, y agendas según los espacios disponibles.","Hola Camila, prefiero sesiones individuales."); }),
@@ -86,11 +93,10 @@ mark{background:#fbe7b5;color:#165a6c;font-weight:700;border-radius:5px;padding:
     for(var i=1;i<=4;i++) (function(f){ caja.appendChild(boton("En "+nom[f.getMonth()],function(){ fin(this,"n"+f.getFullYear()+("0"+(f.getMonth()+1)).slice(-2),nom[f.getMonth()]); })); })(new Date(h.getFullYear(),h.getMonth()+i+(h.getDate()>20?1:0),1));
     caja.appendChild(boton("Aún no lo sé",function(){ fin(this,"n",""); }));
     pon(sello("🌿"),el("h1","","¿Cuándo te gustaría retomar?"),par(["Elige un mes y te escribo ",el("b","","unos días antes"),"."]),caja); }
-  function seguir(){ pon(sello("🤍"),el("h1","","Un momento…"));
-    avisar("s").then(function(){ return true; },function(){ return false; }).then(function(ok){ if(d[3]) cinco(); else listo(ok); }); }
-  function listo(ok){ return verMedios(ok?par(["Ya tengo tu confirmación. ",el("mark","","Tu espacio queda reservado con el pago"),"."]):el("p","","No pude guardar tu confirmación, pero puedes pagar igual y enviarme el comprobante.")); }
+  function seguir(){ guardaAtras("s"); if(d[3]) cinco(); else listo(); }
+  function listo(){ return verMedios(par([el("mark","","Tu espacio queda reservado con el pago"),"."])); }
   function cinco(){
-    var ir=function(b,cod,v){ b.disabled=true; if(v){ d[1]=v; } avisar(cod).then(function(){ listo(true); },function(){ listo(false); }); };
+    var ir=function(b,cod,v){ b.disabled=true; if(v){ d[1]=v; } guardaAtras(cod); listo(); };
     pon(pasos(1),el("h1","","Este mes tiene 5 semanas"),par(["¿Cuántas sesiones ",el("mark","","prefieres"),"?"]),
       boton("5 sesiones · "+d[1],function(){ ir(this,"s5"); },1),el("p","","Tu paquete mensual más 1 sesión."),
       boton("4 sesiones · "+d[3],function(){ ir(this,"s4",d[3]); }),el("p","","Descansas la primera semana y empiezas desde el "+d[4]+".")); }

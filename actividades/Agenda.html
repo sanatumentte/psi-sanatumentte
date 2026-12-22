@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Mi agenda · Sana tu Mentte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#f5e8da url(img-correos/consulta.jpg) center/cover fixed;color:#4a6566;font:500 16px/1.5 Quicksand,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 14px}
+main{width:100%;max-width:1000px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 30px rgba(22,90,108,.16)}
+.k{display:grid;grid-template-columns:1fr 1fr}.iz{padding:30px 34px;border-right:1px solid #e7decf;text-align:center}.de{padding:30px 34px}
+.lo{width:92px;height:92px;border-radius:50%;border:4px solid #f0e8dc;background:#e7decf;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}.lo img{width:62px}
+h1{font:500 27px/1.25 Fraunces,serif;color:#165a6c;margin:0 0 6px}p{margin:0 0 8px}b{color:#165a6c}mark{background:#fbe7b5;color:#165a6c;font-weight:700;border-radius:5px;padding:1px 5px}
+.mes{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:21px;color:#165a6c;margin:20px 0 8px}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;justify-items:center}.g span{font-size:14px;font-weight:700;color:#5f7f80;padding:6px 0}
+.g button{width:44px;height:44px;border-radius:50%;border:0;background:#e0eeec;color:#047578;font:700 16px Quicksand,sans-serif;cursor:pointer;position:relative}
+.g button:disabled{background:none;color:#75878a;font-weight:500;text-decoration:line-through;cursor:default}.g button.on{background:#047578;color:#fff}.g button.ya{background:#dabb81;color:#4a3405}
+.ti{background:#f5e8da;color:#165a6c;font-weight:700;text-align:center;border-radius:10px;padding:12px;margin:0 0 18px}
+.et{font-weight:700;color:#165a6c;margin:0 0 4px}.zo{font-size:14px;color:#5f7f80;margin:0 0 10px}
+.h,.b{display:block;width:100%;min-height:52px;border:1px solid #81a9a7;background:#fff;color:#165a6c;border-radius:10px;margin:0 0 10px;font:700 17px Quicksand,sans-serif;cursor:pointer}.h:hover{background:#e9f1f0}
+.b.pr{background:#047578;border-color:#047578;color:#fff}.du{background:#f6f1ea;border-radius:10px;text-align:center;padding:10px;margin:0 0 18px;font-weight:700;color:#165a6c}
+.li{border-top:1px solid #e7decf;margin-top:16px;padding-top:16px}.se{display:flex;align-items:center;gap:10px;padding:8px 0}.se i{flex:none;width:28px;height:28px;border-radius:50%;background:#dabb81;color:#4a3405;font:700 14px/28px Quicksand,sans-serif;text-align:center}.se div{flex:1;color:#165a6c;font-weight:700}.se small{color:#5f7f80;font-weight:500;font-size:15px}
+.se button{min-height:44px;border:0;background:none;color:#047578;font:700 14px Quicksand,sans-serif;text-decoration:underline;cursor:pointer}
+button:focus-visible{outline:3px solid #dabb81;outline-offset:2px}
+.fin{max-width:460px;margin:auto;padding:36px 26px;text-align:center}.fin .se{text-align:left;border-bottom:1px solid #f0e8dc}.fi{font:500 17px Fraunces,serif;color:#165a6c;margin-top:20px}
+@media(max-width:760px){.k{grid-template-columns:1fr}.iz{border:0;padding:24px 16px 6px}.de{padding:16px 18px 26px}}
+.mes button{width:44px;height:44px;border:0;background:none;color:#047578;font:700 24px Quicksand,sans-serif;cursor:pointer}.mes button:disabled{color:#c5cfcf;cursor:default}.mes span{min-width:170px}
+.av{background:#fde9c8;border:2px solid #dabb81;color:#5c3f08;border-radius:14px;padding:14px 16px;margin:0 0 16px}.av b{color:#5c3f08}.av .h{margin:10px 0 0;border-color:#b0762a;color:#5c3f08;background:#fffaf0}
+.b:disabled{opacity:1;background:#5f8f90;border-color:#5f8f90;cursor:wait}a.b{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.sp{width:46px;height:46px;border:5px solid #e0eeec;border-top-color:#047578;border-radius:50%;margin:10px auto 16px;animation:g 1s linear infinite}@keyframes g{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.sp{animation-duration:4s}}
+</style></head><body><main>
+<div class="k" id="k" hidden><div class="iz"><div class="lo"><img src="/img/logo.png" alt="Sana tu Mentte"></div><h1 id="tit"></h1><p id="cuenta" aria-live="polite"></p>
+<div class="mes"><button id="ant" aria-label="Mes anterior">‹</button><span id="nm"></span><button id="sig" aria-label="Mes siguiente">›</button></div><div class="g" id="dias"></div></div><div class="de" id="de"></div></div>
+<div class="fin" id="fin" aria-live="polite" hidden></div></main>
+<script>
+/* Agenda propia. El enlace trae solo un código (#40 letras y números): sin nombre ni correo.
+   Las horas llegan en milisegundos y se muestran en la hora del celular de la persona; no elige país. */
+(function(){
+  var WEB="https://script.google.com/macros/s/AKfycbzGu-xiFAbFgGvhb9Dw0kK6jgSxHbZAjqJemX031p5qzFdKR0N1qvKPGi9gygHwQ8t0OQ/exec", WA="https://wa.me/573150898447?text=";
+  var el=function(i){return document.getElementById(i)}, cod=(location.hash.slice(1).match(/^[0-9a-f]{40}$/)||[])[0];
+  var TZ="America/Bogota"; try{ TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||TZ; }catch(e){}
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}, cap=function(s){return s.charAt(0).toUpperCase()+s.slice(1)};
+  var F={}; function f(t,o){ var k=JSON.stringify(o); F[k]=F[k]||new Intl.DateTimeFormat("es-CO",Object.assign({timeZone:TZ},o)); return F[k].format(new Date(t)); }
+  var FD=new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}), dia=function(t){return FD.format(new Date(t))};
+  var hora=function(t){return f(t,{hour:"numeric",minute:"2-digit",hour12:true}).replace(/\s?([ap])\.?\s?m\.?/i," $1.m.").replace(/[\u00a0\u202f]/g," ")};
+  var MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"], SEM=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  var dw=function(d){return new Date(d+"T00:00:00Z").getUTCDay()}, mas=function(d,n){return new Date(Date.parse(d+"T00:00:00Z")+n*864e5).toISOString().slice(0,10)};
+  var tx=function(d){return SEM[dw(d)]+" "+(+d.slice(8))+" de "+MES[+d.slice(5,7)-1]}, ses=function(n){return n+(n===1?" sesión":" sesiones")};
+  var lista=function(L){return L.length<2?L.join(""):L.slice(0,-1).join(", ")+" y "+L[L.length-1]};
+  var ZONA="hora de tu ciudad"; try{ var zp=new Intl.DateTimeFormat("es",{timeZone:TZ,timeZoneName:"longGeneric"}).formatToParts(new Date()).filter(function(p){return p.type==="timeZoneName"})[0].value; if(/^hora /.test(zp)) ZONA=zp.replace("hora estándar","hora"); }catch(e){}
+  var D=null, S=[], d0="", mes="", aviso=null, mueve=0, ocupado=false;   // S = horas elegidas (ms) · mueve = cita que se está cambiando
+
+  function pedir(q){ q.c=cod; q.z=TZ; return fetch(WEB,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(q)}).then(function(r){return r.json()}); }
+  function wa(msg){ return '<a class="b" target="_blank" rel="noopener" href="'+WA+encodeURIComponent(msg)+'">Escribirle a Camila</a>'; }
+  function solo(t){ el("k").hidden=true; el("fin").hidden=false; el("fin").innerHTML=t; scrollTo(0,0); }
+  function espera(t){ solo('<div class="sp"></div><h1>'+t+'</h1>'); }
+  var libresDe=function(d){return D.libres.filter(function(t){return dia(t)===d})}, tomado=function(d){return D.ya.some(function(y){return dia(y.t)===d&&y.t!==mueve})}, elegida=function(d){return S.filter(function(t){return dia(t)===d})[0]};
+  var total=function(){return mueve?1:D.faltan};
+
+  function cargar(){ espera("Buscando tus horas libres…");
+    return pedir({q:"ver"}).then(function(r){ if(!r||!r.ok) return problema(r&&r.error); D=r; abrir(); },function(){ problema("red"); }); }
+  function problema(e){
+    var T={enlace:["Este enlace no está activo","Ábrelo de nuevo desde el correo más reciente, o escríbeme y te ayudo."],vencido:["Las fechas de tu paquete ya terminaron","Escríbeme y miramos cómo seguir."]}[e]||["No pude abrir la agenda","Puede ser la conexión. Inténtalo otra vez en un momento."];
+    solo('<div style="font-size:44px">🤍</div><h1>'+T[0]+'</h1><p>'+T[1]+'</p>'+(e==="enlace"||e==="vencido"?"":'<button class="b pr" id="otra">Intentar de nuevo</button>')+wa("Hola Camila, necesito ayuda para agendar mi sesión.")); if(el("otra")) el("otra").onclick=cargar; }
+  function abrir(){ S=[]; d0=""; aviso=null; mueve=0;
+    if(!D.faltan) return misCitas();
+    if(!D.libres.length) return solo('<div style="font-size:44px">🤍</div><h1>No quedan horas libres en estas fechas</h1><p>Escríbeme y buscamos un espacio para ti.</p>'+wa("Hola Camila, no encuentro horas libres para agendar mis sesiones.")+citas());
+    mes=dia(D.libres[0]).slice(0,7); calendario(); }
+
+  /* ---- Citas que ya tiene ---- */
+  function filaYa(y){ return '<div class="se"><i>✓</i><div>'+cap(tx(dia(y.t)))+'<br><small>'+hora(y.t)+'</small></div>'+(y.mov?'<button data-m="'+y.t+'" aria-label="Cambiar la del '+tx(dia(y.t))+'">Cambiar</button>':"")+'</div>'; }
+  function citas(){ return D.ya.length?'<div class="li"><p class="et">Ya tienes agendadas</p>'+D.ya.map(filaYa).join("")+'</div>':""; }
+  function enlazarCitas(z){ z.querySelectorAll("[data-m]").forEach(function(b){ b.onclick=function(){ mueve=+b.dataset.m; S=[]; d0=""; aviso=null; if(!D.libres.length){ aviso={t:"No quedan otras horas libres en las fechas de tu paquete. Escríbeme y lo miramos."}; mes=dia(mueve).slice(0,7); } else mes=(D.libres.some(function(t){return dia(t).slice(0,7)===dia(mueve).slice(0,7)})?dia(mueve):dia(D.libres[0])).slice(0,7); calendario(); }; }); }
+  function misCitas(){ solo('<div style="font-size:44px">🤍</div><h1>Tus sesiones ya están agendadas</h1>'+D.ya.map(filaYa).join("")+'<p style="margin-top:16px">Puedes cambiar una fecha <mark>hasta un día antes</mark>.</p><p class="fi">Con cariño, tu psicóloga Camila</p>'); enlazarCitas(el("fin")); }
+
+  /* ---- Calendario ---- */
+  function calendario(){ el("k").hidden=false; el("fin").hidden=true; pinta(); }
+  function pinta(){
+    S.sort(function(a,b){return a-b}); var N=total(), lleno=S.length>=N, meses=[...new Set(D.libres.map(function(t){return dia(t).slice(0,7)}).concat(mes))].sort(), im=meses.indexOf(mes);
+    el("tit").textContent=mueve?"Cambia tu sesión":"Agenda "+(N===1?"tu sesión":"tus sesiones");
+    el("cuenta").innerHTML=mueve?"Tenías el <b>"+tx(dia(mueve))+" a las "+hora(mueve)+"</b> Elige otra fecha.":lleno?"Elegiste <mark>"+ses(N)+"</mark>":"Elige <mark>"+ses(N-S.length)+(S.length?" más":"")+"</mark>";
+    el("nm").textContent=cap(MES[+mes.slice(5)-1])+" "+mes.slice(0,4); el("ant").disabled=im<1; el("sig").disabled=im>=meses.length-1;
+    el("ant").onclick=function(){ mes=meses[im-1]; d0=""; pinta(); }; el("sig").onclick=function(){ mes=meses[im+1]; d0=""; pinta(); };
+    var ult=new Date(Date.UTC(+mes.slice(0,4),+mes.slice(5),0)).getUTCDate(), h=["lu","ma","mi","ju","vi","sá","do"].map(function(x){return "<span>"+x+"</span>"}).join("");
+    for(var v=(dw(mes+"-01")+6)%7;v>0;v--) h+="<span></span>";
+    for(var i=1;i<=ult;i++){ var d=mes+"-"+("0"+i).slice(-2), y=elegida(d), c=tomado(d), puede=y||(!c&&!lleno&&libresDe(d).length); h+='<button data-d="'+d+'" class="'+(y||c?"ya":d===d0?"on":"")+'" '+(puede?"":"disabled ")+'aria-label="'+tx(d)+(y?", elegido":c?", ya tienes sesión":"")+'">'+i+'</button>'; }
+    el("dias").innerHTML=h; derecha(N,lleno);
+    el("dias").querySelectorAll("button").forEach(function(b){ b.onclick=function(){ var d=b.dataset.d, y=elegida(d); if(y) S=S.filter(function(t){return t!==y}); ir(d); }; }); }
+  function ir(d){ d0=d; mes=d.slice(0,7); pinta(); if(innerWidth<=760) el("de").scrollIntoView({behavior:"smooth",block:"start"}); }
+
+  function derecha(N,lleno){ var o="";
+    if(aviso) o+='<div class="av" role="alert">⚠️ '+aviso.t+(lleno?"":(aviso.dias||[]).map(function(a){return '<button class="h" data-ir="'+a[0]+'">'+a[1]+'</button>'}).join(""))+'</div>';
+    if(d0&&!lleno) o+='<div class="ti">'+cap(tx(d0))+'</div><p class="et">Elige la hora</p><p class="zo">Tu sesión dura '+D.min+' minutos · 🕐 '+esc(cap(ZONA))+'</p>'+libresDe(d0).map(function(t){return '<button class="h" data-t="'+t+'">'+hora(t)+'</button>'}).join("");
+    else if(!lleno) o+='<div class="ti">'+(S.length?"Toca otro día en el calendario":"Toca un día en el calendario")+'</div>';
+    if(S.length===1&&N>1&&!d0&&!aviso) o+='<button class="b" id="rep">🔁 Repetir cada '+SEM[dw(dia(S[0]))]+' a las '+hora(S[0])+'</button>';
+    if(S.length) o+='<div class="'+(lleno&&!aviso?"":"li")+'"><p class="et">'+(mueve?"Tu nuevo horario":"Vas a reservar ("+S.length+" de "+N+")")+'</p>'+S.map(function(t,i){return '<div class="se"><i>'+(i+1)+'</i><div>'+cap(tx(dia(t)))+'<br><small>'+hora(t)+'</small></div><button data-q="'+t+'" aria-label="Quitar '+tx(dia(t))+'">Quitar</button></div>'}).join("")+'</div>';
+    if(S.length) o+='<button class="b'+(lleno?" pr":"")+'" id="ok" style="margin-top:16px">'+(mueve?"Cambiar mi sesión":lleno?(N===1?"Reservar mi sesión":"Reservar mis "+ses(N)):"Reservar solo "+(S.length===1?"esta por ahora":"estas "+S.length+" por ahora"))+'</button>';
+    if(mueve) o+='<button class="b" id="no">Dejarla como estaba</button>';
+    else o+='<p style="font-size:15px;margin-top:14px"><b>No son acumulables:</b> las que no agendes hasta el '+tx(D.fin).replace(/^\S+ /,"")+' se pierden.</p>'+citas();
+    var z=el("de"); z.innerHTML=o; enlazarCitas(z);
+    z.querySelectorAll("[data-t]").forEach(function(b){ b.onclick=function(){ S.push(+b.dataset.t); d0=""; if(S.length>=total()) aviso=null; pinta(); }; });
+    z.querySelectorAll("[data-q]").forEach(function(b){ b.onclick=function(){ S=S.filter(function(t){return t!==+b.dataset.q}); pinta(); }; });
+    z.querySelectorAll("[data-ir]").forEach(function(b){ b.onclick=function(){ ir(b.dataset.ir); }; });
+    if(el("rep")) el("rep").onclick=repetir; if(el("ok")) el("ok").onclick=enviar; if(el("no")) el("no").onclick=abrir; }
+
+  /* Mismo día y hora cada semana. NUNCA elige una hora ocupada: la salta, lo dice y ofrece los otros días de esa semana. */
+  function semanaLibre(d){ var l=mas(d,-((dw(d)+6)%7)), o=[]; for(var i=0;i<7;i++){ var x=mas(l,i); if(!tomado(x)&&!elegida(x)&&libresDe(x).length) o.push(x); } return o; }
+  function repetir(){ var t0=S[0], b=dia(t0), h0=hora(t0), no=[], ini=mas(D.ini>dia(Date.now())?D.ini:dia(Date.now()),1), P=[];
+    if(D.ini>dia(Date.now())) ini=D.ini;
+    for(var d=b;mas(d,-7)>=ini;) d=mas(d,-7);
+    for(;d<=D.fin;d=mas(d,7)) if(d!==b) P.push(d);
+    P.sort(function(x,y){ return (x<b)-(y<b)||(x<y?-1:1); });   // primero las que siguen, luego las anteriores
+    P.forEach(function(d){ if(S.length>=total()||tomado(d)) return; var t=libresDe(d).filter(function(t){return hora(t)===h0})[0]; if(t) S.push(t); else no.push(d); });
+    no.sort(); aviso=null;
+    if(no.length){ var dias=[]; no.forEach(function(d){ semanaLibre(d).forEach(function(x){ dias.push([x,"Ver horas del "+tx(x)]); }); });
+      var una=no.length===1; aviso={t:"<b>El "+lista(no.map(tx))+" a las "+h0+" no está"+(una?"":"n")+" disponible"+(una?"":"s")+"</b>, así que no "+(una?"la":"las")+" incluí. "+(S.length<total()?(dias.length?"Elige otra hora para "+(una?"esa semana":"esas semanas")+":":"Elige otro día en el calendario."):"Completé tus sesiones con las otras semanas. Revisa las fechas antes de reservar."),dias:dias}; }
+    else if(S.length<total()) aviso={t:"Dentro de las fechas de tu paquete no caben más "+SEM[dw(b)]+(/s$/.test(SEM[dw(b)])?"":"s")+". Elige otro día para "+(total()-S.length===1?"la que falta":"las que faltan")+"."};
+    pinta(); }
+
+  function enviar(){ if(ocupado) return; ocupado=true; var b=el("ok"), H=S.slice(), era=mueve; b.disabled=true; b.textContent="Reservando…"; document.querySelectorAll("#k button").forEach(function(x){x.disabled=true});
+    var listo=function(){ocupado=false};
+    pedir(era?{q:"mover",de:era,a:H[0]}:{q:"reservar",horas:H}).then(function(r){ listo(); if(r&&r.ok) return hecho(r,H,era); rechazo(r||{},H,era); },
+      function(){ /* se cortó: se mira si alcanzó a quedar antes de decir nada */
+        pedir({q:"ver"}).then(function(r){ listo(); if(!r||!r.ok) throw 0; D=r; if(H.every(function(t){return r.ya.some(function(y){return y.t===t})})) return hecho({correo:1},H,era); S=H; mueve=era; aviso={t:"Se cortó la conexión y <b>no se reservó nada</b>. Inténtalo otra vez."}; pinta(); })
+          .catch(function(){ listo(); S=H; aviso={t:"No hay conexión, así que no sé si quedó reservado. Revisa tu internet y abre de nuevo el enlace antes de intentarlo otra vez."}; pinta(); }); }); }
+  function rechazo(r,H,era){
+    if(r.error==="enlace"||r.error==="vencido") return problema(r.error);
+    if(r.libres){ D=Object.assign(r,{ok:1}); }
+    if(r.error==="ocupada"){ var oc=r.ocupadas; S=H.filter(function(t){return oc.indexOf(t)<0}); mueve=era; d0=""; var L=oc.map(function(t){return tx(dia(t))+" a las "+hora(t)}), dias=[]; oc.forEach(function(t){ semanaLibre(dia(t)).forEach(function(x){ if(!dias.some(function(q){return q[0]===x})) dias.push([x,"Ver horas del "+tx(x)]); }); });
+      aviso={t:"<b>El "+lista(L)+" se ocupó hace un momento.</b> Todavía no reservé nada. Elige otra hora:",dias:dias}; }
+    else if(r.libres){ aviso=null; abrir(); aviso={t:"Tu agenda cambió mientras elegías. Todavía no reservé nada: revisa las fechas y elige de nuevo."}; if(!el("k").hidden) pinta(); return; }
+    else { S=H; mueve=era; aviso={t:"<b>No se reservó nada.</b> Inténtalo otra vez en un momento."}; }
+    pinta(); }
+  function hecho(r,H,era){ var u=H.length===1;
+    solo((r.prueba?'<p><mark>Prueba: no se reservó nada</mark></p>':"")+'<div style="font-size:44px">🤍</div><h1>'+(era?"Tu sesión tiene nuevo horario":u?"Tu sesión quedó agendada":"Tus "+H.length+" sesiones quedaron agendadas")+'</h1><p>'+(r.correo?"Te "+(u?"llega":"llegan")+' al correo con el <b>enlace de la videollamada</b>.':"<b>Guarda estas fechas:</b> el correo no salió esta vez, pero tu espacio sí quedó reservado.")+'</p>'
+      +H.map(function(t){return '<div class="se"><i>✓</i><div>'+cap(tx(dia(t)))+'<br><small>'+hora(t)+'</small></div></div>'}).join("")+'<p style="margin-top:16px">¿Necesitas mover una? Puedes hacerlo <mark>hasta un día antes</mark>, desde este mismo enlace.</p>'+(D.faltan>H.length&&!era?'<button class="b" id="mas">Agendar '+(D.faltan-H.length===1?"la que falta":"las que faltan")+'</button>':"")+'<p class="fi">Con cariño, tu psicóloga Camila</p>');
+    if(el("mas")) el("mas").onclick=cargar; }
+  if(!cod) problema("enlace"); else cargar();
+})();
+</script></body></html>

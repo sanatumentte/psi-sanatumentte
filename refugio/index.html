@@ -471,6 +471,15 @@ a.hp1{text-decoration:none;color:inherit;cursor:pointer;transition:transform .15
 /* Qué sigue después del mes */
 .sigue{position:relative;z-index:1;max-width:1080px;margin:18px auto 0;padding:22px 24px;border-radius:20px;background:#FFFDF7;color:var(--ink);box-shadow:0 0 0 2px var(--oro)}.sigue h3{font-size:23px;margin:0 0 8px;color:var(--pet)}.sigue p{margin:0;font-size:16px}
 [hidden]{display:none!important}
+/* Entrada para quien llega desde el anuncio del regalo (?src= con la palabra regalo) */
+html:not(.mregalo) .ver-reg{display:none!important}.mregalo .ver-yo{display:none!important}
+.greg{background:#0B1C38;border-radius:28px;box-shadow:var(--sh);color:#fff;text-align:center;padding:26px clamp(18px,4vw,44px) 26px;max-width:760px;margin:0 auto;overflow:hidden}
+.greg .cof{display:block;max-width:none;width:calc(100% + 2*clamp(18px,4vw,44px));margin:14px calc(-1*clamp(18px,4vw,44px)) 0;height:clamp(210px,58vw,330px);object-fit:cover;object-position:50% 78%;-webkit-mask:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+.greg h1{color:#fff}.greg h1 i,.greg .lab{color:var(--oro)}.greg .lead{color:#F3E9DB;margin-inline:auto}
+.greg .pz{margin:18px 0 0;font:700 40px/1.1 "Playfair Display",serif;font-variant-numeric:lining-nums;color:var(--oro)}.greg .pz s{font:500 18px Montserrat,sans-serif;color:#EFE3D3;margin-right:8px}
+.greg .pz small{display:block;font:500 15px/1.4 Montserrat,sans-serif;color:#EFE3D3;margin-top:4px}
+.greg .cdp{justify-items:center}.hero .greg .cdp small{color:#FFE7B8}
+.greg .btn{width:100%;max-width:420px;margin-top:18px;font-size:17px}.greg .vm2{display:inline-block;margin-top:16px;padding:6px;color:#fff;font-weight:600}
 </style>
 <!-- Píxel «Pixel Sana tu Mentte» -->
 <script>
@@ -484,7 +493,7 @@ fbq('set','autoConfig',false,window.PIXEL_ID);fbq('init',window.PIXEL_ID);fbq('t
 // Lanzamiento de Navidad: hasta el 25 de diciembre de 2026, 11:59 p. m. (Colombia). Después la página vuelve sola al inicio y a los precios normales.
 window.FIN=Date.parse('2026-12-25T23:59:59-05:00');
 window.AHORA=(!location.hostname.endsWith('sanatumentte.net')&&Date.parse(new URLSearchParams(location.search).get('dia')||''))||Date.now(); // ?dia= solo funciona en el borrador
-window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.className=(NAVIDAD?'nav':'normal')+(REGNAV?' regnav':'');
+window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.className=(NAVIDAD?'nav':'normal')+(REGNAV?' regnav':'')+(/regalo/i.test(new URLSearchParams(location.search).get('src')||'')?' mregalo':''); // si llega desde un anuncio de regalo, la página abre hablando del regalo
 </script>
 </head>
 <body>
@@ -492,7 +501,17 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
 <header class="band hero ph">
  <div class="wrap">
   <div class="logo"><img src="img/logo-isotipo.png" alt="">Refugio Diario</div>
-  <div class="hgrid">
+  <div class="greg ver-reg">
+   <p class="lab">para regalar</p>
+   <h1>Regala un año de calma <i class="solo-nav">esta Navidad</i></h1>
+   <img class="cof" src="img/regalo-cofre.jpg" alt="El cofre que abre quien recibe el regalo">
+   <p class="lead">Quien lo recibe vive un juego corto, abre un cofre y encuentra una carta tuya y un año de Refugio Diario.</p>
+   <p class="pz"><s class="solo-reg">USD 13</s>USD <span class="rp">10</span><small>Un solo pago, no se renueva</small></p>
+   <a class="btn gold gre" href="https://app.sanatumentte.net/regalar/">Quiero regalarlo</a>
+   <div class="cdp solo-nav"><small>El precio de USD 10 termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div>
+   <a class="vm2" href="#regalo">Mira cómo es el regalo</a>
+  </div>
+  <div class="hgrid ver-yo">
    <div class="htext">
     <p class="lab">pausa diaria de fe y calma</p>
     <h1>Cuando tu mente no descansa, <i>vuelve a tu refugio.</i></h1>
@@ -645,7 +664,8 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
 </footer>
 
 <dialog id="vis" aria-labelledby="vt"><div class="vc"><b id="vt"></b><button type="button" id="vx">Cerrar</button></div><div class="vb" id="vb"></div></dialog>
-<div class="bar"><div class="wrap">
+<div class="bar ver-reg"><div class="wrap"><div class="bl"><small>Para regalar<span class="solo-nav"> · termina en <i data-t="d" style="font-style:normal">00</i>d <i data-t="h" style="font-style:normal">00</i>:<i data-t="m" style="font-style:normal">00</i>:<i data-t="s" style="font-style:normal">00</i></span></small><s class="solo-reg">USD 13</s><b>USD <span class="rp">10</span></b><em>un solo pago</em></div><a class="btn gold gre" href="https://app.sanatumentte.net/regalar/">Quiero regalarlo</a></div></div>
+<div class="bar ver-yo"><div class="wrap">
  <div class="bl solo-nav"><small>Anual · <span class="lgt">hasta el 25 dic</span><span class="smt">termina en <i data-t="d" style="font-style:normal">00</i>d <i data-t="h" style="font-style:normal">00</i>:<i data-t="m" style="font-style:normal">00</i>:<i data-t="s" style="font-style:normal">00</i></span></small><s>USD 12</s><b>USD 9</b><em>el primer año</em></div>
  <div class="bl solo-normal"><small>Plan anual</small><b>USD 12</b><em>al año</em></div>
  <span class="cd bcd solo-nav" aria-label="Tiempo que queda del precio de lanzamiento"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span>

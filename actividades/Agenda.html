@@ -41,6 +41,8 @@ body{align-items:flex-start}main{max-width:560px}.g .hs .rj{color:#b3261e;font-s
 .hs{grid-column:1/-1;width:100%;background:#e9f1f0;border:2px solid #81a9a7;border-radius:14px;padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}.hs b,.hs small,.hs .rj{grid-column:1/-1}.hs small{color:#4a6566}.hs.mal{background:#fff5f4;border-color:#b3261e}
 .g .hs button{width:100%;max-width:none;height:48px;aspect-ratio:auto;border-radius:10px;background:#fff;border:1px solid #81a9a7;color:#165a6c}.g .hs button.oc{background:#fbe1de;border:2px solid #b3261e;color:#b3261e;font-weight:700;text-decoration:none;line-height:1.1;font-size:15px}
 @media(max-width:760px){.iz{padding:22px 12px 4px}.de{padding:12px 16px 24px}.tira{padding-left:10px}.tira b{font-size:15.5px}.g .tira button{padding:0 6px}}
+/* Resumen final: todas sus sesiones y «Añadir a mi calendario» (Camila 2026-12-22) */
+.fin{padding:28px 20px}.re{border:2px solid #81a9a7;background:#e9f1f0;border-radius:14px;padding:12px;margin:0 0 10px}.re>b{display:block;font-size:18px;line-height:1.3}.re>span{display:block;font-weight:700;color:#047578;font-size:18px}.re .b{margin:10px 0 0;min-height:48px;font-size:16px;background:#fff;color:#047578;border:2px solid #047578}.re .b.ok{border-color:transparent;background:none}
 </style></head><body><main>
 <div class="k" id="k" hidden><div class="iz"><div class="lo"><img src="/img/logo.png" alt="Sana tu Mentte"></div><h1 id="tit"></h1><p id="cuenta" aria-live="polite"></p>
 <div class="mes"><button id="ant" aria-label="Mes anterior">‹</button><span id="nm"></span><button id="sig" aria-label="Mes siguiente">›</button></div><div class="g" id="dias"></div></div><div class="de" id="de"></div></div>
@@ -62,10 +64,10 @@ body{align-items:flex-start}main{max-width:560px}.g .hs .rj{color:#b3261e;font-s
   var ZONA="hora de tu ciudad"; try{ var zp=new Intl.DateTimeFormat("es",{timeZone:TZ,timeZoneName:"longGeneric"}).formatToParts(new Date()).filter(function(p){return p.type==="timeZoneName"})[0].value; if(/^hora /.test(zp)) ZONA=zp.replace("hora estándar","hora"); }catch(e){}
   /* Un solo calendario: toca un día → las horas se abren ahí mismo → toca la hora → la semana queda en una tira verde (Camila 2026-12-22).
      Si la hora se acaba de ocupar, sale en rojo ahí mismo y elige otra. Una por semana; solo si ya no quedan semanas se abre un segundo día. */
-  var D=null, d0="", mes="", mueve=0, rojo=null, ocu=[], nota="", nuevas=0, salio=1, frena=0, ocupado=false, paso="", visto=0, LS="agenda-"+String(cod).slice(0,8), n0=0, f0=0, cola=Promise.resolve();
+  var D=null, d0="", mes="", mueve=0, rojo=null, ocu=[], nota="", nuevas=0, salio=1, frena=0, resumen=false, edita=false, puestas={}, ocupado=false, paso="", visto=0, LS="agenda-"+String(cod).slice(0,8), n0=0, f0=0, cola=Promise.resolve();
   var ORD=["","primera","segunda","tercera","cuarta","quinta","sexta","séptima","octava","novena","décima"];
 
-  function pedir(q){ q.c=cod; q.z=TZ; return fetch(WEB,{method:"POST",headers:{"Content-Type":"text/plain"},keepalive:true,body:JSON.stringify(q)}).then(function(r){return r.json()}); }
+  function pedir(q){ q.c=cod; q.z=TZ; return fetch(WEB,{method:"POST",headers:{"Content-Type":"text/plain"},keepalive:true,body:JSON.stringify(q)}).then(function(r){return r.json()}).then(function(r){ if(r&&r.libres) r.libres=r.libres.filter(function(t){return new Date(t-5*36e5).getUTCHours()!==12}); return r; }); } // la última hora de la mañana es 11:00 de Colombia, nunca 12:00 (Camila 2026-12-22)
   function wa(msg){ return '<a class="b" target="_blank" rel="noopener" href="'+WA+encodeURIComponent(msg)+'">Escribirle a Camila</a>'; }
   function solo(t,p){ paso=p||""; el("k").hidden=true; el("fin").hidden=false; el("fin").innerHTML=t; scrollTo(0,0); }
   function toca(id,fn){ if(el(id)) el(id).onclick=fn; }
@@ -86,9 +88,9 @@ body{align-items:flex-start}main{max-width:560px}.g .hs .rj{color:#b3261e;font-s
   function problema(e){
     var T={enlace:["Este enlace no está activo","Ábrelo de nuevo desde el correo más reciente, o escríbeme y te ayudo."],vencido:["Las fechas de tu paquete ya terminaron","Escríbeme y miramos cómo seguir."]}[e]||["No pude abrir la agenda","Puede ser la conexión. Inténtalo otra vez en un momento."];
     solo(CORAZON+'<h1>'+T[0]+'</h1><p>'+T[1]+'</p>'+(e==="enlace"||e==="vencido"?"":'<button class="b pr" id="otra">Intentar de nuevo</button>')+wa("Hola Camila, necesito ayuda para agendar mi sesión.")); toca("otra",cargar); }
-  function abrir(){ d0=""; mueve=0; rojo=null; nota=""; mide();
+  function abrir(){ resumen=edita=false; d0=""; mueve=0; rojo=null; nota=""; mide();
     var L=D.libres.map(dia).filter(puede), y=D.ya.map(function(y){return dia(y.t)}).filter(function(d){return d>=dia(Date.now())}); mes=(L[0]||y[0]||(D.ya[0]?dia(D.ya[0].t):dia(Date.now()))).slice(0,7); calendario(); }
-  function calendario(){ paso="dia"; el("k").hidden=false; el("fin").hidden=true; pinta(); scrollTo(0,0); }
+  function calendario(){ paso="dia"; pinta(); scrollTo(0,0); }
 
   function tira(y,otra){ var c=y.g?"Reservando":y.k?"Cambiando":""; return '<div class="tira'+(c?" bu":"")+'"><div><b>'+(c?c+"…":otra?"✓ Ya agendaste este día":"✓ Ya agendaste esta semana")+'</b><small>'+cap(tx(dia(y.t))).replace(' de '+MES[+mes.slice(5)-1],'')+' · '+hora(y.t)+'</small></div>'+(!c&&y.mov&&!ocupado&&!mueve?'<button data-m="'+y.t+'" aria-label="Cambiar la del '+tx(dia(y.t))+'">Cambiar</button>':"")+'</div>'; }
   /* Las horas del día tocado, debajo de su semana. Las que se acaban de ocupar quedan en rojo y no se pueden tocar. */
@@ -96,12 +98,32 @@ body{align-items:flex-start}main{max-width:560px}.g .hs .rj{color:#b3261e;font-s
     if(!puede(d)) L=O=[];
     return '<div class="hs'+(m?" mal":"")+'" id="hs">'+(m?'<span class="rj" role="alert">'+rojo.m+(L.length?" Toca otra hora:":" Toca otro día.")+'</span>':"")+(L.length?(m?"":'<b>'+corto+': toca una hora</b>')+'<small>'+(m?corto+" · ":"")+D.min+' minutos · '+esc(ZONA)+'</small>'
       +L.concat(O).sort(function(a,b){return a-b}).map(function(t){return O.indexOf(t)<0?'<button data-t="'+t+'">'+hora(t)+'</button>':'<button class="oc" disabled>'+hora(t)+'<br>ocupada</button>'}).join(""):"")+'</div>'; }
+  /* Añadir al calendario: en iPhone un solo toque para todas (archivo .ics); en los demás, Google Calendar abre cada fecha ya llena. */
+  var IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1), utc=function(t){return new Date(t).toISOString().replace(/[-:]|\.\d{3}/g,"")}, TC="Sesión con Camila", DC="El enlace de la videollamada está en tu correo.";
+  function gcal(t){ return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(TC)+"&dates="+utc(t)+"/"+utc(t+D.min*6e4)+"&details="+encodeURIComponent(DC); }
+  function ics(L){ return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Sana tu Mentte//Agenda//ES"].concat(L.map(function(t){return ["BEGIN:VEVENT","UID:"+utc(t)+"@sanatumentte.net","DTSTAMP:"+utc(Date.now()),"DTSTART:"+utc(t),"DTEND:"+utc(t+D.min*6e4),"SUMMARY:"+TC,"DESCRIPTION:"+DC,"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+TC,"TRIGGER:-PT1H","END:VALARM","END:VEVENT"].join("\r\n")}),"END:VCALENDAR","").join("\r\n"); }
+  function cambiar(x){ if(ocupado) return; resumen=edita=false; mueve=+x.m; d0=""; rojo=null; nota=""; mide(); var L=D.libres.map(dia).filter(puede), m=dia(mueve).slice(0,7); mes=L.length&&!L.some(function(d){return d.slice(0,7)===m})?L[0].slice(0,7):m; pinta(); scrollTo(0,0); }
+  /* Todas las sesiones que lleva, juntas. Sale solo al agendar la última, o si toca «Seguir después». */
+  function total(){ var z=el("fin"), antes=!z.hidden, pen=pend().length>0, uno=D.ya.length===1, todas=!D.faltan, V=D.ya.filter(function(y){return !y.g&&!y.k&&y.t>Date.now()}).map(function(y){return y.t}), M=!pen&&!ocupado&&D.ya.some(function(y){return y.mov});
+    el("k").hidden=true; z.hidden=false;
+    z.innerHTML=(D.prueba?'<p><mark>Prueba: no se reserva nada</mark></p>':"")+CORAZON+'<h1>'+(edita?"¿Cuál quieres cambiar?":pen?"Reservando "+(uno?"tu sesión":"tus sesiones")+"…":!todas?"Llevas "+D.ya.length+" de "+D.n+" sesiones":(nuevas?"¡Listo! ":"")+(uno?"Esta es tu sesión":"Estas son tus "+D.ya.length+" sesiones"))+'</h1>'+(nota?'<p>'+nota+'</p>':"")+'<div style="margin-top:16px">'
+      +D.ya.map(function(y){ var c=y.g?"Reservando…":y.k?"Cambiando…":""; return '<div class="re'+(c?" bu":"")+'"><b>'+cap(tx(dia(y.t)))+'</b><span>'+hora(y.t)+'</span>'+(c?'<small>'+c+'</small>':edita?(y.mov?'<button class="b" data-m="'+y.t+'">Cambiar esta</button>':""):!IOS&&V.indexOf(y.t)>=0?'<a class="b'+(puestas[y.t]?" ok":"")+'" data-g="'+y.t+'" target="_blank" rel="noopener" href="'+gcal(y.t)+'">'+(puestas[y.t]?"✓ Abierta en tu calendario":"📅 Añadir a mi calendario")+'</a>':"")+'</div>'; }).join("")+'</div>'
+      +(edita?'<button class="vo" id="nada">← No cambiar nada</button>':(IOS&&V.length&&!pen?'<button class="b pr" id="ics">📅 Añadir a mi calendario</button>':"")
+        +(todas?"":'<button class="b pr" id="faltan">Agendar '+cual().slice(3)+'</button><p style="font-size:15px">¿Prefieres seguir después? Abre este mismo enlace.</p>'+pierde())
+        +(pen||!todas||!nuevas?"":!salio?"<p>Tu espacio sí quedó reservado, pero el correo no salió esta vez.</p>":'<p>También te llega un correo con el <b>enlace de la videollamada</b>.</p>')
+        +(M?'<button class="vo" id="camb">Cambiar una fecha</button>':"")+FIRMA);
+    toca("nada",function(){ edita=false; pinta(); }); toca("camb",function(){ edita=true; nota=""; pinta(); scrollTo(0,0); }); toca("faltan",abrir);
+    toca("ics",function(){ var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ics(V)],{type:"text/calendar;charset=utf-8"})); a.download="mis-sesiones.ics"; document.body.appendChild(a); a.click(); a.remove(); });
+    z.querySelectorAll("[data-g]").forEach(function(b){ b.onclick=function(e){ if(Date.now()-frena<600) return e.preventDefault(); puestas[b.dataset.g]=1; setTimeout(pinta,300); }; });
+    z.querySelectorAll("[data-m]").forEach(function(b){ b.onclick=function(){ cambiar(b.dataset); }; });
+    if(!antes) scrollTo(0,0); }
   function pinta(){ mide(); if(d0&&!puede(d0)) d0="";
-    var hoy=dia(Date.now()), fin=!!D&&!D.faltan&&!mueve, pen=!!D&&pend().length>0, n=D?D.n:n0, uno=n===1, R=d0||(rojo?rojo.d:""),
+    if(D&&!mueve&&(resumen||!D.faltan)&&D.ya.length) return total(); el("k").hidden=false; el("fin").hidden=true;
+    var hoy=dia(Date.now()), n=D?D.n:n0, R=d0||(rojo?rojo.d:""),
       abre=D?D.libres.map(dia).filter(puede).map(function(d){return d.slice(0,7)}):[], mios=D?D.ya.map(function(y){return dia(y.t).slice(0,7)}):[],
-      meses=[...new Set((D?D.libres.map(function(t){return dia(t).slice(0,7)}):[]).concat(mios,mes))].sort(), im=meses.indexOf(mes), util=fin?mios:abre, otro=util.indexOf(mes)>=0&&!fin?"":meses.filter(function(m){return m>mes&&util.indexOf(m)>=0})[0]||(fin?meses.filter(function(m){return m!==mes&&util.indexOf(m)>=0})[0]:abre[0])||"";
-    el("tit").textContent=mueve?"Cambia tu sesión":!fin?"Agenda "+cual():pen?"Reservando "+(uno?"tu sesión":"tus sesiones")+"…":nuevas?"¡Listo! Ya agendaste "+(uno?"tu sesión":"tus "+n+" sesiones"):uno?"Tu sesión ya está agendada":"Tus sesiones ya están agendadas";
-    el("cuenta").innerHTML=(D&&D.prueba?'<mark>Prueba: no se reserva nada</mark><br>':"")+(nota?nota+"<br>":"")+(mueve?"La tenías el <b>"+tx(dia(mueve))+" a las "+hora(mueve)+"</b>. Toca otro día.":fin?"🤍":(n>1?"<mark>Sesión "+(n-(D?D.faltan:f0)+1)+" de "+n+"</mark> ":"")+(!D?"":!abre.length?"":d0?"Ahora toca una hora":otraVez&&D.ya.length?"Toca un día. Puede ser en una semana que ya agendaste.":D.ya.length?"Toca otro día":"Toca un día"));
+      meses=[...new Set((D?D.libres.map(function(t){return dia(t).slice(0,7)}):[]).concat(mios,mes))].sort(), im=meses.indexOf(mes), otro=abre.indexOf(mes)>=0?"":meses.filter(function(m){return m>mes&&abre.indexOf(m)>=0})[0]||abre[0]||"";
+    el("tit").textContent=mueve?"Cambia tu sesión":"Agenda "+cual();
+    el("cuenta").innerHTML=(D&&D.prueba?'<mark>Prueba: no se reserva nada</mark><br>':"")+(nota?nota+"<br>":"")+(mueve?"La tenías el <b>"+tx(dia(mueve))+" a las "+hora(mueve)+"</b>. Toca otro día.":(n>1?"<mark>Sesión "+(n-(D?D.faltan:f0)+1)+" de "+n+"</mark> ":"")+(!D?"":!abre.length?"":d0?"Ahora toca una hora":otraVez&&D.ya.length?"Toca un día. Puede ser en una semana que ya agendaste.":D.ya.length?"Toca otro día":"Toca un día"));
     el("nm").textContent=cap(MES[+mes.slice(5)-1])+" "+mes.slice(0,4); el("ant").disabled=im<1; el("sig").disabled=im>=meses.length-1;
     var va=function(m){ mes=m; d0=""; rojo=null; pinta(); }; el("ant").onclick=function(){ va(meses[im-1]); }; el("sig").onclick=function(){ va(meses[im+1]); };
     var ult=new Date(Date.UTC(+mes.slice(0,4),+mes.slice(5),0)).toISOString().slice(0,10), h=["lu","ma","mi","ju","vi","sá","do"].map(function(x){return "<span>"+x+"</span>"}).join("");
@@ -114,16 +136,15 @@ body{align-items:flex-start}main{max-width:560px}.g .hs .rj{color:#b3261e;font-s
     el("de").innerHTML=!D?'<div class="ti bu">Mirando mis horas libres…</div>':(otro?'<button class="b pr" id="otro">Ver '+MES[+otro.slice(5)-1]+' ›</button>':"")
       +(mueve?'<button class="vo" id="vol">← Dejarla como estaba</button>':"")
       +((D.faltan||mueve)&&!abre.length?'<p><b>No quedan horas libres en estas fechas.</b> Escríbeme y buscamos un espacio para ti.</p>'+wa("Hola Camila, no encuentro horas libres para agendar mi sesión."):"")
-      +(mueve?"":fin?(pen?"":(!nuevas?"":!salio?"<p><b>Guarda "+(uno?"la fecha":"estas fechas")+":</b> tu espacio sí quedó reservado, pero el correo no salió esta vez.</p>":'<p>Te llega un correo con '+(uno?"":"todas las fechas y ")+'el <b>enlace de la videollamada</b>.</p>')+(D.ya.some(function(y){return y.mov})?'<p>Puedes cambiar una fecha <mark>hasta un día antes</mark>.</p>':"")+FIRMA)
-        :pierde()+(D.ya.length?'<p>¿Prefieres seguir después? Abre este mismo enlace.</p>':""));
-    toca("otro",function(){ va(otro); scrollTo(0,0); }); toca("vol",abrir);
+      +(mueve?"":pierde()+(D.ya.length?'<button class="vo" id="luego">Seguir después</button>':""));
+    toca("otro",function(){ va(otro); scrollTo(0,0); }); toca("vol",abrir); toca("luego",function(){ resumen=true; pinta(); });
     /* frena: un segundo toque sin querer, justo después de elegir la hora, no hace nada */
     var on=function(q,fn){ el("dias").querySelectorAll(q).forEach(function(b){ b.onclick=function(){ if(Date.now()-frena>400) fn(b.dataset); }; }); };
     on("[data-d]",function(x){ d0=x.d===d0?"":x.d; if(rojo&&rojo.d!==d0) rojo=null; nota=""; pinta(); if(el("hs")) el("hs").scrollIntoView({behavior:"smooth",block:"nearest"}); });
     on("[data-t]",function(x){ frena=Date.now(); rojo=null; nota=""; d0=""; mueve?mover(+x.t):reserva([+x.t]); });
-    on("[data-m]",function(x){ if(ocupado) return; mueve=+x.m; d0=""; rojo=null; nota=""; mide(); var L=D.libres.map(dia).filter(puede), m=dia(mueve).slice(0,7); if(L.length&&!L.some(function(d){return d.slice(0,7)===m})) mes=L[0].slice(0,7); pinta(); }); }
+    on("[data-m]",cambiar); }
   /* Vuelve al día de esa hora con el aviso en rojo, sin salir del calendario */
-  function avisa(t,m){ mueve=0; rojo={d:dia(t),m:m}; mes=rojo.d.slice(0,7); mide(); d0=puede(rojo.d)?rojo.d:""; nota=""; calendario(); if(el("hs")) el("hs").scrollIntoView({block:"nearest"}); }
+  function avisa(t,m){ resumen=edita=false; mueve=0; rojo={d:dia(t),m:m}; mes=rojo.d.slice(0,7); mide(); d0=puede(rojo.d)?rojo.d:""; nota=""; calendario(); if(el("hs")) el("hs").scrollIntoView({block:"nearest"}); }
   function seOcupo(t){ if(ocu.indexOf(t)<0) ocu.push(t); avisa(t,"A las "+hora(t)+" ya está ocupado."); }
 
   /* Se guarda por detrás, en orden, y la persona sigue sin esperar. Solo dice «Has reservado» cuando el calendario ya lo confirmó. */

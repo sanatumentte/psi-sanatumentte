@@ -100,6 +100,7 @@ details.seccion .flecha{color:var(--mor);transition:transform .2s}
 details.seccion[open] .flecha{transform:rotate(180deg)}
 .secIn{padding:0 12px 14px}
 .menu.uno{grid-template-columns:1fr;max-width:280px;margin:0 auto}
+.medio{background:#fff;border-radius:16px;padding:12px;margin:12px 0;box-shadow:0 3px 12px #0001}.medio audio{width:100%;display:block;margin-top:8px}
 .vacioCaja{background:#fff;border:1.5px dashed #dcc9e2;border-radius:16px;padding:40px 16px;text-align:center;color:#9a8aa0}
 .lista{display:flex;flex-direction:column;gap:1.4cqw;align-items:center;width:100%}
 .itm{border:0;background:#fffaf3;border-radius:99px;padding:1.4cqw 3.5cqw;font:600 3.8cqw Quicksand,sans-serif;color:var(--txt);cursor:pointer;user-select:none;-webkit-user-select:none}
@@ -167,6 +168,7 @@ textarea{min-height:70px;resize:vertical}
 var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",e={};function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}var i={compressToBase64:function(r){if(null==r)return"";var n=i._compress(r,6,function(r){return o.charAt(r)});switch(n.length%4){default:case 0:return n;case 1:return n+"===";case 2:return n+"==";case 3:return n+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(n){return t(o,r.charAt(n))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(r){return null==r?"":""==r?null:i._decompress(r.length,16384,function(o){return r.charCodeAt(o)-32})},compressToUint8Array:function(r){for(var o=i.compress(r),n=new Uint8Array(2*o.length),e=0,t=o.length;e<t;e++){var s=o.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null==o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;e<t;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(r){return null==r?"":i._compress(r,6,function(r){return n.charAt(r)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(r,o,n){if(null==r)return"";var e,t,i,s={},u={},a="",p="",c="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i),Object.prototype.hasOwnProperty.call(s,a)||(s[a]=f++,u[a]=!0),p=c+a,Object.prototype.hasOwnProperty.call(s,p))c=p;else{if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++),s[p]=f++,c=String(a)}if(""!==c){if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==o-1){d.push(n(m));break}v++}return d.join("")},decompress:function(r){return null==r?"":""==r?null:i._decompress(r.length,32768,function(o){return r.charCodeAt(o)})},_decompress:function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow(2,2),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 2:return""}for(l[3]=c,i=c,v.push(c);;){if(g.index>o)return"";for(s=0,a=Math.pow(2,d),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(c=s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[c])m=l[c];else{if(c!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),i=m,0==--f&&(f=Math.pow(2,d),d++)}}};return i}();"function"==typeof define&&define.amd?define(function(){return LZString}):"undefined"!=typeof module&&null!=module?module.exports=LZString:"undefined"!=typeof angular&&null!=angular&&angular.module("LZString",[]).factory("LZString",function(){return LZString});
 /* ===== Contenido del kit (diseño original de Canva: kit-p12/pNN.jpg) ===== */
 const IMG = 'kit-p12/';
+const MEDITACION = 'kit-p12/meditacion-camila.mp3';
 const COLORES = {amarillo:'#fce597', lila:'#d9c1d8', menta:'#a9c9c1', rosa:'#f6c8d2'};
 const pags = (a,b)=>Array.from({length:b-a+1},(_,i)=>'p'+String(a+i).padStart(2,'0'));
 /* tarjetas: páginas originales (img) o tarjetas de texto {t,p,ref,v} o para escribir {id,t,guia} */
@@ -296,6 +298,7 @@ function pintar(){
   if(vista.v==='ver'&&c) return pintarVer(c);
   if(vista.v==='oir'&&c) return pintarOir(c);
   if(vista.v==='resp') return pintarResp();
+  if(vista.v==='medit') return pintarMedit();
   if(vista.v==='ysi') return pintarYsi();
   if(vista.v==='control') return pintarControl();
   if(vista.v==='comp') return pintarComp();
@@ -335,7 +338,7 @@ function pintarMenu(c){
       ${boton(`data-ir="ver" data-id="${c.id}" data-que="imagenes"`,'🖼️','Mis imágenes', `${nI} imagen${nI===1?'':'es'}`)}
       ${nK?boton(`data-ir="ver" data-id="${c.id}" data-que="kit"`,'📖','Tarjetas del kit', `${nK} tarjeta${nK===1?'':'s'}`):''}</div>`)}
     ${sec('oir','👂','Escuchar', `${nC} canci${nC===1?'ón':'ones'}`, `<div class="menu uno">${boton(`data-ir="oir" data-id="${c.id}"`,'🎵','Escuchar mis canciones','O agregar una nueva')}</div>`)}
-    ${sec('cuerpo','🫁','Mi cuerpo','Calmarme desde el cuerpo', `<div class="menu uno">${boton('data-ir="resp"','🫁','Respirar','Con la bolita y música suave')}</div>`)}
+    ${sec('cuerpo','🫁','Mi cuerpo','Calmarme desde el cuerpo', `<div class="menu">${boton('data-ir="resp"','🫁','Respira','Con la bolita y música suave')}${boton('data-ir="medit"','🧘‍♀️','Meditación con Camila','Su voz te acompaña')}</div>`)}
     ${sec('hacer','✍️','Hacer','Un ejercicio para este momento', `<div class="menu">
       ${boton(`data-ir="frase" data-id="${c.id}"`,'✍️','Escribir mi frase','Con título')}
       ${boton('data-ir="ysi"','🌪️','¿Y si…?','Ponerlo a prueba')}
@@ -468,7 +471,15 @@ function sonido(fase, seg, sigue){ const a = SONIDO && musica(); if(!a) return; 
   if(!sigue){ if(fase==='in'||!a.voces) acorde(a); campanita(a, fase==='in'?880:587.33); } else if(!a.voces) acorde(a);
   const v = fase==='in'?1:.05, fc = fase==='in'?1295:315; curva(a.nivel.gain,a.v,v,seg,t); curva(a.filtro.frequency,a.fc,fc,seg,t); a.v=v; a.fc=fc; }
 function silencio(){ try{ MUDO&&MUDO.pause(); }catch(e){} if(AUDIO){ const t=AUDIO.ctx.currentTime; AUDIO.master.gain.cancelScheduledValues(t); AUDIO.master.gain.setTargetAtTime(0,t,.3); soltarAcorde(AUDIO,t,1.5); } }
-function pararResp(){ if(RESP){ clearTimeout(RESP.t); RESP=null; try{ navigator.vibrate&&navigator.vibrate(0); }catch(e){} } silencio(); }
+/* 🧘‍♀️ Meditación con Camila: su audio, para escuchar con calma */
+function pintarMedit(){
+  app.innerHTML = `${volverCarta()}<h2>🧘‍♀️ Meditación con Camila</h2>
+    <div class="medio"><p class="hint" style="margin:0">Busca un lugar cómodo. Si quieres, cierra los ojos y deja que su voz te acompañe. No tienes que hacerlo perfecto.</p>
+    <audio id="medA" src="${MEDITACION}" controls preload="metadata"></audio><p class="hint" id="medNo" style="display:none">La meditación estará aquí muy pronto 💛</p></div>`;
+  const a=document.getElementById('medA'); a.onerror=()=>{ a.style.display='none'; document.getElementById('medNo').style.display='block'; };
+  enlazar();
+}
+function pararResp(){ try{ const a=document.getElementById('medA'); if(a) a.pause(); }catch(e){} if(RESP){ clearTimeout(RESP.t); RESP=null; try{ navigator.vibrate&&navigator.vibrate(0); }catch(e){} } silencio(); }
 function pintarResp(){
   const puedeVibrar = 'vibrate' in navigator || ES_IOS;
   app.innerHTML = `${volverCarta()}<h2 style="text-align:center">🫁 Respira conmigo</h2>
@@ -684,7 +695,7 @@ function escribir(titulo, guia, valor, alGuardar){
 /* Botones comunes: navegar, editar y quitar */
 function enlazar(raiz){
   raiz = raiz||app;
-  raiz.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{ const v={v:b.dataset.ir}; if(b.dataset.id) v.id=b.dataset.id; if(b.dataset.que) v.que=b.dataset.que; if(b.dataset.carta!=null) v.carta=b.dataset.carta; else if(vista.carta&&['resp','ysi','control','comp'].includes(v.v)) v.carta=vista.carta; ir(v); });
+  raiz.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{ const v={v:b.dataset.ir}; if(b.dataset.id) v.id=b.dataset.id; if(b.dataset.que) v.que=b.dataset.que; if(b.dataset.carta!=null) v.carta=b.dataset.carta; else if(vista.carta&&['resp','medit','ysi','control','comp'].includes(v.v)) v.carta=vista.carta; ir(v); });
   raiz.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
     if(!b.dataset.ok){ b.dataset.ok='1'; const t=b.textContent; b.textContent='¿Seguro?'; setTimeout(()=>{ delete b.dataset.ok; b.textContent=t; },4000); return; }
     estado.del.push(b.dataset.id); estado = unir(estado, base()); guardar();

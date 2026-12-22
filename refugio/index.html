@@ -479,7 +479,12 @@ html:not(.mregalo) .ver-reg{display:none!important}.mregalo .ver-yo{display:none
 .greg .pz{margin:18px 0 0;font:700 40px/1.1 "Playfair Display",serif;font-variant-numeric:lining-nums;color:var(--oro)}.greg .pz s{font:500 18px Montserrat,sans-serif;color:#EFE3D3;margin-right:8px}
 .greg .pz small{display:block;font:500 15px/1.4 Montserrat,sans-serif;color:#EFE3D3;margin-top:4px}
 .greg .cdp{justify-items:center}.hero .greg .cdp small{color:#FFE7B8}
-.greg .btn{width:100%;max-width:420px;margin-top:18px;font-size:17px}.greg .vm2{display:inline-block;margin-top:16px;padding:6px;color:#fff;font-weight:600}
+.greg .btn{display:flex;width:100%;max-width:420px;min-height:56px;margin:16px auto 0;font-size:18px}.greg .btn.mas{margin-top:10px;font-size:17px;background:transparent;border:2px solid var(--oro);color:#fff;box-shadow:none}
+@media(min-width:601px){.greg{padding-top:20px}.greg .cof{width:340px;max-width:100%;height:clamp(170px,23vh,230px);margin:8px auto 0;-webkit-mask:radial-gradient(closest-side,#000 72%,transparent);mask:radial-gradient(closest-side,#000 72%,transparent)}.greg .lead{margin-top:8px}.greg .pz{margin-top:10px}}
+@media(max-width:600px){.greg{padding-top:20px}.greg h1{font-size:31px}.greg .cof{height:min(46vw,24vh);margin-top:6px}.greg .lead{margin-top:6px;font-size:15.5px;line-height:1.45}.greg .pz{margin-top:10px;font-size:34px}.greg .pz small{margin-top:0}.greg .btn{margin-top:12px}}
+.bar.ver-reg{transition:transform .25s}.bar.ver-reg.baja{transform:translateY(110%)}
+.greg .seg{margin:14px auto 0;max-width:34em;font-size:15px;line-height:1.5;color:#F3E9DB}.greg .seg.med{margin-top:8px;font-size:14px;color:#FFE7B8}
+.greg .vm2{display:inline-block;margin-top:16px;padding:6px;color:#fff;font-weight:600}
 </style>
 <!-- Píxel «Pixel Sana tu Mentte» -->
 <script>
@@ -507,9 +512,11 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
    <img class="cof" src="img/regalo-cofre.jpg" alt="El cofre que abre quien recibe el regalo">
    <p class="lead">Quien lo recibe vive un juego corto, abre un cofre y encuentra una carta tuya y un año de Refugio Diario.</p>
    <p class="pz"><s class="solo-reg">USD 13</s>USD <span class="rp">10</span><small>Un solo pago, no se renueva</small></p>
-   <a class="btn gold gre" href="https://app.sanatumentte.net/regalar/">Quiero regalarlo</a>
+   <a class="btn gold gre" href="https://app.sanatumentte.net/regalar/">Pagar ya</a>
+   <a class="btn mas" href="#regalo">Quiero más información</a>
+   <p class="seg">Pagas en Hotmart con tu correo y enseguida preparas los nombres y tu carta. <b>El año empieza cuando esa persona lo activa</b><span class="solo-nav">, así que puedes comprarlo hoy y entregarlo en Navidad</span>.</p>
+   <p class="seg med">En Colombia: PSE, Nequi, Bancolombia, tarjeta o PayPal. Otros países: tarjeta o PayPal.</p>
    <div class="cdp solo-nav"><small>El precio de USD 10 termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div>
-   <a class="vm2" href="#regalo">Mira cómo es el regalo</a>
   </div>
   <div class="hgrid ver-yo">
    <div class="htext">
@@ -664,7 +671,7 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
 </footer>
 
 <dialog id="vis" aria-labelledby="vt"><div class="vc"><b id="vt"></b><button type="button" id="vx">Cerrar</button></div><div class="vb" id="vb"></div></dialog>
-<div class="bar ver-reg"><div class="wrap"><div class="bl"><small>Para regalar<span class="solo-nav"> · termina en <i data-t="d" style="font-style:normal">00</i>d <i data-t="h" style="font-style:normal">00</i>:<i data-t="m" style="font-style:normal">00</i>:<i data-t="s" style="font-style:normal">00</i></span></small><s class="solo-reg">USD 13</s><b>USD <span class="rp">10</span></b><em>un solo pago</em></div><a class="btn gold gre" href="https://app.sanatumentte.net/regalar/">Quiero regalarlo</a></div></div>
+<div class="bar ver-reg"><div class="wrap"><div class="bl"><small>Para regalar<span class="solo-nav"> · termina en <i data-t="d" style="font-style:normal">00</i>d <i data-t="h" style="font-style:normal">00</i>:<i data-t="m" style="font-style:normal">00</i>:<i data-t="s" style="font-style:normal">00</i></span></small><s class="solo-reg">USD 13</s><b>USD <span class="rp">10</span></b><em>un solo pago</em></div><a class="btn gold gre" href="https://app.sanatumentte.net/regalar/">Pagar ya</a></div></div>
 <div class="bar ver-yo"><div class="wrap">
  <div class="bl solo-nav"><small>Anual · <span class="lgt">hasta el 25 dic</span><span class="smt">termina en <i data-t="d" style="font-style:normal">00</i>d <i data-t="h" style="font-style:normal">00</i>:<i data-t="m" style="font-style:normal">00</i>:<i data-t="s" style="font-style:normal">00</i></span></small><s>USD 12</s><b>USD 9</b><em>el primer año</em></div>
  <div class="bl solo-normal"><small>Plan anual</small><b>USD 12</b><em>al año</em></div>
@@ -773,6 +780,11 @@ const ponPago=m=>{document.querySelectorAll('.sw button[data-m]').forEach(x=>x.s
  document.querySelectorAll('a.go').forEach(a=>a.href=m==='unico'?PAGO.unico:PAGO.ano);};
 document.querySelectorAll('.sw').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b)ponPago(b.dataset.m);}));ponPago('unico');document.querySelectorAll('a.gomes').forEach(a=>a.href=PAGO.mes);
 if(SRC&&/^[\w-]{1,30}$/.test(SRC))document.querySelectorAll('a.gre').forEach(a=>a.href+='?src='+SRC);
+// Desde un anuncio de regalo, el botón va directo al pago; los nombres y la carta se preparan después de pagar
+if(document.documentElement.classList.contains('mregalo'))document.querySelectorAll('a.gre').forEach(a=>{a.href='https://pay.hotmart.com/J109006651O?off='+(REGNAV?'nx96w09g':'ahgk8fj3')+(SRC&&/^[\w-]{1,30}$/.test(SRC)?'&src='+SRC:'');
+ a.addEventListener('click',()=>{if(window.fbq)fbq('track','InitiateCheckout',{value:REGNAV?10:13,currency:'USD',content_name:'Regalo'})})});
+// La barra fija aparece solo cuando los dos botones de la entrada ya no se ven
+if(document.documentElement.classList.contains('mregalo'))new IntersectionObserver(([x])=>document.querySelector('.bar.ver-reg').classList.toggle('baja',x.isIntersecting)).observe(document.querySelector('.greg .btn.gre'));
 // Píxel: InitiateCheckout al tocar un botón de pago (el del regalo se mide en su propia página)
 document.querySelectorAll('a.go,a.gomes').forEach(a=>a.addEventListener('click',()=>{if(!window.fbq)return;const m=a.classList.contains('gomes');const u=a.href.includes('W109115729T');
  fbq('track','InitiateCheckout',{value:m?2:(NAVIDAD?9:12),currency:'USD',content_name:m?'Plan mensual':(u?'Plan anual pago único':'Plan anual')});}));
@@ -797,7 +809,7 @@ const VER={tarjeta:['Así es la tarjeta','<div class="vt3"><figure><img src="img
 document.querySelectorAll('[data-ver]').forEach(b=>{const [t,c,ext]=VER[b.dataset.ver];b.addEventListener('click',e=>{e.preventDefault();
  $('vt').textContent=t;$('vb').innerHTML=ext?`<iframe src="${c}" title="${t}" allow="autoplay"></iframe>`:c;$('vis').className=ext?'marco':'';$('vis').showModal()})});
 $('vx').onclick=()=>$('vis').close();$('vis').addEventListener('close',()=>{if(!$('vis').open)$('vb').replaceChildren()});
-addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='regalar')location.href=document.querySelector('a.gre').href});
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='regalar')document.querySelector('a.gre').click()});
 $('tp').onclick=()=>mv(-1);$('tn').onclick=()=>mv(1);
 solo($('caja'),abrirCofre,1800);solo($('sobre'),abrirCarta,3000);
 }

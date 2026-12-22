@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
+<script src="/actividades/pin.js?v=1"></script>
 <script>/* Sesión segura (norma 2026-11-25): nada se pierde. Respaldo antes de reemplazar (últimas 15 en <clave>:hist),
    en sesión (.p) botón fijo «💾 Guardar en la plataforma» y aviso al cerrar si hay cambios sin pasar. */
 (function(){ if(window.__sesSegura) return; window.__sesSegura=1;
@@ -33,7 +34,7 @@
       return orig.call(this,k,v); };
   }catch(e){}
   /* Buzón cifrado: guarda solo y trae lo más reciente de otros equipos (se carga después del recurso) */
-  if(!VISTA){ var bz=document.createElement('script'); bz.src='/actividades/buzon.js?v=2'; bz.defer=true; document.head.appendChild(bz); }
+  if(!VISTA){ var bz=document.createElement('script'); bz.src='/actividades/buzon.js?v=3'; bz.defer=true; document.head.appendChild(bz); }
   if(!SES||VISTA) return;
   window.addEventListener('beforeunload',function(e){ if(sucio&&!window.__buzonRecargando){ e.preventDefault(); e.returnValue=''; } });
   function montar(){ if(document.getElementById('sesFlot')) return;

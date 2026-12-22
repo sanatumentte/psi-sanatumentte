@@ -51,8 +51,8 @@ p{margin:0 0 6px}
   /* hora del país: la toma sola del celular o computador; el paciente no elige nada */
   try{ var g=function(o){ return d.toLocaleString('es-CO',o); }, dl=g({weekday:'long',day:'numeric',month:'long'}).replace(',',''), hl=g({hour:'numeric',minute:'2-digit',hour12:true});
     if(dl+hl!==dia+hora){ $('cita').firstChild.textContent=dl.charAt(0).toUpperCase()+dl.slice(1); $('cita').lastChild.textContent=hl+', hora de tu país · '+hora+' en Colombia'; } }catch(e){}
-  /* solo se acepta el enlace de Koalendar; cualquier otro se ignora */
-  var koa=''; try{ var u=new URL(decodeURIComponent(m[4]||'')); if(u.protocol==='https:'&&/(^|\.)koalendar\.com$/.test(u.hostname)) koa=u.href; }catch(e){}
+  /* solo se acepta el enlace de Koalendar o el de la agenda propia; cualquier otro se ignora */
+  var koa=''; try{ var u=new URL(decodeURIComponent(m[4]||'')); if(u.protocol==='https:'&&(/(^|\.)koalendar\.com$/.test(u.hostname)||/^https:\/\/sanatumentte\.net\/actividades\/Agenda\.html#[0-9a-f]{40}$/.test(u.href))) koa=u.href; }catch(e){}
   var waRep=otro+encodeURIComponent('Hola Camila, necesito reprogramar mi sesión del '+dia+' a las '+hora+'.'), rep=koa||waRep;
   if(+m[3]<Date.now()){ pinta('no','cal','Esta sesión ya pasó','Si quieres un nuevo espacio, escríbeme.'); boton('b1','Escribirle a Camila',otro+encodeURIComponent('Hola Camila, quiero agendar una nueva sesión.')); return; }
   function avisar(e){

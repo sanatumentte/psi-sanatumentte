@@ -27,12 +27,13 @@ mark{background:#fbe7b5;color:#165a6c;font-weight:700;border-radius:5px;padding:
 .med .tt{padding:14px 16px;font-weight:700;font-size:18px;color:#165a6c;background:#fbf5ed}.med .nt{margin:0;padding:12px 16px 4px;font-size:15px}
 .dt{display:flex;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid #f0e8dc}.dt div{flex:1;min-width:0;overflow-wrap:anywhere;color:#165a6c;font-weight:700}.dt small{display:block;color:#5f7f80;font-weight:500;font-size:13px}
 .cp{flex:none;min-height:44px;border:2px solid #81a9a7;background:#e9f1f0;color:#047578;border-radius:999px;padding:8px 14px;font:700 14px Quicksand,sans-serif;cursor:pointer}.cp.ya{background:#047578;border-color:#047578;color:#fff}
+.fe{text-align:left;border:2px solid #81a9a7;background:#e9f1f0;border-radius:16px;padding:10px 16px;margin-top:8px}.fe b,.fe small{display:block}.fe small{font-size:15px}.fe.nd{border-color:#d9a08c;background:#f9e4db}.fe.nd b,.fe.nd small{color:#7a3522}
 [hidden]{display:none!important}
 </style></head><body><main>
 <div class="cab"><img src="/img/logo.png" alt="Sana tu Mentte"></div><div class="tira"></div>
 <div class="cu" id="cu" aria-live="polite"></div></main>
 <script>
-/* Enlace del correo: #s|n|p . id . datos . medios   (s = sí continúa · n = este mes no · p = ver medios de pago)
+/* Enlace del correo: #s|s4|s5|n|p . id . datos . medios   (s = sí continúa · s4/s5 = ya eligió cuántas sesiones · n = necesita un cambio · p = ver medios de pago)
    Datos: [plan, valor, fecha límite, valor de 4 sesiones, día en que empezaría con 4] (los 2 últimos solo si el mes tiene 5 semanas)
    Respuestas al buzón: s · s5 · s4 · i (individual) · n (pausa) · nAAAAMM (pausa y mes en que retoma)
    Los medios de pago viajan en el enlace, NO están en esta página. Solo se muestran si coinciden con la HUELLA:
@@ -40,11 +41,11 @@ mark{background:#fbe7b5;color:#165a6c;font-weight:700;border-radius:5px;padding:
 (function(){
   var HUELLA="ab6e55e007ba3e8e824c4f3ac0a1349f84b8e376866c2ed84a87b9e8a64f2128";
   var BUZON="https://script.google.com/macros/s/AKfycbxSe9W1iauLBNlA7BZIOuLlm8vrZOjEmAVPY16sx1YMiu_RtFT4UVVLVzufufBURMFE/exec", WA="https://wa.me/573150898447?text=";
-  var cu=document.getElementById("cu"), m=location.hash.slice(1).match(/^([snp])\.([0-9a-f]{32})\.([\w-]+)\.([\w-]+)$/), vista=/[?&]vista/.test(location.search);
+  var cu=document.getElementById("cu"), m=location.hash.slice(1).match(/^(s[45]?|[np])\.([0-9a-f]{32})\.([\w-]+)\.([\w-]+)$/), vista=/[?&]vista/.test(location.search);
   function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
   function sello(ic,no){ var s=el("div","sello"+(no?" no":"")); s.style.fontSize="38px"; s.textContent=ic; return s; }
   function wa(txt,msg,pr){ var a=el("a","b"+(pr?" pr":""),txt); a.href=WA+encodeURIComponent(msg); a.target="_blank"; a.rel="noopener"; return a; }
-  function pon(){ cu.textContent=""; for(var i=0;i<arguments.length;i++) if(arguments[i]) cu.appendChild(arguments[i]); notaFalla(); window.scrollTo(0,0); }
+  function pon(){ document.querySelector("main").style.visibility=""; cu.textContent=""; for(var i=0;i<arguments.length;i++) if(arguments[i]) cu.appendChild(arguments[i]); notaFalla(); window.scrollTo(0,0); }
   function par(partes){ var p=el("p"); partes.forEach(function(x){ p.appendChild(typeof x==="string"?document.createTextNode(x):x); }); return p; }
   function dec(s){ return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),function(c){return c.charCodeAt(0)}))); }
   function roto(){ pon(sello("🤍",1),el("h1","","Este enlace está incompleto"),el("p","","Ábrelo de nuevo desde el correo, o escríbeme y te ayudo."),wa("Escribirle a Camila","Hola Camila, no pude abrir el enlace de mi paquete.",1)); }
@@ -67,10 +68,10 @@ mark{background:#fbe7b5;color:#165a6c;font-weight:700;border-radius:5px;padding:
     function viejo(){ var t=el("textarea"); t.value=v; t.style.position="fixed"; t.style.opacity=0; document.body.appendChild(t); t.select(); var k=false; try{ k=document.execCommand("copy"); }catch(e){} t.remove(); if(k) ok(); else b.textContent="Mantén presionado el dato"; }
     if(navigator.clipboard) navigator.clipboard.writeText(v).then(ok,viejo); else viejo(); }
   function boton(txt,fn,pr){ var b=el("button","b"+(pr?" pr":""),txt); b.type="button"; b.onclick=fn; return b; }
-  function resumen(ex){ var u=/^US\$ ?(\d+)$/.exec(d[1]), v=ex&&u?"US$ "+(+u[1]+ex):d[1], c=el("div","cita"); c.appendChild(el("span","",d[0].charAt(0).toUpperCase()+d[0].slice(1)+(v?" · "+v:""))); if(ex&&u) c.appendChild(el("small","",d[1]+" + US$ "+ex+" de comisión")); if(d[2]) c.appendChild(el("small","","Paga hasta el "+d[2])); return c; }
+  function resumen(ex){ var u=/^US\$ ?(\d+)$/.exec(d[1]), v=ex&&u?"US$ "+(+u[1]+ex):d[1], c=el("div","cita"); c.appendChild(el("span","",d[0].charAt(0).toUpperCase()+d[0].slice(1)+(v?" · "+v:""))); if(ex&&u) c.appendChild(el("small","",d[1]+" + US$ "+ex+" de comisión")); if(d[2]) c.appendChild(el("small","","Paga "+(/^\d/.test(d[2])?"hasta el ":"")+d[2])); return c; }
   function medios(L,sub){
     var caja=el("div"); L.forEach(function(x){ caja.appendChild(boton(x[1]+" "+x[0],function(){ datos(L,x); })); });
-    pon(pasos(2),el("h1","",m[1]==="s"?"¡Qué alegría que continúes!":"Medios de pago"),sub,resumen(),par([el("b","","¿Con qué medio vas a pagar?")]),caja); }
+    pon(pasos(2),el("h1","",m[1].charAt(0)==="s"?"¡Qué alegría que continúes!":"Medios de pago"),sub,resumen(),par([el("b","","¿Con qué medio vas a pagar?")]),caja); }
   function datos(L,x){
     var D=el("div","med"), s=el("div","tt",x[1]+" "+x[0]); D.appendChild(s); if(x[2]) D.appendChild(el("p","nt",x[2]));
     x[3].forEach(function(f){ var r=el("div","dt"), t=el("div"), b=el("button","cp","Copiar"); t.appendChild(el("small","",f[0])); t.appendChild(document.createTextNode(f[1])); b.type="button"; b.setAttribute("aria-label","Copiar "+f[0]); b.onclick=function(){ copiar(b,f[1]); }; r.appendChild(t); r.appendChild(b); D.appendChild(r); });
@@ -83,9 +84,13 @@ mark{background:#fbe7b5;color:#165a6c;font-weight:700;border-radius:5px;padding:
       var x=Array.from(new Uint8Array(h)).map(function(b){return ("0"+b.toString(16)).slice(-2)}).join(""); if(x!==HUELLA) return roto(); medios(dec(m[4]).m,sub); }).catch(roto); }
   /* Muestra el cierre de una vez y guarda por detrás */
   function guardar(b,cod,tit,sub,msg){ guardaAtras(cod); pon(sello("🤍"),el("h1","",tit),el("p","",sub),wa("Escribirle a Camila",msg),el("p","firma","Con cariño, tu psicóloga Camila")); }
+  /* Continúa, solo quiere otro día u hora: queda como «sí» y lo hablan por WhatsApp */
+  function cambio(){ var a=wa("Cambiar mi horario","Hola Camila, quiero continuar y necesito cambiar mi horario."); if(!RESERVA||/quincenal/.test(d[0])){ a.addEventListener("click",function(){ guardaAtras("s"); }); return a; }
+    return boton("Cambiar mi horario",function(){ var b=this, ir=function(){ location.href=a.href; }; b.disabled=true; b.textContent="Abriendo la agenda…"; guardaAtras("s");
+      fetch(AGENDA,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({q:"apartar",solo:1,id:m[2]})}).then(function(r){return r.json()}).then(function(r){ if(r&&r.ok&&r.cod) location.href="Agenda.html#"+r.cod; else ir(); }).catch(ir); }); }
   function no(){ if(!d[2]) return pausa(); /* viene del correo «¿Retomamos?»: ya está en pausa, solo elige el mes */
     pon(sello("🤍"),el("h1","","Gracias por contarme"),par(["¿Qué prefieres ",el("b","","por ahora"),"?"]),
-      boton("Tener sesiones individuales",function(){ guardar(this,"i","Seguimos con sesiones individuales","Cada sesión se paga antes de tenerla, y agendas según los espacios disponibles.","Hola Camila, prefiero sesiones individuales."); }),
+      cambio(),boton("Tener sesiones individuales",function(){ guardar(this,"i","Seguimos con sesiones individuales","Cada sesión se paga antes de tenerla, y agendas según los espacios disponibles.","Hola Camila, prefiero sesiones individuales."); }),
       boton("Hacer una pausa",pausa),boton("✅ Sí quiero continuar",function(){ m[1]="s"; seguir(); },1)); }
   function pausa(){
     var h=new Date(), caja=el("div"), nom=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -94,12 +99,34 @@ mark{background:#fbe7b5;color:#165a6c;font-weight:700;border-radius:5px;padding:
     caja.appendChild(boton("Aún no lo sé",function(){ fin(this,"n",""); }));
     pon(sello("🌿"),el("h1","","¿Cuándo te gustaría retomar?"),par(["Elige un mes y te escribo ",el("b","","unos días antes"),"."]),caja); }
   function seguir(){ guardaAtras("s"); if(d[3]) cinco(); else listo(); }
-  function listo(){ return verMedios(par([el("mark","","Tu espacio queda reservado con el pago"),"."])); }
+  /* ENSAYO enero 2027 (Camila 2026-12-23): «Sí, resérvalo» aparta su mismo horario en el calendario.
+     Si no se puede (o RESERVA=false), abre WhatsApp de una con el mensaje escrito. */
+  var RESERVA=true, AGENDA="https://script.google.com/macros/s/AKfycbzGu-xiFAbFgGvhb9Dw0kK6jgSxHbZAjqJemX031p5qzFdKR0N1qvKPGi9gygHwQ8t0OQ/exec";
+  function dia(t){ var o={weekday:"long",day:"numeric",month:"long"}, s=new Intl.DateTimeFormat("es-CO",o).format(new Date(t)).replace(",",""); return s.charAt(0).toUpperCase()+s.slice(1); }
+  function hora(t){ return new Intl.DateTimeFormat("es-CO",{hour:"numeric",minute:"2-digit",hour12:true}).format(new Date(t)).replace(/\s?([ap])\.?\s?m\.?/i," $1.m.").replace(/[\u00a0\u202f]/g," "); }
+  function directo(ses){ var msg=!d[2]?"Hola, Camila. Sí, quiero retomar. Es para mi "+d[0]+".":"Hola, Camila. Sí, resérvame "+(ses?ses+" sesiones":"mi mismo horario")+". Es para mi "+d[0]+(d[1]?" ("+d[1]+")":"")+".";
+    var b=wa("💬 Abrir WhatsApp",msg,1); setTimeout(function(){ pon(sello("🤍"),el("h1","","Envíame el mensaje por WhatsApp"),b); },2500); location.href=b.href; }
+  function listo(ses){ if(!RESERVA||!d[2]||/quincenal/.test(d[0])) return directo(ses);
+    var s=el("div","sello esp"); s.innerHTML='<svg viewBox="0 0 50 50"><path d="M25 7a18 18 0 1 1-18 18"/></svg>';
+    pon(s,el("h1","","Cargando…"),par(["Estoy mirando si ",el("b","","tu mismo horario")," está disponible."]));
+    var c=window.AbortController?new AbortController():null, k=setTimeout(function(){ if(c) c.abort(); },30000);
+    fetch(AGENDA,{method:"POST",headers:{"Content-Type":"text/plain"},signal:c?c.signal:undefined,body:JSON.stringify({q:"apartar",id:m[2],o:+ses||0})}).then(function(r){return r.json()})
+      .then(function(r){ clearTimeout(k); if(r&&r.ok&&r.elegir) return location.href="Agenda.html#"+r.cod; if(!r||!r.ok||!(r.hechas.length||r.ocupadas.length)) throw 0; reservado(r); }).catch(function(){ clearTimeout(k); directo(ses); }); }
+  function reservado(r){
+    var H=r.hechas, O=r.ocupadas, n=H.length, faltan=Math.max(0,r.n-n-(r.tiene||0)), L=el("div");
+    H.map(function(t){return [t,1]}).concat(O.map(function(t){return [t,0]})).sort(function(a,b){return a[0]-b[0]}).forEach(function(x){ var f=el("div","fe"+(x[1]?"":" nd")); f.appendChild(el("b","",(x[1]?"✓ ":"✕ ")+dia(x[0]))); f.appendChild(el("small","",x[1]?hora(x[0]):"No está disponible a las "+hora(x[0]))); L.appendChild(f); });
+    var fe=H.map(function(t){return dia(t).toLowerCase()+" "+hora(t)}).join("; "), mod=el("a","b"+(faltan?" pr":""),faltan?"Elegir "+(faltan===1?"otro día":"otros días"):"Modificar"); mod.href="Agenda.html#"+r.cod;
+    pon(sello("🤍"),el("h1","",!n?"Tu horario ya está ocupado":faltan?(n===1?"Se reservó esta sesión":"Se reservaron estas "+n):"Reservado ✨"),
+      faltan?par([el("mark","",O.length===1&&n?"Un día no está disponible":n?"Hay días que no están disponibles":"No está disponible en esas fechas")," a esa hora. Puedes elegir otro."]):null,L,
+      faltan?mod:null,resumen(),n?par([el("mark","","Se confirma con tu pago"),"."]):null,
+      wa("💬 Escribirle a Camila",n?"Hola, Camila. Reservé: "+fe+". Es para mi "+d[0]+(d[1]?" ("+d[1]+")":"")+".":"Hola, Camila. Mi horario de siempre está ocupado. ¿Qué otro me ofreces?",!faltan),
+      n?boton("Ver medios de pago",function(){ verMedios(null); }):null,faltan?null:mod,el("p","firma","Con cariño, tu psicóloga Camila")); }
   function cinco(){
-    var ir=function(b,cod,v){ b.disabled=true; if(v){ d[1]=v; } guardaAtras(cod); listo(); };
+    var ir=function(b,cod,v){ b.disabled=true; if(v){ d[1]=v; } guardaAtras(cod); listo(cod.charAt(1)); };
     pon(pasos(1),el("h1","","Este mes tiene 5 semanas"),par(["¿Cuántas sesiones ",el("mark","","prefieres"),"?"]),
       boton("5 sesiones · "+d[1],function(){ ir(this,"s5"); },1),el("p","","Tu paquete mensual más 1 sesión."),
       boton("4 sesiones · "+d[3],function(){ ir(this,"s4",d[3]); }),el("p","","Descansas la primera semana y empiezas desde el "+d[4]+".")); }
-  if(m[1]==="s") seguir(); else if(m[1]==="n") no(); else verMedios(null);
+  if(m[1]==="s4"||m[1]==="s5"){ if(m[1]==="s4"&&d[3]) d[1]=d[3]; guardaAtras(m[1]); listo(m[1].charAt(1)); }
+  else if(m[1]==="s") seguir(); else if(m[1]==="n") no(); else verMedios(null);
 })();
 </script></body></html>

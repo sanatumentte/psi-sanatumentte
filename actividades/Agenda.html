@@ -92,7 +92,7 @@ body{align-items:flex-start}main{max-width:560px}.g .hs .rj{color:#b3261e;font-s
   var puede=function(d){return !!D&&(D.faltan>0||!!mueve)&&cabe(d)&&(otraVez||!enSem(lun(d)).length)};
   function cual(){ var n=D?D.n:n0, k=n-(D?D.faltan:f0)+1; return n===1||!ORD[k]?"tu sesión":"tu "+ORD[k]+" sesión"; }
   function recuerda(){ try{ localStorage.setItem(LS,D.n+"/"+D.faltan); }catch(e){} }
-  function pierde(){ if(D.n===1) return '<p><b>Tienes hasta el '+tx(D.fin).replace(/^\S+ /,"")+'</b> para tener tu sesión. Si no la agendas, se pierde.</p>'; return '<p><b>No son acumulables:</b> las que no agendes hasta el '+tx(D.fin).replace(/^\S+ /,"")+' se pierden.</p>'; }
+  function pierde(){ if(D.apa) return ''; if(D.n===1) return '<p><b>Tienes hasta el '+tx(D.fin).replace(/^\S+ /,"")+'</b> para tener tu sesión. Si no la agendas, se pierde.</p>'; return '<p><b>No son acumulables:</b> las que no agendes hasta el '+tx(D.fin).replace(/^\S+ /,"")+' se pierden.</p>'; }
 
   /* ---- Entrada: el calendario sale de una vez y las horas se buscan por detrás ---- */
   function cargar(){ D=null; try{ var g=(localStorage.getItem(LS)||"").split("/"); n0=+g[0]||0; f0=+g[1]||0; }catch(e){}
@@ -122,7 +122,7 @@ body{align-items:flex-start}main{max-width:560px}.g .hs .rj{color:#b3261e;font-s
       +D.ya.map(function(y){ var c=y.g?"Reservando…":y.k?"Cambiando…":""; return '<div class="re'+(c?" bu":"")+'"><b>'+cap(tx(dia(y.t)))+'</b><span>'+hora(y.t)+'</span>'+(c?'<small>'+c+'</small>':edita?(y.mov?'<button class="b" data-m="'+y.t+'">Cambiar esta</button>':""):"")+'</div>'; }).join("")+'</div>'
       +(edita?'<button class="vo" id="nada">← No cambiar nada</button>':(V.length&&!pen?'<button class="b'+(falta()?"":" pr")+'" id="ics">📅 Añadir '+(V.length>1?"todas ":"")+'a mi calendario</button>'+(ayuda?'<p class="ay" role="status">Si se descargó un archivo, ábrelo y acepta añadir '+(V.length>1?"las sesiones":"la sesión")+'.</p>':""):"")
         +(todas?"":'<button class="b" id="faltan">Agendar '+cual().slice(3)+'</button><p style="font-size:15px">¿Prefieres seguir después? Abre este mismo enlace.</p>'+pierde())
-        +(pen||!todas||!nuevas?"":!salio?"<p>Tu espacio sí quedó reservado, pero el correo no salió esta vez.</p>":'<p>También te llega un correo con el <b>enlace de la videollamada</b>.</p>')
+        +(D.apa?(pen?"":'<p><mark>Se confirman con tu pago.</mark> Cuando lo reciba, te llega al correo el <b>enlace de la videollamada</b>.</p>'+wa("Hola, Camila. Ya reservé mis sesiones. Te escribo por el pago.")):pen||!todas||!nuevas?"":!salio?"<p>Tu espacio sí quedó reservado, pero el correo no salió esta vez.</p>":'<p>También te llega un correo con el <b>enlace de la videollamada</b>.</p>')
         +(!pen&&falta()?'<p class="ti" style="margin:6px 0 10px">Falta tu ficha. Sin ella no es posible iniciar la sesión.</p><button class="b pr" id="sigue">Siguiente: llenar mi ficha</button>':"")
         +(M?'<button class="vo" id="camb">Cambiar una fecha</button>':"")+FIRMA);
     toca("nada",function(){ edita=false; pinta(); }); toca("camb",function(){ edita=true; nota=""; pinta(); arriba(); }); toca("faltan",abrir); toca("sigue",ficha);

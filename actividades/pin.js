@@ -1,6 +1,9 @@
 /* pin.js — Sana tu Mentte (2026-12-21). Clave del paciente: lo guardado en su celular queda CIFRADO con su clave.
    Se carga ANTES de «Sesión segura» en cada recurso compartido. Sin la clave el recurso abre bloqueado.
    - Sesión (.p), vista previa (#vista) y versión de venta: sin clave (no cambia nada).
+   - (2026-12-23) La clave es SOLO del paciente. Nunca se le pide a Camila (.p, .pm «Mostrar al paciente», #vt. vista previa de cartas,
+     recurso sin token) ni a los familiares que escriben cartas (#c.). El equipo donde ella abre sesiones queda recordado
+     (sana_pin_psi): ahí tampoco se pide al abrir el enlace del paciente.
    - La primera vez el paciente crea su clave de 4 números (una sola para todos sus recursos en ese celular).
    - Abierto: se ve y se usa igual que siempre (respuestas, historial, estadísticas). Se bloquea solo tras 15 min sin uso.
    - «Olvidé mi clave»: borra lo de este celular y lo vuelve a traer del buzón y del enlace (nada se pierde).
@@ -8,7 +11,23 @@
 (function(){
   if(window.__pinSana) return; window.__pinSana = 1;
   var H = ''; try{ H = decodeURIComponent((location.hash||'').slice(1)); }catch(e){ H = (location.hash||'').slice(1); }
-  if(/\.p$/.test(H) || /^vista/i.test(H) || /regalo|venta/i.test(location.pathname)) { window.__pinSana = 'libre';
+  function sinClave(){
+    if(/^vista/i.test(H) || /regalo|venta/i.test(location.pathname)) return true;
+    var ls; try{ ls = window.localStorage; if(!ls) return false; }catch(e){ return /\.pm?$|^vt\./.test(H); }
+    var ks = [], i; for(i=0;i<ls.length;i++) ks.push(ls.key(i));
+    var psi = /\.pm?$/.test(H) || /^vt\./.test(H);                       /* enlaces que solo abre la app de Camila */
+    try{ if(psi) ls.setItem('sana_pin_psi','1'); else psi = ls.getItem('sana_pin_psi') === '1'; }catch(e){}
+    if(psi){ var mt = H.match(/^(?:vt\.)?([A-Za-z0-9]{4,16})(?:\.|$)/), tk = mt && mt[1], habia = false;
+      /* si en este equipo quedó algo cifrado de ese enlace, se aparta (no se borra) y el buzón vuelve a traer lo último */
+      if(tk) try{ ks.forEach(function(k){ var v = ls.getItem(k); if(k.slice(-tk.length-1) === ':'+tk && v && v.slice(0,5) === 'SPN1.'){ ls.setItem('pin_aparte:'+k, v); ls.removeItem(k); habia = true; } });
+        if(habia){ ls.removeItem('sana_buzon_t:'+tk); ls.removeItem('sana_buzon_cambio:'+tk); } }catch(e){}
+      return true; }
+    var fam = H.match(/^c\.([0-9a-f]{16})\./);                          /* familiar: solo escribe su carta */
+    if(fam) return (ls.getItem('lqe_carta:'+fam[1])||'').slice(0,5) !== 'SPN1.';   /* si ya la había cifrado con una clave, la sigue abriendo con ella */
+    /* sin token (👁 Ver del catálogo) y sin nada de un paciente en este equipo */
+    return !/^[A-Za-z0-9]{4,16}(\.|$)/.test(H) && !ls.getItem('sana_pin_ver') && !ks.some(function(k){ return /_enlace$/.test(k); });
+  }
+  if(sinClave()) { window.__pinSana = 'libre';
     /* sin clave: lo cifrado de otro uso en este equipo se ignora (no se muestra texto raro) */
     try{ var oG = Storage.prototype.getItem; Storage.prototype.getItem = function(k){ var v = oG.apply(this, arguments); return (this === window.localStorage && v && v.slice(0,5) === 'SPN1.') ? null : v; }; }catch(e){}
     return; }

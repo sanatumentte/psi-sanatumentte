@@ -190,7 +190,7 @@ footer svg{width:22px;height:22px}
 #guardado{position:fixed;right:12px;top:10px;z-index:90;font:700 .78rem Nunito;color:var(--verde)}
 /* 🖥️ Vista para compartir pantalla */
 #portada{display:none}
-.mostrar .guia,.mostrar .interruptor,.mostrar #compartir,.mostrar #guardado,.mostrar #demo,.mostrar #sesBuscar{display:none!important}
+.mostrar .guia,.mostrar .interruptor,.mostrar #compartir,.mostrar #guardado,.mostrar #demo,.mostrar #sesBuscar,.mostrar #sesDesbloquear{display:none!important}
 .mostrar .wrap{max-width:1040px}.mostrar header h1{font-size:2.9rem}.mostrar header p{font-size:2rem}
 .mostrar .llegaron{font-size:2.1rem}.mostrar .sobre .nom{font-size:1.8rem}.mostrar .sobre .nom small{font-size:.76rem}.mostrar #sesAyuda{font-size:1.05rem;color:#5b6d72}
 .mostrar .sobres{gap:34px 28px}.mostrar .sobre .sello{width:46px;height:46px;margin:-25px 0 0 -23px}
@@ -309,7 +309,7 @@ footer svg{width:22px;height:22px}
   <p class="llegaron" style="margin-top:16px" id="sesCuantas"></p>
   <p class="nota" style="margin-top:0" id="sesAyuda">Toca un sobre para abrirlo. Él elige el orden.</p>
   <div class="sobres" id="sesSobres" style="margin-top:18px"></div>
-  <div class="centro" style="margin-top:16px"><button class="btn ligero chico" id="sesBuscar">🔄 Buscar cartas nuevas</button></div>
+  <div class="centro" style="margin-top:16px"><button class="btn ligero chico" id="sesBuscar">🔄 Buscar cartas nuevas</button> <button class="btn chico" id="sesDesbloquear" style="display:none"></button></div>
   <label class="interruptor"><input type="checkbox" id="sesPrever"> 🔍 Leer antes, sin marcarlas como abiertas</label>
   <details class="guia"><summary>🧭 Guía para la sesión (solo yo)</summary>
     <p>🌡️ Antes, chequear el ánimo: si hay ánimo elevado o desánimo intenso, se aplaza.</p>
@@ -514,10 +514,19 @@ async function registrarSobre(){ const yo='SBP1.'+CARTA.rnd;
    PACIENTE / SESIÓN: traer y abrir las cartas
    ====================================================================== */
 let LLAVES=null, buscando=false, errorRed=false;
+/* Antes de guardar cartas nuevas se une lo último del buzón: lo que ella abrió o desbloqueó nunca se pierde
+   aunque el celular de él tenga una versión vieja (2026-12-23) */
+async function unirBuzon(){
+  try{ const r=await bzGet(await idFila(TOKEN)); if(!r||!r.eq) return;
+    const p=String(r.eq).replace(/^SBD1\./,'').split('.'), k=await crypto.subtle.importKey('raw',await sha('sana-llave:'+TOKEN),'AES-GCM',false,['decrypt']);
+    const o=JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(p[0])},k,unb64(p[1])))), g=JSON.parse((o.k||{})['sana_cartas_v1:'+TOKEN]||'null');
+    if(!g) return; const nuevo=(+g._t||0)>(+estado._t||0);
+    estado.abiertas=Object.assign({},g.abiertas||{},estado.abiertas); if(nuevo) estado.ocultas=Object.assign({},g.ocultas||{});
+  }catch(e){} }
 async function traerCartas(){
   if(buscando||!TOKEN||!window.nacl) return; buscando=true; errorRed=false; pintarSobres();
   try{
-    LLAVES=LLAVES||await llavesDe(TOKEN); const ptr=[];
+    await unirBuzon(); LLAVES=LLAVES||await llavesDe(TOKEN); const ptr=[];
     for(let k=1;k<=90;k+=6){ const ids=await Promise.all([0,1,2,3,4,5].map(j=>idFila(LLAVES.F+'~s~'+(k+j))));
       const rs=await Promise.all(ids.map(id=>bzGet(id).catch(()=>{ errorRed=true; return null; })));
       let fin=false; rs.forEach(r=>{ if(r&&/^SBP1\.[0-9a-f]{16}$/.test(r.eq||'')) ptr.push(r.eq.slice(5)); else fin=true; });
@@ -556,6 +565,11 @@ function pintarSobres(){
   $('sesAyuda').textContent=n?(MOSTRAR?'Elige el sobre que quieras abrir primero.':'Toca un sobre para abrirlo. Él elige el orden.'):(errorRed?'⚠️ No pude revisar el buzón. Revisa la conexión y toca «Buscar cartas nuevas».':'Cuando alguien escriba, su sobre aparecerá aquí.');
   $('sesSobres').innerHTML=M.map(c=>sobreHtml(c,L.indexOf(c),'ses')).join('');
   if(MOSTRAR){ const b=$('portadaIr'); b.disabled=buscando; b.textContent=buscando?'Buscando tus cartas…':n?'Ver mis cartas':'Volver a buscar'; }
+  /* 🔓 Desbloquear (solo ella, en sesión): él puede leerlas en su celular sin esperar a abrirlas juntos */
+  const porAbrir=MODO==='ses'&&!MOSTRAR?L.filter(c=>!estado.abiertas[c.id]&&!estado.ocultas[c.id]):[], bd=$('sesDesbloquear');
+  bd.style.display=porAbrir.length?'':'none'; bd.textContent=porAbrir.length===1?'🔓 Desbloquear 1 carta nueva':'🔓 Desbloquear '+porAbrir.length+' cartas nuevas';
+  bd.onclick=()=>{ if(!confirm('Él podrá leer en su celular '+(porAbrir.length===1?'la carta de ':'las cartas de ')+porAbrir.map(c=>c.de).join(', ')+'.\n\nLas ocultas siguen sin verse. ¿Desbloquear?')) return;
+    porAbrir.forEach(c=>{ estado.abiertas[c.id]=hoyISO(); }); guardar(); pintarSobres(); };
   /* Paciente: solo las no ocultas */
   const V=L.filter(c=>!estado.ocultas[c.id]), ab=V.filter(c=>estado.abiertas[c.id]).length;
   $('pacSobres').innerHTML=V.length

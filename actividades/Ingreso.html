@@ -289,6 +289,11 @@ const $ = (s,el=document)=>el.querySelector(s);
 const $$ = (s,el=document)=>Array.from(el.querySelectorAll(s));
 const params = new URLSearchParams(location.hash.slice(1));
 const VISTA = location.hash==='#vista' || params.has('vista');
+/* Dentro de Agenda.html (?embed=1): sin logo ni fondo, y le avisa cuándo llegó. a = código de su agenda, para unirla con su caso */
+const EMB = /[?&]embed=1/.test(location.search) && parent!==window;
+const AG = (/^[0-9a-f]{40}$/.exec(params.get('a')||'')||[''])[0];
+let LLEGO = VISTA;
+if(EMB) document.head.insertAdjacentHTML('beforeend','<style>header,#bannerVista{display:none!important}body{background:#fff!important;min-height:0!important}.wrap{padding-bottom:20px!important}</style>');
 const PK = params.get('k')||'';
 const WA = (params.get('w')||'').replace(/\D/g,'');
 const BORRADOR = 'sana_ingreso_borrador';
@@ -372,7 +377,7 @@ function mostrar(n){
   paso = n;
   cards.forEach(c=> c.classList.toggle('activa', +c.dataset.paso===n));
   $$('#progreso span').forEach((s,i)=> s.classList.toggle('on', i < Math.min(n,TOTAL)));
-  window.scrollTo(0,0);
+  if(EMB) parent.postMessage({ficha:n===5&&LLEGO?'lista':'paso',n:n},location.origin); else window.scrollTo(0,0);
 }
 function validarPaso(n){
   const card = cards.find(c=>+c.dataset.paso===n); const errs=[];
@@ -419,6 +424,7 @@ function recoger(){
   d.estadoCivil = d.estadoCivil[0]||''; d.espiritual = d.espiritual[0]||''; d.enterado = d.enterado[0]||'';
   const af = $('#afectacion button.on'); d.afectacion = af ? +af.textContent : null;
   d.riesgo = hayRiesgo();
+  if(AG) d.ag = AG;
   return d;
 }
 
@@ -494,7 +500,7 @@ $('#enviar').addEventListener('click', async()=>{
   }catch(e){ console.error(e); }
   if(!CODIGO){ b.disabled=false; b.textContent='Enviar 💚'; $('[data-paso="4"] [data-err]').textContent='No se pudo preparar el envío. Intenta de nuevo.'; return; }
   try{ localStorage.removeItem(BORRADOR); }catch(_){}
-  prepararPlanB(ok);
+  prepararPlanB(ok); LLEGO = ok;
   mostrar(5);
 });
 

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta property="og:title" content="Horarios disponibles · Sana tu Mentte"><meta property="og:description" content="Mira los días y horas libres, en la hora de tu país."><title>Horarios disponibles · Sana tu Mentte</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#f5e8da;color:#4a6566;position:relative;z-index:0;font:500 16px/1.5 Quicksand,'Trebuchet MS',sans-serif;padding:24px 14px}
+main{max-width:560px;margin:auto;border-radius:24px;overflow:hidden;box-shadow:0 8px 30px rgba(22,90,108,.12)}
+.cab{background:rgba(250,243,233,.55);padding:34px 20px 26px}.cab img{width:140px;display:block;margin:auto}
+.tira{height:6px;background:linear-gradient(90deg,#81a9a7,#dabb81,#c9987c)}
+.cu{background:#fff;padding:28px 24px 30px}
+h1{font:500 28px/1.25 Fraunces,Georgia,serif;color:#165a6c;margin:0 0 8px;text-align:center}
+p{margin:0;text-wrap:pretty}.intro{text-align:center;text-wrap:balance;max-width:400px;margin:0 auto 14px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;gap:16px;align-items:center;padding:15px 0;border-bottom:1px solid #efe6d9}li:last-child{border:0}
+.ic{flex:0 0 72px;height:72px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#165a6c}
+.ic b{font:500 28px/1 Fraunces,Georgia,serif}.ic small{font-weight:700;font-size:13px;line-height:1.2}
+.ic svg{width:36px;height:36px;fill:none;stroke:#165a6c;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sal{background:#dcebe9}.are{background:#f8ebcf}.ros{background:#f7dfd3}.lav{background:#e8e2f1}
+h2{font:700 17px/1.3 Quicksand,sans-serif;color:#165a6c;margin:0 0 2px}
+.ac{background:#f5e8da;border-radius:18px;padding:18px;margin-top:14px}
+label{display:flex;gap:12px;align-items:center;font-weight:700;color:#165a6c;cursor:pointer}
+input{width:26px;height:26px;flex:none;accent-color:#047578;margin:0}
+button{display:block;width:100%;border:0;background:#047578;color:#fff;border-radius:999px;padding:14px;font:700 16px Quicksand,sans-serif;margin-top:14px;cursor:pointer}
+button:disabled{background:#dfe7e6;color:#5f7475;cursor:default}
+:focus-visible{outline:3px solid #dabb81;outline-offset:3px}
+.fin{text-align:center;color:#165a6c}.fin strong{font:500 21px/1.3 Fraunces,Georgia,serif;display:block}
+.firma{font:500 17px Fraunces,Georgia,serif;color:#165a6c;text-align:center;margin-top:22px}
+.fecha{text-wrap:balance;background:#e9f1f0;border-radius:18px;padding:12px 16px;text-align:center;font:500 20px/1.3 Fraunces,Georgia,serif;color:#165a6c;margin:0 0 12px}.fecha small{display:block;font:700 14px Quicksand,sans-serif;color:#4a6566}
+.nota{background:#fdf3ec;border:2px solid #efc9b4;border-radius:20px;padding:16px 18px;text-align:center;text-wrap:balance}.peq{text-align:center;font-size:15px;margin-top:10px}
+.fondo{position:fixed;inset:0;z-index:-1;background:#f5e8da url(img-correos/consulta.jpg) center/cover no-repeat}
+.imp{background:#fdf3ec;border:2px solid #efc9b4;border-radius:20px;padding:2px 16px;margin-bottom:8px}.imp li{border-color:#f3dccd}
+strong{color:#165a6c}
+.pasos{list-style:none;display:flex;gap:8px;margin:0 0 24px;padding:0}.pasos li{display:block;flex:1;border:0;border-top:5px solid #e6ddcf;padding:6px 0 0;text-align:center;font-size:14px;font-weight:700;color:#6b7f80}.pasos li.on{border-color:#81a9a7;color:#165a6c}
+.gran.ic{width:120px;height:120px;margin:22px auto}.gran svg{width:60px;height:60px}
+.b{display:block;background:#047578;color:#fff;border-radius:999px;padding:14px;font-weight:700;text-align:center;text-decoration:none;margin-top:14px}
+button.sec{background:#fff;color:#165a6c;border:2px solid #81a9a7}
+.ok{background:#e9f1f0;border-radius:14px;padding:10px 14px;text-align:center;color:#165a6c;font-weight:700;font-size:15px;margin-bottom:22px;text-wrap:balance}
+.h{margin-top:26px}.cen{text-align:center}h1:focus{outline:0}
+#ses>div{border-bottom:1px solid #efe6d9;padding:12px 0}.fi{display:flex;align-items:center;gap:12px}.nu{flex:0 0 44px;height:44px;border-radius:50%;background:#dcebe9;color:#165a6c;font:500 21px/44px Fraunces,Georgia,serif;text-align:center}
+.fi div{flex:1}.fi b{display:block;color:#165a6c;line-height:1.3}.fi small{font-size:14px;display:block;line-height:1.35}
+.cam{width:auto;margin:0;padding:8px 14px;background:#fff;color:#165a6c;border:2px solid #81a9a7;font-size:15px}
+.ed{background:#faf5ed;border-radius:16px;padding:14px;margin-top:12px}.ed p{font-weight:700;color:#165a6c;margin-bottom:8px}.ch{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;margin-bottom:14px}.ch:last-child{margin:0}
+.ch button{margin:0;padding:9px 4px;border-radius:14px;background:#fff;color:#165a6c;border:2px solid #d5e3e1;font-size:15px;line-height:1.25}.ch button[aria-pressed=true]{background:#047578;border-color:#047578;color:#fff}
+.zona{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 16px;font-weight:700;font-size:15px;color:#165a6c;flex-wrap:wrap}.zona select{font:700 15px Quicksand,sans-serif;color:#165a6c;background:#fff;border:2px solid #d5e3e1;border-radius:99px;padding:8px 12px;max-width:100%}
+.mes{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.mes b{font:500 20px Fraunces,Georgia,serif;color:#165a6c}.mes b::first-letter{text-transform:uppercase}
+.mes button{width:44px;height:44px;margin:0;padding:0;border-radius:50%;background:#e9f1f0;color:#165a6c;font-size:20px}.mes button:disabled{opacity:.35}
+.gr{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;justify-items:center;text-align:center}.gr span{font-size:13px;font-weight:700;color:#5f7475;padding:4px 0}
+.gr button,.gr i{width:100%;max-width:52px;aspect-ratio:1;margin:0;padding:0;border-radius:50%;font:700 16px Quicksand,sans-serif;display:flex;align-items:center;justify-content:center}.gr i{color:#7d8b8b;font-weight:500;text-decoration:line-through}
+.gr button{background:#dcebe9;color:#165a6c}.gr button[aria-pressed=true]{background:#047578;color:#fff}
+.hs .ch{grid-template-columns:1fr}.hs .ch button{padding:13px;font-size:17px}.act{flex-basis:100%;text-align:center;font-weight:500;font-size:14px;color:#4a6566}.hs{margin-top:16px}.hs h3{font:700 15px Quicksand,sans-serif;color:#165a6c;margin:12px 0 8px}.hs h3::first-letter{text-transform:uppercase}
+iframe{width:100%;border:0;display:block;height:600px;margin-top:8px}
+.urg{font-size:15px;margin-top:20px;border-top:1px solid #efe6d9;padding-top:16px}.urg li{display:block;padding:4px 0;border:0}.urg a{color:#047578;font-weight:700}
+[hidden]{display:none!important}
+
+.sel{background:#fdf3ec;border:2px solid #efc9b4;border-radius:20px;padding:16px;text-align:center;margin-top:20px}.sel b{display:block;font:500 20px/1.3 Fraunces,Georgia,serif;color:#165a6c}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:26px;text-align:center;font-size:14px;font-weight:700;line-height:1.3;color:#165a6c}.tres span{display:block;width:40px;height:40px;border-radius:50%;margin:0 auto 6px;font:500 19px/40px Fraunces,Georgia,serif}
+[hidden]{display:none!important}.hs .ch{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.hs .ch li{display:block;border:0;border-radius:12px;background:#f5efe5;color:#165a6c;font-weight:700;text-align:center;padding:11px 4px}</style></head><body><div class="fondo"></div><main><div class="cab"><img src="/img/logo.png" alt="Sana tu Mentte"></div><div class="tira"></div>
+<div class="cu">
+<h1>Mis horarios disponibles</h1><p class="intro">Toca un día para ver las horas libres y mira si alguna te sirve.</p>
+<div class="zona" id="zona"></div><div id="cal" aria-live="polite" style="text-align:center">Buscando mis horas libres…</div>
+<p class="ok" style="margin:22px 0 0">Esta página es solo para mirar. Los horarios pueden cambiar.</p>
+<a class="b" target="_blank" rel="noopener" href="https://wa.me/573150898447?text=Hola%20Camila%2C%20vi%20tus%20horarios%20y%20me%20gustar%C3%ADa%20empezar.%20%C2%BFC%C3%B3mo%20hago%20el%20pago%3F">Escribirle a Camila</a>
+<p class="firma">Con cariño, Camila</p></div></main>
+<script>
+/* Solo para mirar: pide las horas libres y las muestra como texto. No reserva ni guarda nada. */
+var $=function(i){return document.getElementById(i)},WEB="https://script.google.com/macros/s/AKfycbzGu-xiFAbFgGvhb9Dw0kK6jgSxHbZAjqJemX031p5qzFdKR0N1qvKPGi9gygHwQ8t0OQ/exec";
+/* ---- Calendario por mes: cada persona ve los días y horas en su propia zona ---- */
+var ZS=[['America/Bogota','Colombia'],['America/Mexico_City','México (centro)'],['America/New_York','EE. UU. (Este)'],['America/Chicago','EE. UU. (Centro)'],['America/Denver','EE. UU. (Montaña)'],['America/Los_Angeles','EE. UU. (Pacífico)'],['Europe/Madrid','España'],['America/Lima','Perú'],['America/Guayaquil','Ecuador'],['America/Caracas','Venezuela'],['America/Santiago','Chile'],['America/Argentina/Buenos_Aires','Argentina']];
+var TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Bogota';
+if(!ZS.some(function(z){return z[0]===TZ}))ZS.unshift([TZ,TZ.split('/').pop().replace(/_/g,' ')]);
+function pais(){return ZS.filter(function(z){return z[0]===TZ})[0][1]}
+function selZona(el,fn){el.innerHTML='<label for="zs">Horarios en hora de</label><select id="zs"></select>';el.insertAdjacentHTML('beforeend','<span class="act"></span>');var s=el.children[1],k=el.lastChild,r=function(){k.textContent='Ahora son las '+hora(Date.now())+' · sesión de 40 minutos'};r();setInterval(r,3e4);ZS.forEach(function(z){s.add(new Option(z[1],z[0],false,z[0]===TZ))});s.onchange=function(){TZ=s.value;r();fn()}}
+function clave(t){return new Date(t).toLocaleDateString('en-CA',{timeZone:TZ})}
+function hora(t){return new Date(t).toLocaleTimeString('es-CO',{timeZone:TZ,hour:'numeric',minute:'2-digit',hour12:true})}
+function fecha(t){var s=new Date(t).toLocaleDateString('es-CO',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'}).replace(',','');return s.charAt(0).toUpperCase()+s.slice(1)}
+function boton(c,t,on,fn){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',!!on);b.onclick=fn;c.appendChild(b);return b}
+/* st={mes,dia}; ts=horas libres; al tocar día se repinta, al tocar hora se llama a elegir(t) */
+function calendario(el,ts,st,sel,elegir){
+  var g={};ts.forEach(function(t){(g[clave(t)]=g[clave(t)]||[]).push(t)});var ks=Object.keys(g).sort(),ms=ks.map(function(k){return k.slice(0,7)}).filter(function(m,i,a){return a.indexOf(m)===i});
+  if(st.dia&&!g[st.dia])st.dia=null;if(ms.indexOf(st.mes)<0)st.mes=st.dia?st.dia.slice(0,7):ms[0];
+  el.textContent='';if(!ms.length){el.textContent='Por ahora no hay horarios libres.';return}
+  var re=function(){calendario(el,ts,st,sel,elegir)},p=st.mes.split('-'),y=+p[0],m=+p[1]-1,ix=ms.indexOf(st.mes),c=document.createElement('div');c.className='mes';el.appendChild(c);
+  var a=boton(c,'‹',false,function(){st.mes=ms[ix-1];st.dia=null;re()});a.setAttribute('aria-label','Mes anterior');a.disabled=ix<1;
+  var b=document.createElement('b');b.textContent=new Date(Date.UTC(y,m,1)).toLocaleDateString('es-CO',{timeZone:'UTC',month:'long',year:'numeric'}).replace(' de ',' ');c.appendChild(b);
+  a=boton(c,'›',false,function(){st.mes=ms[ix+1];st.dia=null;re()});a.setAttribute('aria-label','Mes siguiente');a.disabled=ix>=ms.length-1;
+  var q=document.createElement('div');q.className='gr';el.appendChild(q);['L','M','X','J','V','S','D'].forEach(function(x){q.insertAdjacentHTML('beforeend','<span>'+x+'</span>')});
+  for(var v=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7;v>0;v--)q.insertAdjacentHTML('beforeend','<i></i>');
+  for(var d=1,n=new Date(Date.UTC(y,m+1,0)).getUTCDate();d<=n;d++)(function(k,d){if(!g[k]){q.insertAdjacentHTML('beforeend','<i>'+d+'</i>');return}boton(q,d,k===st.dia,function(){st.dia=k;re()}).setAttribute('aria-label',fecha(g[k][0])+', '+g[k].length+' horarios')})(st.mes+'-'+('0'+d).slice(-2),d);
+  if(st.dia){var w=document.createElement('div');w.className='hs';w.innerHTML='<h3></h3><ul class="ch"></ul>';w.firstChild.textContent=fecha(g[st.dia][0]);g[st.dia].forEach(function(t){var x=document.createElement('li');x.textContent=hora(t);w.lastChild.appendChild(x)});el.appendChild(w)}
+}
+var ts=null,st={};
+function pinta(){if(ts)calendario($('cal'),ts,st)}
+function falla(){$('cal').innerHTML='<p>No pude abrir los horarios. Inténtalo otra vez en un momento.</p><button id="otra">Intentar de nuevo</button>';$('otra').onclick=pide}
+function pide(){$('cal').textContent='Buscando mis horas libres…';fetch(WEB,{method:'POST',headers:{'Content-Type':'text/plain'},body:'{"q":"horarios"}'}).then(function(r){return r.json()}).then(function(r){if(!r||!r.ok)throw 0;$('cal').style.textAlign='';ts=r.libres;pinta()}).catch(falla)}
+selZona($('zona'),pinta);pide();
+</script></body></html>

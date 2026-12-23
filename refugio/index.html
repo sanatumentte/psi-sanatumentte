@@ -13,6 +13,14 @@
 <meta property="og:url" content="https://sanatumentte.net/refugio/">
 <meta property="og:image" content="https://sanatumentte.net/refugio/img/paisaje-entrada.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<!-- Píxel «Pixel Sana tu Mentte» -->
+<script>
+window.PIXEL_ID=location.hostname.endsWith("sanatumentte.net")?"2299623120829511":""; // solo mide en la página publicada
+if(/^\d+$/.test(window.PIXEL_ID)){
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,window.PIXEL_ID);fbq('init',window.PIXEL_ID);fbq('track','PageView');
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700;800&family=Shadows+Into+Light+Two&family=Fredoka:wght@500;600&family=Quicksand:wght@600;700&family=Dancing+Script:wght@600&family=Lora:ital,wght@1,500&display=swap" rel="stylesheet">
@@ -59,7 +67,7 @@ h1 i,h2 i{font-style:italic;font-weight:500;color:var(--acento)}
 .hero .seal b{font-size:44px;margin-bottom:2px}.hero .seal small{font-size:10px}
 
 /* héroe */
-.hero{--img:url(img/paisaje-entrada.jpg);--veil:linear-gradient(180deg,rgba(245,232,218,.15),rgba(245,232,218,.5) 55%,var(--bg));padding-top:20px}
+.hero{--img:url(img/paisaje-entrada.webp);--veil:linear-gradient(180deg,rgba(245,232,218,.15),rgba(245,232,218,.5) 55%,var(--bg));padding-top:20px}
 .logo{display:flex;align-items:center;gap:14px;font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(30px,4vw,44px);line-height:1;color:var(--pet);margin-bottom:clamp(24px,4vw,44px);text-shadow:0 2px 14px rgba(255,253,247,.9)}
 .logo img{width:clamp(52px,6vw,68px);height:auto}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -69,7 +77,7 @@ h1{font-size:clamp(36px,5vw,58px);line-height:1.05;color:var(--ink)}
 .ctas small{color:var(--soft);font-size:14px}
 
 /* anuncios */
-.ads{--img:url(img/momento-tarde.jpg);--veil:linear-gradient(rgba(245,232,218,.82),rgba(240,220,200,.9))}
+.ads{--img:url(img/momento-tarde.webp);--veil:linear-gradient(rgba(245,232,218,.82),rgba(240,220,200,.9))}
 .ads h2{color:var(--ink)}.ads h2 i{color:var(--acento)}.ads .lab{color:var(--terra)}.ads .lead{color:var(--soft)}
 .sel{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;margin-top:34px;align-items:stretch}
 .chips{display:grid;gap:10px}
@@ -96,7 +104,7 @@ h1{font-size:clamp(36px,5vw,58px);line-height:1.05;color:var(--ink)}
 .adcta{text-align:center;margin-top:30px}
 
 /* lo esencial */
-.ess{--img:url(img/momento-tarde.jpg);--veil:linear-gradient(rgba(18,63,75,.84),rgba(18,63,75,.9));color:#EFE3D3}
+.ess{--img:url(img/momento-tarde.webp);--veil:linear-gradient(rgba(18,63,75,.84),rgba(18,63,75,.9));color:#EFE3D3}
 .ess h2{color:#fff}.ess h2 i{color:var(--oro)}.ess .lab{color:var(--oro)}.ess .lead{color:#E3D6C6}
 .slider{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 4px 10px;scrollbar-width:none}
 .slider::-webkit-scrollbar{display:none}
@@ -136,7 +144,7 @@ h1{font-size:clamp(36px,5vw,58px);line-height:1.05;color:var(--ink)}
 /* video */
 .video{background:var(--bg)}
 .vbox{position:relative;display:grid;place-items:center;max-width:860px;margin:30px auto 0;aspect-ratio:16/9;border-radius:28px;overflow:hidden;isolation:isolate;box-shadow:0 30px 60px -24px rgba(18,63,75,.7),0 0 0 3px var(--oro);text-decoration:none}
-.vbox::before{content:"";position:absolute;inset:-30px;z-index:-2;background:url(img/camila-recorte.png) center 15%/55% no-repeat,url(img/paisaje-entrada.jpg) center/cover;filter:blur(1px)}
+.vbox::before{content:"";position:absolute;inset:-30px;z-index:-2;background:url(img/camila-recorte.webp) center 15%/55% no-repeat,url(img/paisaje-entrada.webp) center/cover;filter:blur(1px)}
 .vbox::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 40%,rgba(18,63,75,.85))}
 .vbox .play{width:86px;height:86px;box-shadow:0 0 0 12px rgba(218,187,129,.35)}
 .vbox .play svg{width:32px;height:32px}
@@ -146,7 +154,7 @@ h1{font-size:clamp(36px,5vw,58px);line-height:1.05;color:var(--ink)}
 .vcap{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#fff;font-weight:600;font-size:15px}
 
 /* Camila */
-.cam{--img:url(img/momento-manana-a.jpg)}
+.cam{--img:url(img/momento-manana-a.webp)}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
 .photo{position:relative;display:grid;place-items:end center;min-height:520px}
 .photo::before{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(480px,100%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fff6e2,#DABB81 70%,#c79f5f);box-shadow:0 0 0 12px rgba(255,253,247,.7),0 30px 60px -20px rgba(58,42,34,.5)}
@@ -165,12 +173,12 @@ h1{font-size:clamp(36px,5vw,58px);line-height:1.05;color:var(--ink)}
 .vid small{color:#BFD3D1}
 
 /* primera semana */
-.offer{--img:url(img/semana-1.jpg)}
+.offer{--img:url(img/semana-1.webp)}
 .offer{padding-top:clamp(40px,5vw,64px)}
 .offer .center{background:none;padding:0;box-shadow:none}
 .offer .center{position:relative;z-index:1}.offer .center h2{color:#fff}.offer .center h2 i,.offer .center .lab{color:var(--oro)}.offer #wsub{text-wrap:balance}
 .offer .center .lab{margin-bottom:6px}
-.week{max-width:1080px;margin:24px auto 0;padding:clamp(24px,3.5vw,40px);border-radius:28px;box-shadow:0 30px 60px -24px rgba(18,63,75,.8),0 0 0 2px var(--oro);--img:url(img/semana-1.jpg);--veil:linear-gradient(150deg,rgba(18,63,75,.9),rgba(18,63,75,.95))}
+.week{max-width:1080px;margin:24px auto 0;padding:clamp(24px,3.5vw,40px);border-radius:28px;box-shadow:0 30px 60px -24px rgba(18,63,75,.8),0 0 0 2px var(--oro);--img:url(img/semana-1.webp);--veil:linear-gradient(150deg,rgba(18,63,75,.9),rgba(18,63,75,.95))}
 .whead{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,3vw,30px);align-items:center;margin-bottom:34px}
 .whead .seal{width:120px;height:120px;box-shadow:0 0 0 6px rgba(255,253,247,.15),0 0 0 9px var(--oro),0 20px 40px -14px rgba(0,0,0,.6)}.whead .seal b{font-size:46px;margin-bottom:2px}.whead .seal small{font-size:10px}
 .whead .lab{margin-bottom:6px;color:var(--oro)}
@@ -201,7 +209,7 @@ h1{font-size:clamp(36px,5vw,58px);line-height:1.05;color:var(--ink)}
 .wkc .free{position:absolute;top:12px;right:12px;background:var(--oro);color:var(--menu);font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.06em}
 
 /* tarjeta de precio: vidrio sobre foto con dos opciones */
-.pframe{position:relative;border-radius:36px;padding:clamp(18px,3vw,34px);--img:url(img/semana-1.jpg);--veil:linear-gradient(rgba(18,63,75,.3),rgba(18,63,75,.6));box-shadow:0 30px 60px -24px rgba(18,63,75,.7)}
+.pframe{position:relative;border-radius:36px;padding:clamp(18px,3vw,34px);--img:url(img/semana-1.webp);--veil:linear-gradient(rgba(18,63,75,.3),rgba(18,63,75,.6));box-shadow:0 30px 60px -24px rgba(18,63,75,.7)}
 .gcard{text-align:center;background:rgba(255,253,247,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.85);border-radius:28px;padding:clamp(22px,3vw,32px)}
 .gmano{font-family:"Shadows Into Light Two",cursive;color:var(--mano);font-size:23px;line-height:1.2;margin:0 0 18px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
@@ -301,7 +309,7 @@ footer b{color:var(--menu)}
 
 /* regalo */
 .hgift{display:inline-flex;align-items:center;min-height:48px;margin-top:14px;padding:0 20px;border-radius:14px;background:var(--sup);border:2px solid var(--oro);color:var(--pet);font-weight:700;text-decoration:none;box-shadow:var(--sh)}
-.gift{--img:url(img/regalo-cumbre.jpg);--veil:linear-gradient(rgba(12,30,52,.8),rgba(12,30,52,.9));color:#EFE3D3}
+.gift{--img:url(img/regalo-cumbre.webp);--veil:linear-gradient(rgba(12,30,52,.8),rgba(12,30,52,.9));color:#EFE3D3}
 .gift h2{color:#fff}.gift h2 i,.gift .lab{color:var(--oro)}.gift .lead{color:#EFE3D3}
 .gfg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center;max-width:1080px;margin:0 auto}
 .gpics{position:relative;display:flex;justify-content:center;align-items:center;padding:14px 0}
@@ -322,7 +330,7 @@ footer b{color:var(--menu)}
 .nav .solo-normal,.normal .solo-nav{display:none!important}
 .jg{font-family:Quicksand,Montserrat,sans-serif;font-weight:600}
 .jg h2{font-family:Fredoka,Montserrat,sans-serif;font-weight:600;line-height:1.1}
-.nhero{position:relative;isolation:isolate;overflow:hidden;color:#FFFDF7;padding:22px max(5vw,20px) 0;background:linear-gradient(180deg,rgba(9,24,52,.72),rgba(9,24,52,.28) 48%,rgba(20,18,40,.05) 70%,rgba(12,22,40,.8)),url(img/regalo-cumbre.jpg) center 62%/cover}
+.nhero{position:relative;isolation:isolate;overflow:hidden;color:#FFFDF7;padding:22px max(5vw,20px) 0;background:linear-gradient(180deg,rgba(9,24,52,.72),rgba(9,24,52,.28) 48%,rgba(20,18,40,.05) 70%,rgba(12,22,40,.8)),url(img/regalo-cumbre.webp) center 62%/cover}
 .nhero .logo{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6);margin-bottom:18px;font-size:clamp(24px,3vw,34px)}
 .nhero .logo img{width:46px;background:#FFFDF7;border-radius:50%;padding:5px}
 .ngrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(16px,4vw,56px);align-items:center}
@@ -357,7 +365,7 @@ footer b{color:var(--menu)}
 .abierto .caja{animation:none}.abierto .aura{opacity:1}.abierto .rayos{opacity:.7;transform:none}.abierto .tapa{transform:rotateX(90deg)}.abierto .forro{transform:rotateX(-16deg)}
 .abierto .tele{transform:none;opacity:1}.abierto .hue span{transform:none}
 /* el camino: elegir personaje y 3 lugares */
-.camino{background:linear-gradient(rgba(255,250,238,.86),rgba(255,250,238,.7)),url(img/j-valle.jpg) center/cover;color:#3B3A22}
+.camino{background:linear-gradient(rgba(255,250,238,.86),rgba(255,250,238,.7)),url(img/j-valle.webp) center/cover;color:#3B3A22}
 .camino h2{color:#2F3A1C}.camino .lead{color:#4D4C36}.camino .lab,.lee .lab{color:#8A4A2E}
 .elige{display:flex;justify-content:center;gap:clamp(4px,1.5vw,14px);margin:24px auto 0;padding:10px;max-width:560px;background:rgba(255,255,255,.88);border-radius:26px;box-shadow:0 12px 26px rgba(50,50,20,.2)}
 .elige button{flex:1;border:3px solid transparent;border-radius:20px;background:none;padding:6px 2px;cursor:pointer;min-height:84px}.elige img{height:74px;margin:0 auto;object-fit:contain}
@@ -377,7 +385,7 @@ footer b{color:var(--menu)}
 .lugar.ya .dest{display:none}
 .lugar>.ins{position:absolute;right:16px;bottom:18px;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;transform:scale(0);transition:transform .5s .5s cubic-bezier(.2,1.6,.5,1)}.lugar.ya>.ins{transform:none}
 /* cofre que se abre */
-.abrir{background:linear-gradient(rgba(12,20,48,.62),rgba(12,20,48,.35) 60%,rgba(12,20,48,.75)),url(img/regalo-cumbre.jpg) center/cover;color:#fff;overflow:hidden}
+.abrir{background:linear-gradient(rgba(12,20,48,.62),rgba(12,20,48,.35) 60%,rgba(12,20,48,.75)),url(img/regalo-cumbre.webp) center/cover;color:#fff;overflow:hidden}
 .abrir h2{color:#fff}.abrir .lab{color:#FFE1A0}.abrir .lead{color:#fff}
 .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center;max-width:1080px;margin:0 auto}
 .dos>*{position:relative;z-index:2}.dos>.escena{z-index:1}
@@ -385,7 +393,7 @@ footer b{color:var(--menu)}
 .amarillo{background:#EFB93F;color:#3B2A08}.amarillo:hover{background:#f6c95c}
 .abrir .btn{margin-top:22px}
 /* carta */
-.lee{background:linear-gradient(rgba(255,250,240,.88),rgba(255,250,240,.6)),url(img/j-rio.jpg) center/cover}
+.lee{background:linear-gradient(rgba(255,250,240,.88),rgba(255,250,240,.6)),url(img/j-rio.webp) center/cover}
 .sobre{--w:min(82vw,380px);position:relative;display:block;width:var(--w);height:calc(var(--w)*.66);margin:0 auto;padding:0;border:0;border-radius:12px;background:#165A6C;cursor:pointer;box-shadow:0 24px 36px rgba(20,50,55,.4);overflow:hidden}
 .sobre svg{position:absolute;inset:0;width:100%;height:100%}
 .sobre img{position:absolute;left:50%;top:56%;width:104px;height:104px;margin:-52px;padding:6px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#FBE7A6,#E0AF45 48%,#B17C22);animation:late2 1.9s ease-in-out infinite}
@@ -404,7 +412,7 @@ footer b{color:var(--menu)}
 .pr h3{font-size:25px}.pr .n{margin:12px 0 0;font:700 54px/1 "Playfair Display",serif;font-variant-numeric:lining-nums;color:var(--ink)}.pr .n small{font:700 17px Montserrat,sans-serif;margin-right:6px}
 .pr .d{margin:8px 0 0;font-weight:700;font-size:15px}.pr s{color:var(--soft);font-weight:500}.pr .t{flex:1;margin:14px 0 20px;color:var(--soft);font-size:15px}
 .pr .btn{width:100%;padding:0 12px;text-align:center}
-.pr.re{background:linear-gradient(rgba(10,26,54,.78),rgba(10,26,54,.86)),url(img/regalo-cumbre.jpg) center/cover;border-color:var(--oro);color:#fff}.pr.re h3,.pr.re .d{color:#fff}.pr.re .n{color:#FFE1A0}.pr.re .t,.pr.re s{color:#EFE3D3}
+.pr.re{background:linear-gradient(rgba(10,26,54,.78),rgba(10,26,54,.86)),url(img/regalo-cumbre.webp) center/cover;border-color:var(--oro);color:#fff}.pr.re h3,.pr.re .d{color:#fff}.pr.re .n{color:#FFE1A0}.pr.re .t,.pr.re s{color:#EFE3D3}
 .opa .sw{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.28)}
 .opa .sw button{min-height:44px;border:0;border-radius:10px;background:transparent;color:#fff;font:800 14px Montserrat,sans-serif;cursor:pointer}
 .opa .sw button[aria-checked=true]{background:var(--oro);color:var(--menu)}
@@ -486,20 +494,14 @@ html:not(.mregalo) .ver-reg{display:none!important}.mregalo .ver-yo{display:none
 .greg .seg{margin:14px auto 0;max-width:34em;font-size:15px;line-height:1.5;color:#F3E9DB}.greg .seg.med{margin-top:8px;font-size:14px;color:#FFE7B8}
 .greg .vm2{display:inline-block;margin-top:16px;padding:6px;color:#fff;font-weight:600}
 [data-pl]{white-space:nowrap}.mon{font:600 .42em Montserrat,sans-serif;margin-left:.3em}.cdp .mon,.hgift .mon{font-size:.8em}.pr .n.loc{font-size:36px}
+/* Fondos que esperan hasta que la persona se acerca */
+.esp :is(.ph:not(.hero),.ad,.vbox,.wkc,.camino,.abrir,.lee,.pr.re):not(.cerca),.esp :is(.ph:not(.hero),.ad,.vbox,.wkc,.camino,.abrir,.lee,.pr.re):not(.cerca)::before{background-image:none!important}
 </style>
-<!-- Píxel «Pixel Sana tu Mentte» -->
-<script>
-window.PIXEL_ID=location.hostname.endsWith("sanatumentte.net")?"2299623120829511":""; // solo mide en la página publicada
-if(/^\d+$/.test(window.PIXEL_ID)){
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('set','autoConfig',false,window.PIXEL_ID);fbq('init',window.PIXEL_ID);fbq('track','PageView');
-}
-</script>
 <script>
 // Lanzamiento de Navidad: hasta el 25 de diciembre de 2026, 11:59 p. m. (Colombia). Después la página vuelve sola al inicio y a los precios normales.
 window.FIN=Date.parse('2026-12-25T23:59:59-05:00');
 window.AHORA=(!location.hostname.endsWith('sanatumentte.net')&&Date.parse(new URLSearchParams(location.search).get('dia')||''))||Date.now(); // ?dia= solo funciona en el borrador
-window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.className=(NAVIDAD?'nav':'normal')+(REGNAV?' regnav':'')+(/regalo/i.test(new URLSearchParams(location.search).get('src')||'')?' mregalo':''); // si llega desde un anuncio de regalo, la página abre hablando del regalo
+window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.className=(NAVIDAD?'nav':'normal')+(REGNAV?' regnav':'')+(/regalo/i.test(new URLSearchParams(location.search).get('src')||'')?' mregalo':'')+('IntersectionObserver' in window?' esp':''); // si llega desde un anuncio de regalo, la página abre hablando del regalo
 </script>
 </head>
 <body>
@@ -510,7 +512,7 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
   <div class="greg ver-reg">
    <p class="lab">para regalar</p>
    <h1>Regala un año de calma <i class="solo-nav">esta Navidad</i></h1>
-   <img class="cof" src="img/regalo-cofre.jpg" alt="El cofre que abre quien recibe el regalo">
+   <img class="cof" src="img/regalo-cofre.webp" alt="El cofre que abre quien recibe el regalo">
    <p class="lead">Quien lo recibe vive un juego corto, abre un cofre y encuentra una carta tuya y un año de Refugio Diario.</p>
    <p class="pz"><s class="solo-reg" data-pl="n">USD 13</s><span data-pl="a">USD <span class="rp">10</span></span><small><span class="usdch" hidden>USD <span class="rp">10</span> · </span>Un solo pago, no se renueva</small></p>
    <a class="btn gold gre" href="https://app.sanatumentte.net/regalar/">Pagar ya</a>
@@ -539,9 +541,9 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
    <div class="stage" aria-label="Pantallas de la app">
     <div class="halo"></div>
     <div class="phone" id="hp"><div class="scr">
-     <img class="on" src="img/02-inicio.jpg" alt="Inicio de la app">
-     <img src="img/04-paso-dia.jpg" alt="Versículo del paso del día">
-     <img src="img/13-reproductor.jpg" alt="Audio con la voz de Camila">
+     <img class="on" src="img/02-inicio.webp" alt="Inicio de la app" loading="lazy" style="aspect-ratio:400/854">
+     <img src="img/04-paso-dia.webp" alt="Versículo del paso del día" loading="lazy" style="aspect-ratio:400/852">
+     <img src="img/13-reproductor.webp" alt="Audio con la voz de Camila" loading="lazy" style="aspect-ratio:400/748">
     </div></div>
    </div>
   </div>
@@ -552,15 +554,15 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
  <div class="wrap">
   <div class="center"><p class="lab">para regalar</p><h2>Haz que tu regalo de Refugio Diario <i>sea toda una experiencia</i></h2>
   <p class="lead">Quien lo recibe pasa por tres misiones, gana el cofre y adentro encuentra un año de Refugio Diario y una carta tuya.</p></div>
-  <div class="aba jg"><div class="abf" id="abf"><button type="button" class="izq" data-k="1" aria-label="Misión 1: El Valle del Cansancio"><img src="img/mision-1.jpg" alt=""><i>1</i></button><button type="button" class="cen" data-k="2" aria-label="Misión 2: El Puente del Río"><img src="img/mision-2.jpg" alt=""><i>2</i></button><button type="button" class="der" data-k="3" aria-label="Misión 3: La Cumbre del Amanecer"><img src="img/mision-3.jpg" alt=""><i>3</i></button><span class="sel3"><b>3</b>misiones</span></div><div id="abp" aria-live="polite"><p data-k="1" hidden><b>Misión 1: El Valle del Cansancio</b>Suelta lo que le pesa</p><p data-k="2"><b>Misión 2: El Puente del Río</b>Arma el puente con lo que le sostiene</p><p data-k="3" hidden><b>Misión 3: La Cumbre del Amanecer</b>Enciende las estrellas hasta que amanece</p></div></div>
+  <div class="aba jg"><div class="abf" id="abf"><button type="button" class="izq" data-k="1" aria-label="Misión 1: El Valle del Cansancio"><img src="img/mision-1.webp" alt="" style="aspect-ratio:640/1080"><i>1</i></button><button type="button" class="cen" data-k="2" aria-label="Misión 2: El Puente del Río"><img src="img/mision-2.webp" alt="" style="aspect-ratio:640/1080"><i>2</i></button><button type="button" class="der" data-k="3" aria-label="Misión 3: La Cumbre del Amanecer"><img src="img/mision-3.webp" alt="" style="aspect-ratio:640/1080"><i>3</i></button><span class="sel3"><b>3</b>misiones</span></div><div id="abp" aria-live="polite"><p data-k="1" hidden><b>Misión 1: El Valle del Cansancio</b>Suelta lo que le pesa</p><p data-k="2"><b>Misión 2: El Puente del Río</b>Arma el puente con lo que le sostiene</p><p data-k="3" hidden><b>Misión 3: La Cumbre del Amanecer</b>Enciende las estrellas hasta que amanece</p></div></div>
   <div class="tira jg" id="tira" tabindex="0" aria-label="Lo que gana al final">
-   <article class="tj lugar" id="cofre" style="--f:url(img/regalo-cumbre.jpg)"><div class="tit"><em>Al terminar</em><b>Gana el cofre</b><small>Adentro está su año de Refugio Diario</small></div>
-    <button class="caja" type="button" id="caja" aria-label="Abrir el cofre"><span class="rayos"></span><span class="aura"></span><span class="forro"></span><img class="tapa" src="img/j-cofre-tapa.webp" alt=""><span class="telw"><span class="tele"><img src="img/j-app-inicio.webp" alt=""></span></span><img class="base" src="img/j-cofre-base.webp" alt=""><span class="hue"><span class="ins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 15 9M6 18C4 10 10 4 20 4c0 10-5 15-13 13M10 14h5M13 11V7"/></svg></span><span class="ins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 16Q12 6 21.5 16M2.5 16v4M21.5 16v4M7.5 12.3V18M12 11v7M16.5 12.3V18"/></svg></span><span class="ins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L12 17.1l-5.8 3.5 1.6-6.5-5.1-4.4 6.7-.5z"/></svg></span></span></button><span class="pista toca">Toca el cofre</span></article>
-   <article class="tj lugar" id="carta" style="--f:url(img/j-valle.jpg)"><div class="tit"><em>Adentro del cofre</em><b>Encuentra tu carta</b><small>La escribes tú, con foto si quieres</small></div>
-    <div id="sob"><button class="sobre" type="button" id="sobre" aria-label="Abrir la carta"><svg viewBox="0 0 340 224" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#DABB81" stroke-width="1.6" d="M1 223 130 112M339 223 210 112"/><path fill="#1B6679" stroke="#DABB81" stroke-width="1.6" d="M1 1h338L188 122q-18 14-36 0z"/></svg><img src="img/j-sello-carta.webp" alt=""></button><span class="pista">Toca el sobre</span></div>
-    <div class="papel" id="papel" hidden><img src="img/j-sello-carta.webp" alt=""><p class="gr">Para Laura</p><div id="ctx"><p>Gracias por estar, por escuchar y por tu manera de cuidar a los demás. Esta vez te toca a ti.</p></div><p class="gr rde">Con cariño, Andrés</p></div></article>
-   <article class="tj lugar" style="--f:url(img/regalo-cumbre.jpg)"><div class="tit"><em>Para entregarlo</em><b>Tú eliges cómo</b><small>Impreso o por WhatsApp</small></div>
-    <div class="ent2"><button type="button" data-ver="tarjeta"><img src="img/regalo-tarjeta.jpg" alt="Tarjeta con el cofre y el nombre"><span>Ver la tarjeta</span></button><button type="button" data-ver="mensaje"><img src="img/regalo-mensaje.jpg" alt="Mensaje de WhatsApp con el cofre"><span>Ver el mensaje</span></button></div></article>
+   <article class="tj lugar" id="cofre" style="--f:url(img/regalo-cumbre.webp)"><div class="tit"><em>Al terminar</em><b>Gana el cofre</b><small>Adentro está su año de Refugio Diario</small></div>
+    <button class="caja" type="button" id="caja" aria-label="Abrir el cofre"><span class="rayos"></span><span class="aura"></span><span class="forro"></span><img class="tapa" src="img/j-cofre-tapa.webp" alt="" loading="lazy" style="aspect-ratio:836/300"><span class="telw"><span class="tele"><img src="img/j-app-inicio.webp" alt="" loading="lazy" style="aspect-ratio:780/1523"></span></span><img class="base" src="img/j-cofre-base.webp" alt="" loading="lazy" style="aspect-ratio:836/427"><span class="hue"><span class="ins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 15 9M6 18C4 10 10 4 20 4c0 10-5 15-13 13M10 14h5M13 11V7"/></svg></span><span class="ins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 16Q12 6 21.5 16M2.5 16v4M21.5 16v4M7.5 12.3V18M12 11v7M16.5 12.3V18"/></svg></span><span class="ins"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 6.2 6.7.5-5.1 4.4 1.6 6.5L12 17.1l-5.8 3.5 1.6-6.5-5.1-4.4 6.7-.5z"/></svg></span></span></button><span class="pista toca">Toca el cofre</span></article>
+   <article class="tj lugar" id="carta" style="--f:url(img/j-valle.webp)"><div class="tit"><em>Adentro del cofre</em><b>Encuentra tu carta</b><small>La escribes tú, con foto si quieres</small></div>
+    <div id="sob"><button class="sobre" type="button" id="sobre" aria-label="Abrir la carta"><svg viewBox="0 0 340 224" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#DABB81" stroke-width="1.6" d="M1 223 130 112M339 223 210 112"/><path fill="#1B6679" stroke="#DABB81" stroke-width="1.6" d="M1 1h338L188 122q-18 14-36 0z"/></svg><img src="img/j-sello-carta.webp" alt="" loading="lazy" style="aspect-ratio:295/295"></button><span class="pista">Toca el sobre</span></div>
+    <div class="papel" id="papel" hidden><img src="img/j-sello-carta.webp" alt="" loading="lazy" style="aspect-ratio:295/295"><p class="gr">Para Laura</p><div id="ctx"><p>Gracias por estar, por escuchar y por tu manera de cuidar a los demás. Esta vez te toca a ti.</p></div><p class="gr rde">Con cariño, Andrés</p></div></article>
+   <article class="tj lugar" style="--f:url(img/regalo-cumbre.webp)"><div class="tit"><em>Para entregarlo</em><b>Tú eliges cómo</b><small>Impreso o por WhatsApp</small></div>
+    <div class="ent2"><button type="button" data-ver="tarjeta"><img src="img/regalo-tarjeta.webp" alt="Tarjeta con el cofre y el nombre" loading="lazy" style="aspect-ratio:640/828"><span>Ver la tarjeta</span></button><button type="button" data-ver="mensaje"><img src="img/regalo-mensaje.webp" alt="Mensaje de WhatsApp con el cofre" loading="lazy" style="aspect-ratio:294/327"><span>Ver el mensaje</span></button></div></article>
   </div>
   <div class="snav"><button type="button" id="tp" aria-label="Anterior">‹</button><button type="button" id="tn" aria-label="Siguiente">›</button></div>
   <div class="dem"><p>¿Quieres verlo completo antes de regalarlo?</p><div><a class="btn" href="ver-regalar/index.html" data-ver="regalar">Ver cómo lo preparas</a><a class="btn" href="ver-recibir/index.html" data-ver="recibir">Ver lo que va a vivir</a></div></div>
@@ -618,7 +620,7 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
 
 <section class="band cam ph" id="camila">
  <div class="wrap cgrid">
-  <div class="photo"><img src="img/camila-recorte.png" alt="Camila Salazar Ramírez, psicóloga cristiana"></div>
+  <div class="photo"><img src="img/camila-recorte.webp" alt="Camila Salazar Ramírez, psicóloga cristiana" loading="lazy" style="aspect-ratio:658/900"></div>
   <div class="ctext">
    <p class="lab">la voz que te acompaña</p>
    <h2>Camila <i>Salazar Ramírez</i></h2>
@@ -646,7 +648,7 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
   <div class="why solo"><p class="lab">¿por qué tan económico?</p><h2>Porque esta app nació para ayudarte a <i>vivir con sentido</i></h2>
    <p>Refugio Diario no nació para vender. Nació porque muchas personas viven cansadas, ansiosas o sin rumbo, y quieren volver a Dios y a sí mismas, pero no saben por dónde empezar.</p>
    <p>Quiero que <b>el precio nunca sea la razón</b> para no cuidar tu mente y tu corazón. Por eso su precio normal es desde USD 2 al mes o USD 12 al año.</p>
-   <div class="sign"><img src="img/camila-recorte.png" alt="">Camila Salazar Ramírez</div></div>
+   <div class="sign"><img src="img/camila-recorte.webp" alt="" loading="lazy" style="aspect-ratio:658/900">Camila Salazar Ramírez</div></div>
  </div>
 </section>
 
@@ -718,12 +720,12 @@ setInterval(()=>{hi=(hi+1)%ims.length;ims.forEach((m,k)=>m.classList.toggle('on'
 const ic={luna:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',paso:'<path d="M5 19h4v-4h4v-4h4V7h3"/>',sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',cor:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>'};
 ic.lazo='<circle cx="8" cy="12" r="4"/><circle cx="16" cy="12" r="4"/>';ic.ola='<path d="M3 10c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/>';ic.ruta='<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>';
 const A=[
- ["rodillas.jpg","Ansiedad y preocupación","¿La preocupación por lo que viene <i>ocupa tu mente</i> la mayor parte del día?","ola","Audios para calmar tu mente","Uno te guía para respirar y volver al presente. Otro te ayuda a distinguir entre preocuparte y resolver."],
- ["abrazo.jpg","Autoestima e identidad","¿Te cuesta <i>reconocer tu valor</i> y lo que ya has logrado?","cor","Audios para hablarte mejor","Sobre la autocrítica y la comparación. Además, un espacio para anotar cada día tus bendiciones y tus logros."],
- ["cuando.jpg","Relaciones","¿Hay una relación que <i>te desgasta</i> o algo que te cuesta perdonar?","lazo","Audios para cuidar tu corazón","Para reconocer qué depende de ti, y para entender que perdonar no es olvidar ni siempre volver."],
- ["cansancio.jpg","Cansancio y descanso","¿Llegas a la noche <i>sin fuerzas</i> y tu mente sigue repasando pendientes?","luna","Pausas para soltar la carga","Audios para cuando el agotamiento te supera, una pausa en la mañana, otra en la tarde y una más larga para cerrar tu día."],
- ["dudas-banca.jpg","Fe en medio del proceso","¿Te cuesta <i>sostener tu fe</i> cuando atraviesas un momento difícil?","paso","Un versículo en cada paso","Explicado con sencillez y con una pregunta para tu vida. También hay audios para cuando dudas de ti o de Dios."],
- ["campo.jpg","Propósito y sentido","¿Sientes que avanzas <i>sin un rumbo claro</i> en tu vida?","ruta","Un Camino de 28 pasos","El primero se llama «Un año con propósito»: 4 audios largos y 24 lecciones cortas con ejercicios, un paso al día."]
+ ["rodillas.webp","Ansiedad y preocupación","¿La preocupación por lo que viene <i>ocupa tu mente</i> la mayor parte del día?","ola","Audios para calmar tu mente","Uno te guía para respirar y volver al presente. Otro te ayuda a distinguir entre preocuparte y resolver."],
+ ["abrazo.webp","Autoestima e identidad","¿Te cuesta <i>reconocer tu valor</i> y lo que ya has logrado?","cor","Audios para hablarte mejor","Sobre la autocrítica y la comparación. Además, un espacio para anotar cada día tus bendiciones y tus logros."],
+ ["cuando.webp","Relaciones","¿Hay una relación que <i>te desgasta</i> o algo que te cuesta perdonar?","lazo","Audios para cuidar tu corazón","Para reconocer qué depende de ti, y para entender que perdonar no es olvidar ni siempre volver."],
+ ["cansancio.webp","Cansancio y descanso","¿Llegas a la noche <i>sin fuerzas</i> y tu mente sigue repasando pendientes?","luna","Pausas para soltar la carga","Audios para cuando el agotamiento te supera, una pausa en la mañana, otra en la tarde y una más larga para cerrar tu día."],
+ ["dudas-banca.webp","Fe en medio del proceso","¿Te cuesta <i>sostener tu fe</i> cuando atraviesas un momento difícil?","paso","Un versículo en cada paso","Explicado con sencillez y con una pregunta para tu vida. También hay audios para cuando dudas de ti o de Dios."],
+ ["campo.webp","Propósito y sentido","¿Sientes que avanzas <i>sin un rumbo claro</i> en tu vida?","ruta","Un Camino de 28 pasos","El primero se llama «Un año con propósito»: 4 audios largos y 24 lecciones cortas con ejercicios, un paso al día."]
 ];
 const chips=$('chips'),panel=$('ads');
 chips.innerHTML=A.map((a,i)=>`<button class="chip" role="tab" type="button" aria-selected="${i===0}"><span>0${i+1}</span>${a[1]}</button>`).join('');
@@ -734,12 +736,12 @@ cb.forEach((b,i)=>b.addEventListener('click',()=>showAd(i)));showAd(0);
 
 // Carrusel de lo esencial
 const S=[
- ["04-paso-dia.jpg","Un paso al día","Un versículo para tu vida real y un ejercicio interactivo, de 3 a 8 minutos."],
- ["13-reproductor.jpg","La voz de Camila","Audios meditativos: bajas el ritmo, respiras y reflexionas en la Palabra con herramientas de la psicología.",1],
- ["05-mapa.jpg","Tu Camino del mes","28 pasos con un tema para tu vida. Avanzas a tu ritmo y nunca empiezas de cero."],
- ["12-situacion.jpg","Cuando lo necesites","Un mensaje de Camila para los momentos difíciles del día."],
- ["08-insignia.jpg","Premios e insignias","Cada paso te da semillas y cada semana una insignia que celebra tu avance."],
- ["20-gracias-logros.jpg","Gracias y logros","Cada noche anotas tus bendiciones y tus logros, y ves cómo creces."]
+ ["04-paso-dia.webp","Un paso al día","Un versículo para tu vida real y un ejercicio interactivo, de 3 a 8 minutos."],
+ ["13-reproductor.webp","La voz de Camila","Audios meditativos: bajas el ritmo, respiras y reflexionas en la Palabra con herramientas de la psicología.",1],
+ ["05-mapa.webp","Tu Camino del mes","28 pasos con un tema para tu vida. Avanzas a tu ritmo y nunca empiezas de cero."],
+ ["12-situacion.webp","Cuando lo necesites","Un mensaje de Camila para los momentos difíciles del día."],
+ ["08-insignia.webp","Premios e insignias","Cada paso te da semillas y cada semana una insignia que celebra tu avance."],
+ ["20-gracias-logros.webp","Gracias y logros","Cada noche anotas tus bendiciones y tus logros, y ves cómo creces."]
 ];
 const OYE='<button type="button" class="oye" id="oye" aria-label="Escuchar un fragmento"><span class="inv">Da clic y escucha<br>un fragmento</span><span class="ln"><i></i></span><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></button>';
 const sl=$('slider');
@@ -770,7 +772,7 @@ $('wk').innerHTML=D.map((t,i)=>i<6?`<div class="day"><i>${i+1}</i><span><b>Día 
  :`<div class="day last"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5-1.5-7.5"/></svg></i><span><b>Día 7</b><strong>${t}</strong><em>+ tu primera insignia</em></span></div>`).join('');
 
 // Las 4 semanas de enero
-const M=[["semana-1.jpg","Más que metas: para qué vives"],["semana-2.jpg","Lo que Dios ya puso en tus manos"],["semana-3.jpg","No menosprecies los pasos pequeños"],["semana-4.jpg","Cuando el camino cambia de rumbo"]];
+const M=[["semana-1.webp","Más que metas: para qué vives"],["semana-2.webp","Lo que Dios ya puso en tus manos"],["semana-3.webp","No menosprecies los pasos pequeños"],["semana-4.webp","Cuando el camino cambia de rumbo"]];
 $('month').innerHTML=M.map((w,i)=>`<div class="wkc" style="--img:url(img/${w[0]})"><small>Semana ${i+1}</small><b>${w[1]}</b></div>`).join('');
 
 // Precios y enlaces: regalo, anual y mensual
@@ -817,8 +819,8 @@ $('sobre').addEventListener('click',abrirCarta);
 const solo=(el,fn,ms)=>{let t;new IntersectionObserver(([x])=>{clearTimeout(t);if(x.isIntersecting)t=setTimeout(fn,ms)},{threshold:.7}).observe(el)};
 const mv=d=>$('tira').scrollBy({left:d*($('tira').firstElementChild.offsetWidth+16),behavior:'smooth'});
 // Ver en grande la tarjeta y el mensaje, y las dos muestras completas (no cobran ni envían nada)
-const VER={tarjeta:['Así es la tarjeta','<div class="vt3"><figure><img src="img/t-portada.jpg" alt="Portada con el cofre y el nombre"><figcaption>Portada</figcaption></figure><figure><img src="img/t-dentro.jpg" alt="Interior con el código para entrar al juego"><figcaption>Adentro: apunta la cámara al código y empieza</figcaption></figure></div>'],
- mensaje:['Así llega por WhatsApp','<div class="vm"><img src="img/regalo-mensaje.jpg" alt="Mensaje: Laura, guardé un tesoro para ti"><p>Le llega con su nombre y tus palabras. Toca el enlace y empieza el camino, aunque esté lejos.</p></div>'],
+const VER={tarjeta:['Así es la tarjeta','<div class="vt3"><figure><img src="img/t-portada.webp" alt="Portada con el cofre y el nombre" loading="lazy" style="aspect-ratio:816/1056"><figcaption>Portada</figcaption></figure><figure><img src="img/t-dentro.webp" alt="Interior con el código para entrar al juego" loading="lazy" style="aspect-ratio:900/582"><figcaption>Adentro: apunta la cámara al código y empieza</figcaption></figure></div>'],
+ mensaje:['Así llega por WhatsApp','<div class="vm"><img src="img/regalo-mensaje.webp" alt="Mensaje: Laura, guardé un tesoro para ti" loading="lazy" style="aspect-ratio:294/327"><p>Le llega con su nombre y tus palabras. Toca el enlace y empieza el camino, aunque esté lejos.</p></div>'],
  regalar:['Muestra: así lo preparas','ver-regalar/index.html#nombres',1],recibir:['Muestra: así lo vive','ver-recibir/index.html',1]};
 document.querySelectorAll('[data-ver]').forEach(b=>{const [t,c,ext]=VER[b.dataset.ver];b.addEventListener('click',e=>{e.preventDefault();
  $('vt').textContent=t;$('vb').innerHTML=ext?`<iframe src="${c}" title="${t}" allow="autoplay"></iframe>`:c;$('vis').className=ext?'marco':'';$('vis').showModal()})});
@@ -827,6 +829,12 @@ addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='regalar'
 $('tp').onclick=()=>mv(-1);$('tn').onclick=()=>mv(1);
 solo($('caja'),abrirCofre,1800);solo($('sobre'),abrirCarta,3000);
 }
+</script>
+<script>
+// Los fondos de abajo cargan solo cuando la persona se acerca a ellos
+if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('cerca');o.unobserve(e.target)}}),{rootMargin:'900px 600px'});
+document.querySelectorAll('.ph,.ad,.vbox,.wkc,.camino,.abrir,.lee,.pr.re').forEach(e=>o.observe(e));
+const q=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('img').forEach(i=>i.loading='eager');q.unobserve(e.target)}}),{rootMargin:'700px 0px'});document.querySelectorAll('.tira,.slider').forEach(e=>q.observe(e))}
 </script>
 </body>
 </html>

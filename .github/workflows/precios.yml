@@ -9,14 +9,14 @@ concurrency: precios
 jobs:
   leer:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 11
     steps:
       - uses: actions/checkout@v4
       - name: Leer precios (3 intentos)
         run: |
           mkdir /tmp/p && cp .github/precios/leer.mjs /tmp/p && cd /tmp/p
           npm init -y >/dev/null && npm i playwright@1.56.1 --no-audit --no-fund
-          for i in 1 2 3; do CANAL=chrome timeout 90 node leer.mjs && break; sleep 15; done
+          for i in 1 2 3; do CANAL=chrome timeout 150 node leer.mjs && break; sleep 15; done
           test -s precios.json
       - name: Guardar en la rama precios
         run: |

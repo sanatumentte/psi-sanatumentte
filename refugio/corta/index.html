@@ -48,6 +48,16 @@ h2 i{font-weight:500;color:var(--acento)}
 :focus-visible{outline:3px solid var(--oro);outline-offset:3px}
 .normal .solo-nav,.nav .solo-normal{display:none!important}
 .res{background:linear-gradient(transparent 58%,rgba(242,201,76,.55) 58%);font-weight:700;color:var(--ink)}
+/* urgencia del último día */
+.hoy{background:radial-gradient(circle at 50% 35%,#b85a41,#8f4533 75%);color:#fff;text-align:center;padding:clamp(18px,3vw,34px) 16px clamp(20px,3vw,36px);border-bottom:3px solid var(--oro)}
+.hoy .g{margin:0;font:800 clamp(30px,11.2vw,104px)/1 Montserrat,sans-serif;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+.hoy .a{margin:8px 0 0;font-weight:700;font-size:clamp(17px,2vw,24px);color:#FFE7B8}
+.hoy .v{margin:2px 0 0;font:700 clamp(62px,18vw,150px)/1.05 "Playfair Display",serif;font-variant-numeric:lining-nums;color:#FFE1A0;white-space:nowrap;animation:late 1.8s ease-in-out infinite}
+.hoy .v .mon{font-size:.2em}
+@keyframes late{50%{transform:scale(1.04)}}
+.hoy .m{margin:4px 0 0;font-weight:700;font-size:clamp(15px,1.7vw,20px)}
+.hoy .cd{margin:14px 0 16px}.hoy .cd span{background:rgba(0,0,0,.28);min-width:72px;font-size:12px}.hoy .cd i{font-size:28px}
+.hoy .btn{max-width:400px;margin:0 auto;min-height:60px;font-size:19px}
 /* entrada y video */
 .hero{--img:url(../img/paisaje-entrada.webp);--veil:linear-gradient(180deg,rgba(245,232,218,.15),rgba(245,232,218,.5) 55%,var(--bg));padding-top:clamp(20px,4vw,56px)}
 .hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
@@ -69,7 +79,7 @@ h1{font-size:clamp(33px,4.3vw,54px);font-weight:700;white-space:nowrap}
 .pr{position:relative;display:flex;flex-direction:column;background:#fff;border:2px solid var(--linea);border-radius:26px;padding:32px 22px 22px;text-align:center;box-shadow:var(--sh)}
 .pr h3{font-size:25px}
 .n{margin:12px 0 0;font:700 clamp(38px,5vw,50px)/1 "Playfair Display",serif;font-variant-numeric:lining-nums;color:var(--ink);white-space:nowrap}
-s .mon{display:none}
+s .mon,.hoy .m .mon{display:none}
 .mon{font:700 .34em Montserrat,sans-serif;margin-left:6px}
 .d{margin:10px 0 0;font-weight:700;font-size:15px}.d s{font-weight:500;color:var(--soft)}
 .t{flex:1;margin:14px 0 20px;font-size:15px;line-height:1.5;color:var(--soft)}
@@ -93,10 +103,19 @@ footer a{color:var(--pet);font-weight:700;display:inline-block;padding:12px 8px}
 .bar .btn{min-height:50px}@media(max-width:360px){.bar small{font-size:11px;white-space:nowrap}.bar .btn{padding:0 16px}}
 @media(max-width:820px){.hg{grid-template-columns:minmax(0,1fr)}.ht{text-align:center;padding:22px 20px}.ht .marca{justify-content:center;gap:10px}.ht .marca img{width:46px}h1{font-size:clamp(25px,8.2vw,33px)}.mano{margin-top:10px;font-size:clamp(20px,6vw,23px)}.ht p.lead{margin-top:8px;line-height:1.5}.ht .btn{display:none}}
 @media(max-width:600px){.dos{grid-template-columns:minmax(0,1fr);gap:18px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}.hoy .v{animation:none}}
 </style>
 </head>
 <body>
+
+<section class="hoy solo-nav" id="hoy">
+ <p class="g">Solo por hoy</p>
+ <p class="a">Un año de Refugio Diario a</p>
+ <p class="v" data-p="anual">USD 9</p>
+ <p class="m">Mañana sube a <span data-p="normal">USD 12</span></p>
+ <div class="cd" aria-hidden="true"><span><i data-t="h">00</i>horas</span><span><i data-t="m">00</i>min</span><span><i data-t="s">00</i>seg</span></div>
+ <a class="btn gold" data-plan="unico" href="https://pay.hotmart.com/W109115729T?off=f0kstmfh">Comprar un año</a>
+</section>
 
 <header class="band hero"><div class="wrap hg">
  <div class="ht">
@@ -112,7 +131,7 @@ footer a{color:var(--pet);font-weight:700;display:inline-block;padding:12px 8px}
 <section class="band precio" id="precio"><div class="wrap">
  <h2>Elige <i>cómo empezar</i></h2>
  <div class="dos" id="dos">
-  <div class="pr re"><span class="cinta solo-nav">Precio de lanzamiento</span><h3>Un año</h3>
+  <div class="pr re"><span class="cinta solo-nav">Solo por hoy</span><h3>Un año</h3>
    <p class="n" data-p="anual">USD 9</p>
    <p class="d"><span class="solo-nav"><s data-p="normal">USD 12</s> · </span>Un solo pago</p>
    <div class="ult solo-nav"><b data-ult>Precio hasta el 24 de diciembre</b><div class="cd" aria-hidden="true"><span><i data-t="h">00</i>horas</span><span><i data-t="m">00</i>min</span><span><i data-t="s">00</i>seg</span></div></div>
@@ -173,8 +192,8 @@ if(NAVIDAD){tick();setInterval(tick,1000)}
 // Video: solo se descarga al tocarlo
 $('vid').addEventListener('click',()=>{const d=document.createElement('div');d.className='vid';d.innerHTML='<video src="video/refugio.mp4" poster="video/portada.webp" controls playsinline></video>';$('vid').replaceWith(d);const v=d.firstChild;v.focus();v.play().catch(()=>{})});
 
-// La barra se esconde cuando los precios ya están a la vista
-new IntersectionObserver(([x])=>$('bar').classList.toggle('baja',x.isIntersecting),{threshold:.15}).observe($('dos'));
+// La barra se esconde cuando los precios o el aviso de hoy ya están a la vista
+const vis={},ob=new IntersectionObserver(es=>{es.forEach(x=>vis[x.target.id]=x.isIntersecting);$('bar').classList.toggle('baja',!!(vis.dos||vis.hoy))},{threshold:.15});ob.observe($('dos'));ob.observe($('hoy'));
 }
 </script>
 </body>

@@ -170,7 +170,7 @@ pon('anual',NAVIDAD?'USD 9':'USD 12');
   MX:'Mexico_City Cancun Merida Monterrey Matamoros Chihuahua Ciudad_Juarez Ojinaga Mazatlan Bahia_Banderas Hermosillo Tijuana'};
  for(const c in varias)varias[c].split(' ').forEach(z=>Z[z]=c);
  // antes, después, separador de miles, decimales
- const F={CO:['$','COP','.',0],PE:['S/ ','',',',2],MX:['$','MXN',',',2],CL:['$','CLP','.',0],BO:['Bs ','','.',2],GT:['Q ','',',',2],ES:['','€','.',2],AR:['$','ARS','.',0],CR:['₡','','.',0],PY:['₲ ','','.',0],UY:['$','UYU','.',0],DO:['RD$','',',',0],HN:['L ','',',',0]};
+ const F={CO:['$','COP','.',0],PE:['S/ ','',',',2],MX:['$','MXN',',',2],CL:['$','CLP','.',0],BO:['Bs ','','.',2],GT:['Q ','',',',2],ES:['€','','.',2],AR:['$','ARS','.',0],CR:['₡','','.',0],PY:['₲ ','','.',0],UY:['$','UYU','.',0],DO:['RD$','',',',0],HN:['L ','',',',0]};
  try{const c=(BORRADOR&&q.get('pais'))||Z[Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop()];
   if(c==='CO')$('pago').textContent='Pagas seguro en Hotmart. El año: PSE, Nequi, Bancolombia, tarjeta o PayPal. El mes: tarjeta o PayPal.';
   if(!F[c])return;

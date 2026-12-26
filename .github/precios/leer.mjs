@@ -32,9 +32,12 @@ const lee=async(off,producto='J109006651O',paises=PAISES,tolera=false)=>{
  await p.close();return r;};
 try{
  const todos={...PAISES,...MAS},seguro=(...x)=>lee(...x,todos,true).catch(e=>(console.log('Sin leer',x[0],e.message.split('\n')[0]),{}));
+ // El regalo en los demas paises: si alguno falla, se omite y ese pais queda en USD
+ const masRegalo=lee(OFERTAS.normal,'J109006651O',MAS,true).catch(e=>(console.log('Sin leer regalo',e.message.split('\n')[0]),{}));
  const extra=Promise.all([seguro(ANUAL.normal,'W109115729T'),ANUAL.promo?seguro(ANUAL.promo,'W109115729T'):null,seguro('kfp26jlx','D108909123T')]);
  const claves=Object.keys(OFERTAS),v=await Promise.all(claves.map(k=>lee(OFERTAS[k]))),regalo=Object.fromEntries(claves.map((k,i)=>[k,v[i]]));
  if(regalo.promo)for(const c in PAISES)if(regalo.promo[c]>=regalo.normal[c])throw Error('La oferta no es menor en '+c);
+ Object.assign(regalo.normal,await masRegalo);
  const [an,ap,me]=await extra;
  if(ap)for(const c in ap)if(!(ap[c]<an[c]))delete ap[c];
  const s=JSON.stringify({leido:new Date().toISOString(),regalo,anual:{normal:an,...(ap&&{promo:ap})},mes:{normal:me}});writeFileSync('precios.json',s);console.log(s);

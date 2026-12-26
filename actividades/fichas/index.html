@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><title>Mis ejercicios · Sana tu Mentte</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="/actividades/pin.js?v=1"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Caveat:wght@600&family=Nunito:wght@400;600;700;800&display=swap">
 <script>document.write('<link rel="stylesheet" href="motor.css?v='+Math.floor(Date.now()/600000)+'">')</script></head><body>
 <script>document.write('<script src="motor.js?v='+Math.floor(Date.now()/600000)+'"><\/script>')</script>
@@ -12,5 +13,7 @@
   if(!L.length){ document.body.innerHTML='<main><section class="intro"><h1>Enlace incompleto</h1><p>Pídele a tu psicóloga que te envíe de nuevo el enlace del ejercicio.</p></section></main>'; return; }
   for(const k of L) await new Promise(ok=>{ const s=document.createElement('script'); s.src=k+'.js?v='+Math.floor(Date.now()/600000); s.onload=ok; s.onerror=ok; document.body.appendChild(s); });
   iniciar();
+  /* Buzón cifrado: llega solo a la app (no en la vista sin enlace de paciente) */
+  if(/^#[A-Za-z0-9]{4,16}\.(?!$)/.test(location.hash)){ const b=document.createElement('script'); b.src='/actividades/buzon.js?v=4'; document.body.appendChild(b); }
 })();
 </script></body></html>

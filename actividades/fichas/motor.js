@@ -62,24 +62,24 @@ function iniciar(){
   document.title=CFG.titulo;
   document.body.insertAdjacentHTML('afterbegin',`
 <header class="top"><div><b>${esc(CFG.corto||CFG.titulo)}</b><small id="prog">${esc(CFG.sub||'Cuaderno de actividades')}</small></div>
-  <a class="btn pri" href="#enviar">Enviar respuestas</a></header>
+  <a class="btn pri" href="#enviar" onclick="event.preventDefault();document.getElementById('enviar').scrollIntoView()">Terminar</a></header>
 <main id="main"${CFG.ancho?' class="ancho"':''}>
   <section class="intro"><div class="eyebrow">${esc(CFG.eyebrow||'Para hacer con calma')}</div><h1>${esc(CFG.titulo)}</h1>
-    ${CFG.intro||`<p>Lee cada página y completa los ejercicios aquí mismo: escribe en los recuadros, marca las casillas y toca las opciones. Lo que escribes se guarda solo en este dispositivo.</p><p>Al final puedes enviarle tus respuestas a tu psicóloga.</p>`}
+    ${CFG.intro||`<p>Lee cada página y completa los ejercicios aquí mismo: escribe en los recuadros, marca las casillas y toca las opciones. Lo que escribes se guarda solo.</p><p>Al final toca «Terminé» para avisarle a tu psicóloga.</p>`}
     <div class="chips" id="chips"></div></section>
   <section class="cartilla" id="cartilla"><h2>Mi cartilla</h2>
     <div class="note" id="modoSesion" hidden style="background:#e7f1f0;border-color:#b9d6d2;color:#1f3d45">🩺 <b>Modo sesión:</b> se abrió con lo último guardado en el caso del paciente. Al terminar, toca <b>«📋 Copiar para enviar a mi psicóloga»</b> (abajo) y pégalo en la plataforma con <b>📥 Pegar respuestas</b>.</div>
     <p id="ultima"></p>
     <div class="fila"><button class="btn teal" id="bGuardar" type="button">💾 Guardar esta sesión</button><button class="btn sec" id="bAvances" type="button">📈 Ver mis avances</button>${CFG.imprimir?'<button class="btn sec" id="bImprimir" type="button">🖨️ Imprimir / guardar PDF</button>':''}</div></section>
   <div id="paginas" style="display:grid;gap:26px"></div>
-  <section class="enviar" id="enviar"><h2>Envía tus respuestas</h2>
-    <p>Cuando termines (o cuando quieras), envíale tus respuestas a tu psicóloga. Van en un código que solo se abre en su plataforma.</p>
+  <section class="enviar" id="enviar"><h2>Cuando termines</h2>
+    <p>Avísale a tu psicóloga para que pueda revisar lo que hiciste.</p>
     <div class="fila"><a class="btn" id="wa" href="#" target="_blank" rel="noopener" style="background:#25a35a;color:#fff">📲 Enviar a mi psicóloga por WhatsApp</a>
       <button class="btn sec" id="copiar" type="button">📋 Copiar para enviar a mi psicóloga</button></div>
     <div class="ok" id="okc" aria-live="polite"></div><div class="code" id="code" hidden></div>
     <div class="note">Si en algún momento sientes que podrías hacerte daño, no esperes: llama a ${lineaCrisis()} o acude a urgencias.</div>
     <div class="fila"><button class="btn sec" id="borrar" type="button">Borrar esta cartilla</button><span class="ok" id="okb"></span></div></section>
-  <p class="foot">Tus respuestas no se guardan en internet: solo las recibe tu psicóloga cuando se las envías.</p>
+  <p class="foot">🔒 Tus respuestas viajan y se guardan cifradas. Solo las puede abrir tu psicóloga.</p>
 </main>`);
 
   /* ---------- Estado en este dispositivo: una cartilla por token (útil en el computador de la psicóloga) ---------- */
@@ -104,7 +104,7 @@ function iniciar(){
   if(ESTADO){ try{ const o=deB64(ESTADO);
     if(o&&typeof o==='object'&&(EN_SESION||!Object.keys(S).length||(+o._t||0)>(+S._t||0))){ ACTUALIZADA=Object.keys(S).length>0&&!EN_SESION; S=o; localStorage.setItem(KEY,JSON.stringify(S)); } }catch(_){} }
   let H=[]; try{ H=JSON.parse(localStorage.getItem(KEYH)||'[]')||[]; }catch(_){ H=[]; }
-  let tG; const guardar=()=>{ S._t=Date.now(); clearTimeout(tG); tG=setTimeout(()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(_){} actualizar(); },250); if(CFG.alCambiar) CFG.alCambiar(S); };
+  let tG; const guardar=()=>{ S._t=Date.now(); clearTimeout(tG); tG=setTimeout(()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(_){} actualizar(); if(window.__buzonCambio) window.__buzonCambio(); },250); if(CFG.alCambiar) CFG.alCambiar(S); };
 
   /* ---------- Pintar páginas ---------- */
   const CAMPOS=PAG.flatMap(p=>p.f.map(f=>Object.assign({pag:p},f)));
@@ -239,7 +239,8 @@ function iniciar(){
   pintarUltima(); actualizar();
   if(CFG.alCambiar) CFG.alCambiar(S);
   if(EN_SESION){ $('#modoSesion').hidden=false; $('#ultima').hidden=true; }
-  if(ACTUALIZADA){ const n=$('#modoSesion'); n.hidden=false; n.innerHTML='✨ <b>Tu cartilla se actualizó</b> con lo más reciente que trabajaste con tu psicóloga. Sigue desde aquí y, cuando termines, envíasela.'; }
+  if(ACTUALIZADA){ const n=$('#modoSesion'); n.hidden=false; n.innerHTML='✨ <b>Tu cartilla se actualizó</b> con lo más reciente que trabajaste con tu psicóloga. Sigue desde aquí y, cuando termines, toca «Terminé».'; }
+  window.mensajeSana=mensajeSana;   /* lo usa buzon.js */
   window.CARTILLA={S:()=>S,guardar,resumen};
 }
 function aB64(o){ const by=new TextEncoder().encode(JSON.stringify(o)); let bin=''; for(let i=0;i<by.length;i+=0x8000) bin+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000)); return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }

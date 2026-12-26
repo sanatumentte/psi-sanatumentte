@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<script src="/actividades/pin.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Actividades Sana tu Mentte</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -99,7 +100,7 @@
       <div class="count" id="count"></div>
     </div>
     <div class="body" id="body"></div>
-    <div class="foot">Tus respuestas no se guardan en internet: solo las recibe tu psicóloga cuando se las envías.</div>
+    <div class="foot">🔒 Tus respuestas viajan y se guardan cifradas. Solo las puede abrir tu psicóloga.</div>
   </main>
 </div>
 
@@ -746,13 +747,16 @@ function renderDiario(){
     const msg=`🌿 Mi chequeo diario (${L.length} día${L.length===1?'':'s'})\n${codigo}`;
     const marcar=()=>{ L.forEach(x=>x.env=1); dxGuardar(); };
     b.innerHTML=dxSos()+`<div class="eyebrow">Enviar</div><h1>Tu chequeo para tu psicóloga</h1>
-      <p class="lead">Se enviarán ${L.length} día${L.length===1?'':'s'}: ${L.map(x=>DX_COL[x.n].ic).join(' ')}</p>
+      <p class="lead">${L.length} día${L.length===1?'':'s'}: ${L.map(x=>DX_COL[x.n].ic).join(' ')}</p>
+      <div id="szFin" aria-live="polite">${SZ_ESP}</div><div id="szResp" hidden>
       ${A.tel?`<div class="nav" style="margin:10px 0"><a class="btn pri" id="dxWa" style="text-decoration:none" href="https://api.whatsapp.com/send?phone=${A.tel}&text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">📲 Enviar por WhatsApp</a></div>`:''}
       <div class="nav" style="margin-top:6px"><button class="btn sec" id="copiar">📋 Copiar mi chequeo</button></div><div id="okc" class="ok" style="margin-top:6px"></div>
-      <details><summary class="foot" style="text-align:left;cursor:pointer">Si el botón de copiar no funciona, copia este texto</summary><div class="code">${esc(msg)}</div></details>
+      <details><summary class="foot" style="text-align:left;cursor:pointer">Si el botón de copiar no funciona, copia este texto</summary><div class="code">${esc(msg)}</div></details></div>
       <div class="dx-aviso">⏳ Tu psicóloga lo leerá cuando pueda; no es inmediato. Si estás en riesgo ahora, llama a una línea de crisis.</div>
       <div class="nav"><button class="btn sec" id="dxHome">← Volver</button></div>`;
     $('#dxHome').onclick=()=>{ dxModo='home'; renderDiario(); };
+    { const fin=$('#szFin'), resp=$('#szResp');   // al buzón van siempre los últimos 14 días: la app une por fecha y nada se pierde
+      mandarSolo('SANA1:'+b64u(JSON.stringify({v:1,t:A.token,k:'d',c:A.clave||'us',reg:DX.slice(-14),f:reHoy()}))).then(ok=>{ if(ok) marcar(); if(fin.isConnected){ fin.innerHTML=ok?SZ_OK:SZ_NO; resp.hidden=ok; } }); }
     if($('#dxWa')) $('#dxWa').addEventListener('click',marcar);
     $('#copiar').onclick=()=>{ const ok=()=>{ marcar(); $('#okc').textContent='✓ Copiado. Ahora pégalo en WhatsApp.'; };
       try{ navigator.clipboard.writeText(msg).then(ok,()=>{ $('details').open=true; $('#okc').textContent='Selecciona el texto de abajo y cópialo.'; }); }catch(_){ $('details').open=true; } };
@@ -850,6 +854,13 @@ function render(){
   $('#prev').onclick=()=>{ paso--; render(); };
   $('#next').onclick=()=>{ paso++; render(); };
 }
+/* Buzón cifrado (2026-12-26): al terminar, las respuestas llegan solas a la app. El código queda de respaldo si no hay conexión. */
+if(/^[tird]$/.test(A.tipo)&&/^[A-Za-z0-9]{4,16}$/.test(A.token)&&A.token!=='vista'){ window.SANA_TOK=A.token; window.SANA_SIN_BOTONES=1; window.SANA_SOLO_SUBIR=1;
+  const bz=document.createElement('script'); bz.src='/actividades/buzon.js?v=4'; document.head.appendChild(bz); }
+async function mandarSolo(msg){ for(let i=0;i<40&&!window.sanaTermine;i++) await new Promise(r=>setTimeout(r,150));
+  if(!window.sanaTermine) return false; window.SANA_MSG=msg; return window.sanaTermine(); }
+const SZ_OK='<div class="stp" style="background:#e9f5ef;border-color:#bfe0d1"><b class="n" style="background:#2e7d6b">✓</b><div style="flex:1"><b>Tus respuestas ya le llegaron a tu psicóloga</b><br>No tienes que enviar nada más.</div></div>',
+  SZ_ESP='<p class="lead" role="status">☁️ Enviando a tu psicóloga…</p>', SZ_NO='<div class="note">No se pudo enviar solo. Revisa tu internet y usa estos botones:</div>';
 function b64u(s){ const by=new TextEncoder().encode(s); let bin=''; by.forEach(x=>bin+=String.fromCharCode(x)); return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 function final(){
   pintarBarra();
@@ -865,15 +876,19 @@ function final(){
   const msg=`🌿 Respuestas de «${D.titulo}»\n${codigo}`;
   b.innerHTML=`<div class="eyebrow">¡Lo lograste!</div><h1>Gracias por tomarte este momento</h1>
     ${riesgo?`<div class="note">Gracias por contarlo con honestidad; tu psicóloga lo va a leer. Si en este momento sientes que podrías hacerte daño, no esperes: llama a ${lineaCrisis()} o acude a urgencias.</div>`:''}
-    ${tieneTexto||A.tipo!=='r'?`<p class="lead">Envíale tus respuestas a tu psicóloga en dos pasos:</p>
+    <div id="szFin" aria-live="polite">${SZ_ESP}</div><div id="szResp" hidden>${tieneTexto||A.tipo!=='r'?`
     <div class="steps">
       <div class="stp"><b class="n">1</b><div style="flex:1"><b>Copia tus respuestas</b><div class="nav" style="margin-top:8px"><button class="btn teal" id="copiar">📋 Copiar mis respuestas</button></div><div id="okc" class="ok" style="margin-top:6px"></div></div></div>
       <div class="stp"><b class="n">2</b><div style="flex:1"><b>O envíalas directo por WhatsApp</b>${A.tel?`<div class="nav" style="margin-top:8px"><a class="btn pri" style="text-decoration:none" href="https://api.whatsapp.com/send?phone=${A.tel}&text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">📲 Enviar por WhatsApp →</a></div><p class="foot" style="text-align:left">Su número: <b style="user-select:all">+${A.tel}</b></p>`:''}</div></div>
     </div>
     <details><summary class="foot" style="text-align:left;cursor:pointer">Si el botón de copiar no funciona, copia este texto</summary><div class="code" id="code">${esc(msg)}</div></details>`
-    :`<p class="lead">Ya puedes cerrar esta página. Nos vemos en la próxima sesión 🌿</p>`}
+    :`<p class="lead">Ya puedes cerrar esta página. Nos vemos en la próxima sesión 🌿</p>`}</div>
     <div class="nav"><button class="btn sec" id="prev">← Revisar mis respuestas</button></div>`;
   $('#prev').onclick=()=>{ paso=D.pasos.length-1; render(); };
+  { const fin=$('#szFin'), resp=$('#szResp'), K='sana_buzon_sig:'+A.token, t=JSON.stringify(R); let h=5381; for(let i=0;i<t.length;i++) h=(h*33^t.charCodeAt(i))>>>0;
+    const pon=ok=>{ if(!fin.isConnected) return; fin.innerHTML=ok?SZ_OK:SZ_NO; resp.hidden=ok; };
+    if(localStorage.getItem(K)===String(h)) pon(true);   // las mismas respuestas ya habían llegado
+    else mandarSolo(msg).then(ok=>{ if(ok) localStorage.setItem(K,String(h)); pon(ok); }); }
   if($('#copiar')) $('#copiar').onclick=()=>{ const ok=()=>{ $('#okc').textContent='✓ Copiado. Ahora pégalo en WhatsApp.'; };
     try{ navigator.clipboard.writeText(msg).then(ok,()=>{ $('details').open=true; const r=document.createRange(); r.selectNodeContents($('#code')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); $('#okc').textContent='Selecciona el texto de abajo y cópialo.'; }); }
     catch(_){ $('details').open=true; } };

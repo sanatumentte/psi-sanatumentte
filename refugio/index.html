@@ -494,6 +494,66 @@ html:not(.mregalo) .ver-reg{display:none!important}.mregalo .ver-yo{display:none
 .greg .seg{margin:14px auto 0;max-width:34em;font-size:15px;line-height:1.5;color:#F3E9DB}.greg .seg.med{margin-top:8px;font-size:14px;color:#FFE7B8}
 .greg .vm2{display:inline-block;margin-top:16px;padding:6px;color:#fff;font-weight:600}
 [data-pl]{white-space:nowrap}.mon{font:600 .42em Montserrat,sans-serif;margin-left:.3em}.cdp .mon,.hgift .mon{font-size:.8em}.pr .n.loc{font-size:36px}
+/* Pago simple: «¿Para quién es?» (reemplaza las tarjetas de precio) */
+.price.paga{--img:url(img/paisaje-entrada.webp);--veil:linear-gradient(rgba(245,232,218,.1),rgba(245,232,218,.7));overflow:clip}
+.ps{max-width:500px;margin:0 auto;background:rgba(255,253,247,.96);border-radius:26px;padding:26px 18px 22px;box-shadow:0 14px 30px rgba(58,42,34,.16);scroll-margin-top:12px}
+.ps h2{text-align:center;font-weight:700;font-size:30px;line-height:1.15;margin-bottom:18px}
+.ps .op{position:relative;display:grid;grid-template-columns:88px 1fr 32px;gap:14px;align-items:center;background:#fff;border:2px solid var(--linea);border-radius:20px;padding:12px;margin-top:12px;cursor:pointer;transition:border-color .2s,background .2s}
+.ps .op>img{width:88px;height:111px;border-radius:13px;object-fit:cover}
+.ps .op strong{display:block;font:700 21px/1.2 "Playfair Display",serif;color:var(--pet)}
+.ps .op small{display:block;font-size:15px;line-height:1.4;color:var(--soft)}
+.ps .op .p{display:block;margin-top:5px;font-weight:800;font-size:19px;white-space:nowrap}
+.ps label input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ps .ch{width:32px;height:32px;border:2px solid var(--linea);border-radius:10px;display:grid;place-items:center}
+.ps .ch svg{width:20px;fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.ps .op.si{border-color:var(--pet);background:#EDF5F4}
+.ps :checked~.ch{background:var(--pet);border-color:var(--pet)}.ps :checked~.ch svg{opacity:1}
+.ps .op.foco,.ps .pl.foco{outline:3px solid var(--oro);outline-offset:3px}
+.ps .planes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ps .pl{position:relative;padding:14px 6px;border:2px solid var(--linea);border-radius:16px;background:#fff;text-align:center;cursor:pointer}
+.ps .pl strong{display:block;font-size:17px}.ps .pl b{display:block;margin:3px 0;font-weight:800;font-size:20px;white-space:nowrap}.ps .pl small{display:block;font-size:14px;line-height:1.35}
+.ps .pl.si{background:var(--pet);border-color:var(--pet);color:#fff}
+.ps .op.reg{border-color:var(--oro);background-color:#0F2238;background-image:linear-gradient(rgba(10,28,48,.62),rgba(10,28,48,.74)),url(img/regalo-noche.webp);background-position:center top;background-size:100% 100%,130%;background-repeat:no-repeat;background-origin:border-box}
+.ps .op.reg strong{color:#FFE1A0}.ps .op.reg small,.ps .op.reg .p{color:#fff}.ps .op.reg .ch{border-color:var(--oro)}.ps .op.reg :checked~.ch{background:var(--oro)}.ps .op.reg .ch svg{stroke:var(--menu)}.ps .op.reg.si{box-shadow:0 0 0 3px var(--pet)}
+.ps .tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:14px 4px 0;font-weight:700;font-size:17px}
+.ps .tot b{font:700 33px/1 "Playfair Display",serif;font-variant-numeric:lining-nums;white-space:nowrap}
+.ps .btn{width:100%;min-height:58px;margin-top:16px;font-size:19px}.ps .btn:disabled{background:#8b7c71;box-shadow:none;cursor:default}
+.ps .seg{margin:12px 0 0;text-align:center;font-size:15px;line-height:1.45;color:var(--soft)}.ps .seg b{color:var(--ink)}
+.ps .av{margin:14px 0 0;padding:13px 14px;border-radius:14px;background:var(--menu);color:#fff;font-size:15px;line-height:1.45;text-align:center}
+.ps .dosp{margin-top:16px;padding:18px 14px 16px;border-radius:20px;background:#FBF1E3;border:2px solid var(--oro)}
+.ps .dosp h3{font-size:24px;text-align:center}.ps .dosp>p{margin:6px 0 0;text-align:center;font-size:16px;line-height:1.4}
+.ps .paso{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:16px;background:#fff;border:2px solid var(--linea);color:var(--ink);text-decoration:none}
+.ps .paso i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--linea);color:var(--ink);font:800 19px Montserrat,sans-serif}
+.ps .paso b{display:block;font-size:17px;line-height:1.25}.ps .paso small{display:block;font-size:15px;color:var(--soft)}
+.ps .paso em{font-style:normal;font-weight:700;font-size:16px;color:var(--pet);text-decoration:underline;text-underline-offset:3px}
+.ps .paso.toca1{border-color:var(--pet);box-shadow:0 0 0 3px rgba(22,90,108,.18)}.ps .paso.toca1 i{background:var(--pet);color:#fff}.ps .paso.toca1 em{background:var(--pet);color:#fff;text-decoration:none;border-radius:12px;padding:12px 16px}
+.ps .paso.reg{border-color:var(--oro);background:linear-gradient(rgba(10,28,48,.66),rgba(10,28,48,.78)),url(img/regalo-noche.webp) center 30%/cover border-box #0F2238;color:#fff}.ps .paso.reg small{color:#fff}.ps .paso.reg b{color:#FFE1A0}.ps .paso.reg em{color:#FFE1A0}.ps .paso.reg.toca1 i,.ps .paso.reg.toca1 em{background:var(--oro);color:var(--menu)}
+.bar.fija{transition:transform .25s}.bar.fija.baja{transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility 0s .25s}
+.bar.fija .bl:empty,.bar.fija .bl[hidden]{display:none}.bar.fija .solo1{width:100%;max-width:460px;margin:0 auto}
+@media(max-width:360px){.ps .op{grid-template-columns:72px 1fr 30px;gap:10px}.ps .op>img{width:72px;height:94px}.ps .pl b,.ps .op .p{font-size:18px}.ps .tot b{font-size:28px}}
+.ps .cua{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 12px 10px 16px;border-radius:18px;border:2px solid var(--oro);background:linear-gradient(rgba(10,28,48,.66),rgba(10,28,48,.78)),url(img/regalo-noche.webp) center 30%/cover border-box #0F2238;color:#fff;font-weight:700;font-size:17px;line-height:1.25}
+.ps .cua div{display:flex;align-items:center;gap:6px}.ps .cua button{width:50px;height:50px;border:0;border-radius:14px;background:var(--oro);color:var(--menu);font:700 30px/1 Montserrat,sans-serif;cursor:pointer;touch-action:manipulation}.ps .cua button:disabled{opacity:.35;cursor:default}
+.ps .cua output{min-width:40px;text-align:center;font:700 32px/1 "Playfair Display",serif;font-variant-numeric:lining-nums;color:#FFE1A0}
+.ps .op.mas .p::after{content:" cada uno";font-weight:600;font-size:15px}
+/* Ventana corta: solo el regalo */
+.ps.sreg .yo,.ps.sreg .planes,.ps.sreg .op.reg .ch,.ps:not(.sreg) .tam{display:none!important}.ps.sreg .op.reg{grid-template-columns:88px 1fr;pointer-events:none;box-shadow:none}
+.tam{display:grid;grid-template-columns:56px 1fr 44px;gap:12px;align-items:center;width:100%;margin-top:10px;padding:10px 12px;border:2px solid var(--pet);border-radius:18px;background:#EDF5F4;color:var(--pet);font:700 18px/1.25 Montserrat,sans-serif;text-align:left;cursor:pointer}.tam img{width:56px;height:62px;border-radius:12px;object-fit:cover;object-position:72% 40%}.tam i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--pet);color:#fff;font:700 28px/1 Montserrat,sans-serif}
+.varios{display:block;width:100%;margin-top:12px;padding:10px;border:0;background:none;color:#FFE1A0;font:700 16px/1.35 Montserrat,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+/* La lista de pago se abre encima, en el mismo lugar */
+#lis{width:min(95vw,500px);max-width:none;max-height:97dvh;margin:auto;padding:0;border:0;border-radius:26px;background:#FFFDF7;overflow:auto;overscroll-behavior:contain}#lis::backdrop{background:rgba(18,40,50,.65)}
+#lis .ps{box-shadow:none;padding-top:20px}#lis .ps h2{text-align:left;padding-right:56px;min-height:46px;display:flex;align-items:center;margin-bottom:8px}
+#lix{position:absolute;right:14px;top:16px;z-index:2;width:48px;height:48px;border:0;border-radius:14px;background:var(--bg);color:var(--ink);font:600 24px/1 Montserrat,sans-serif;cursor:pointer}
+#lis .pie{position:sticky;bottom:0;z-index:1;margin:0 -18px;padding:10px 18px 14px;background:#FFFDF7}#lis .ps{padding-bottom:8px}#lis .pie .tot{margin-top:0}#lis .pie .btn{margin-top:10px}@media(max-width:600px){#lis .ps .op>img{height:84px}}
+/* Índice: las tres rayitas de arriba */
+.logo .men{margin-left:auto;flex:none;width:48px;height:48px;padding:0;border:2px solid var(--pet);border-radius:14px;background:#FFFDF7;display:grid;place-items:center;cursor:pointer}.men svg{width:26px;fill:none;stroke:var(--pet);stroke-width:2.6;stroke-linecap:round}
+#ind{width:min(92vw,400px);max-width:none;max-height:94dvh;margin:12px 12px auto auto;padding:14px;border:0;border-radius:24px;background:#FFFDF7;color:var(--ink);box-shadow:0 24px 50px rgba(20,30,40,.4)}#ind::backdrop{background:rgba(18,40,50,.6)}
+.indc{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 8px 8px;font:700 24px "Playfair Display",serif;color:var(--pet)}.indc button{width:48px;height:48px;border:0;border-radius:14px;background:var(--bg);color:var(--ink);font:600 24px/1 Montserrat,sans-serif;cursor:pointer}
+#ind a{display:flex;align-items:center;min-height:58px;margin-top:8px;padding:8px 18px;border:2px solid var(--linea);border-radius:16px;background:#fff;color:var(--ink);font-weight:700;font-size:18px;line-height:1.25;text-decoration:none}
+#ind a.nr,a.hgift{border-color:var(--oro);color:#FFE1A0;background:linear-gradient(rgba(10,28,48,.6),rgba(10,28,48,.72)),url(img/regalo-noche.webp) center 30%/cover border-box #0F2238}
+/* Precio en grande en la entrada */
+.pg{display:flex;margin-top:20px}.pg p{flex:1 1 auto;margin:0;font-weight:700;font-size:17px;line-height:1.3;color:var(--ink)}.pg p+p{padding-left:16px;margin-left:16px;border-left:2px solid var(--oro)}
+.pg b{display:block;font:700 clamp(29px,9.4vw,54px)/1.1 "Playfair Display",serif;font-variant-numeric:lining-nums;color:var(--pet);white-space:nowrap}.pg+.ctas{margin-top:18px}@media(max-width:600px){.pg+.ctas .btn{width:100%}.pg.lar b{font-size:7.6vw}}@media(max-width:350px){.pg p+p{padding-left:10px;margin-left:10px}.pg b{font-size:8.2vw}.pg.lar b{font-size:6.8vw}}
+@media(max-width:400px){.logo{gap:10px;font-size:27px}.logo img{width:46px}}@media(max-width:340px){.logo{font-size:23px}}
 /* Fondos que esperan hasta que la persona se acerca */
 .esp :is(.ph:not(.hero),.ad,.vbox,.wkc,.camino,.abrir,.lee,.pr.re):not(.cerca),.esp :is(.ph:not(.hero),.ad,.vbox,.wkc,.camino,.abrir,.lee,.pr.re):not(.cerca)::before{background-image:none!important}
 </style>
@@ -508,14 +568,15 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
 
 <header class="band hero ph">
  <div class="wrap">
-  <div class="logo"><img src="img/logo-isotipo.png" alt="">Refugio Diario</div>
+  <div class="logo"><img src="img/logo-isotipo.png" alt="">Refugio Diario<button class="men" id="men" type="button" aria-label="Abrir el índice" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div>
   <div class="greg ver-reg">
    <p class="lab">para regalar</p>
    <h1>Regala un año de calma <i class="solo-nav">esta Navidad</i></h1>
    <img class="cof" src="img/regalo-cofre.webp" alt="El cofre que abre quien recibe el regalo">
    <p class="lead">Quien lo recibe vive un juego corto, abre un cofre y encuentra una carta tuya y un año de Refugio Diario.</p>
    <p class="pz"><s class="solo-reg" data-pl="n">USD 13</s><span data-pl="a">USD <span class="rp">10</span></span><small><span class="usdch" hidden>USD <span class="rp">10</span> · </span>Un solo pago, no se renueva</small></p>
-   <a class="btn gold gre" href="https://app.sanatumentte.net/regalar/">Pagar ya</a>
+   <a class="btn gold pagareg" href="#precio">Pagar ya</a>
+   <button type="button" class="varios">Quiero regalar varios</button>
    <a class="btn mas" href="#regalo">Quiero más información</a>
    <p class="seg">Pagas en Hotmart con tu correo y enseguida preparas los nombres y tu carta. <b>El año empieza cuando esa persona lo activa</b><span class="solo-nav">, así que puedes comprarlo hoy y entregarlo en Navidad</span>.</p>
    <p class="seg med">En Colombia: PSE, Nequi, Bancolombia, tarjeta o PayPal. Otros países: tarjeta o PayPal.</p>
@@ -526,17 +587,11 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
     <p class="lab">pausa diaria de fe y calma</p>
     <h1>Cuando tu mente no descansa, <i>vuelve a tu refugio.</i></h1>
     <p class="lead">Una pausa de 3 a 8 minutos al día para cuidar tu bienestar emocional desde la fe, con la voz de <a href="#camila" style="color:var(--pet);font-weight:700">Camila Salazar Ramírez</a>, psicóloga cristiana.</p>
-    <div class="hprice">
-     <a class="hp1 go" href="#precio"><small><span class="solo-nav">lanzamiento · </span>plan anual</small><s class="solo-nav">USD 12</s><b>USD <span class="ap">9</span></b><em>Elegir anual</em></a>
-     <a class="hp1 hp2 gomes" href="#precio"><small>o plan mensual</small><b>desde USD 2</b><em>Elegir mensual</em></a>
-    </div>
-    <div class="opa opah"><small>¿Cómo quieres pagar el año?</small><div class="sw" role="radiogroup" aria-label="Forma de pago del año"><button type="button" role="radio" aria-checked="true" data-m="unico">Pago único</button><button type="button" role="radio" aria-checked="false" data-m="auto">Automático</button></div><p class="ds" data-m="unico"><b>Pago único.</b> PSE, Nequi, Bancolombia, tarjeta o PayPal. No se renueva solo: te avisamos antes de que termine.</p><p class="ds" data-m="auto" hidden><b>Renovación automática.</b> Tarjeta o PayPal. <span class="solo-nav">Después del primer año se renueva a USD 12. </span><span class="solo-normal">Se renueva cada año. </span>Cancelas cuando quieras.</p></div>
-    <div class="cdp solo-nav"><small>El precio anual de USD 9 termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div>
+    <div class="pg"><p><b data-p="mes">USD 2</b>al mes</p><p><b data-p="anual">USD 12</b>al año</p></div>
     <div class="ctas">
-     <a class="btn go" href="#semana">Empezar mi Refugio</a>
-     <small>Cancelas cuando quieras<span class="solo-nav"> · precio hasta el 25 de diciembre</span></small>
+     <a class="btn go" href="#precio">Empezar mi Refugio</a>
     </div>
-    <a class="hgift" id="hreg" href="#regalo"><span class="solo-nav">Regálalo esta Navidad · <span data-pl="a"><span class="rp">10</span> USD</span></span><span class="solo-normal">Regala un año</span></a>
+    <a class="hgift abrereg" id="hreg" href="#precio"><span class="solo-nav">Regálalo esta Navidad · <span data-pl="a"><span class="rp">10</span> USD</span></span><span class="solo-normal">Regala un año</span></a>
    </div>
    <div class="stage" aria-label="Pantallas de la app">
     <div class="halo"></div>
@@ -566,7 +621,7 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
   </div>
   <div class="snav"><button type="button" id="tp" aria-label="Anterior">‹</button><button type="button" id="tn" aria-label="Siguiente">›</button></div>
   <div class="dem"><p>¿Quieres verlo completo antes de regalarlo?</p><div><a class="btn" href="ver-regalar/index.html" data-ver="regalar">Ver cómo lo preparas</a><a class="btn" href="ver-recibir/index.html" data-ver="recibir">Ver lo que va a vivir</a></div></div>
-  <div class="gfin"><div><b><s class="solo-reg" data-pl="n">USD 13</s> <span data-pl="a">USD <span class="rp">10</span></span></b><small>El juego, tu carta y un año completo. Un solo pago, no se renueva.</small><div class="cdp solo-nav"><small>El precio de <span data-pl="a">USD 10</span> termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div></div><a class="btn gold gre" href="https://app.sanatumentte.net/regalar/">Quiero regalarlo</a></div>
+  <div class="gfin"><div><b><s class="solo-reg" data-pl="n">USD 13</s> <span data-pl="a">USD <span class="rp">10</span></span></b><small>El juego, tu carta y un año completo. Un solo pago, no se renueva.</small><div class="cdp solo-nav"><small>El precio de <span data-pl="a">USD 10</span> termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div></div><a class="btn gold gre abrereg" href="#precio">Quiero regalarlo</a></div>
  </div>
 </section>
 
@@ -585,7 +640,7 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
   <h2>Lo que vas a encontrar <i>en Refugio Diario</i></h2>
   <p class="lead">Audios, versículos y ejercicios cortos que unen la psicología con la Palabra de Dios. Toca un tema y mira qué trae.</p></div>
   <div class="sel"><div class="chips" id="chips" role="tablist" aria-label="Temas"></div><div class="ad panel" id="ads" role="tabpanel" aria-live="polite"></div></div>
-  <div class="adcta"><a class="btn gold go" href="#semana">Empezar mi Refugio</a></div>
+  <div class="adcta"><a class="btn gold go" href="#precio">Empezar mi Refugio</a></div>
  </div>
 </section>
 
@@ -637,17 +692,33 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
 </section>
 
 </div>
-<section class="band price" id="precio">
- <div class="wrap">
-  <div class="center"><p class="lab">precios</p><h2>Elige <i>cómo empezar</i></h2><p class="lead solo-nav">Precio de lanzamiento hasta el 25 de diciembre.</p></div>
-  <div class="tres">
-   <div class="pr re"><span class="cinta solo-nav">Lanzamiento</span><h3>Un año para mí</h3><p class="n"><small>USD</small><span class="ap">9</span></p><p class="d"><span class="solo-nav"><s>USD 12</s> · El primer año</span><span class="solo-normal">Al año</span></p><div class="cdp solo-nav"><small>Este precio termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div><div class="t opa"><div class="sw" role="radiogroup" aria-label="Forma de pago"><button type="button" role="radio" aria-checked="true" data-m="unico">Pago único</button><button type="button" role="radio" aria-checked="false" data-m="auto">Automático</button></div><p class="ds" data-m="unico"><b>Pago único.</b> PSE, Nequi, Bancolombia, tarjeta o PayPal. No se renueva solo: te avisamos antes de que termine.</p><p class="ds" data-m="auto" hidden><b>Renovación automática.</b> Tarjeta o PayPal. <span class="solo-nav">Después del primer año se renueva a USD 12. </span><span class="solo-normal">Se renueva cada año. </span>Cancelas cuando quieras.</p></div><a class="btn gold go goa" href="#precio">Quiero mi año</a></div>
-   <div class="pr"><h3>Mes a mes</h3><p class="n"><small>desde USD</small>2</p><p class="d">Al mes</p><p class="t">Pagas solo el mes. Cancelas cuando quieras.</p><a class="btn gomes" href="#precio">Empezar por un mes</a></div>
-   <div class="pr"><span class="cinta">Para regalar</span><h3>Regala un año</h3><p class="n" data-pl="a"><small>USD</small><span class="rp">10</span></p><p class="d"><span class="solo-reg"><s data-pl="n">USD 13</s> · </span>Un solo pago</p><div class="cdp solo-nav"><small>Este precio termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div><p class="t">El juego, tu carta y un año completo de Refugio Diario. No se renueva.</p><a class="btn gre" href="https://app.sanatumentte.net/regalar/">Quiero regalarlo</a></div>
+<section class="band price paga ph" id="precio">
+ <div class="ps" id="ps">
+  <h2 id="ptl">¿Para quién es?</h2>
+  <label class="op yo"><img src="img/pago-para-mi.webp" alt="" decoding="async" fetchpriority="low"><span><strong>Para mí</strong><small>Mi pausa diaria de fe y calma</small></span><input autocomplete="off" type="checkbox" id="pmi" aria-label="Para mí" aria-controls="pls"><span class="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11"/></svg></span></label>
+  <div class="planes" id="pls" role="radiogroup" aria-label="Plan para mí" hidden>
+   <label class="pl"><input autocomplete="off" type="radio" name="pl" id="pan" checked><strong>Anual</strong><b data-p="anual">USD 12</b><small>Un solo pago</small></label>
+   <label class="pl"><input autocomplete="off" type="radio" name="pl" id="pme"><strong>Mensual</strong><b data-p="mes">USD 2</b><small>Se cobra cada mes</small></label>
   </div>
-  <div class="why solo"><p class="lab">¿por qué tan económico?</p><h2>Porque esta app nació para ayudarte a <i>vivir con sentido</i></h2>
+  <label class="op reg"><img src="img/pago-regalo.webp" alt="" decoding="async" fetchpriority="low"><span><strong>Para regalar</strong><small>Un año, con juego y carta</small><span class="p" data-p="regalo1">USD 13</span></span><input autocomplete="off" type="checkbox" id="pre" aria-label="Para regalar, un año con juego y carta" aria-controls="pcu"><span class="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11"/></svg></span></label>
+  <div class="cua" id="pcu" role="group" aria-label="Cantidad de regalos" hidden><span>¿Cuántos regalos?</span><div><button type="button" id="pmn" aria-label="Quitar un regalo">−</button><output id="pcn" aria-live="polite">1</output><button type="button" id="pms" aria-label="Sumar un regalo">+</button></div></div>
+  <button type="button" class="tam" id="pta"><img src="img/pago-para-mi.webp" alt=""><span>También quiero uno para mí</span><i aria-hidden="true">+</i></button>
+  <p class="seg" id="pse"></p>
+  <div class="pie"><div class="tot" id="ptt" aria-live="polite" hidden><span>Total hoy</span><b id="pto"></b></div>
+  <button class="btn" type="button" id="pbt" disabled>Elige una opción</button></div>
+  <div class="dosp" id="pdos" tabindex="-1" hidden>
+   <h3>Son dos pagos</h3><p id="pdt"></p>
+   <a class="paso" id="pp1" target="_blank" rel="noopener"><i>1</i><span><b>Mi mes</b><small data-p="mes">USD 2</small></span><em>Pagar</em></a>
+   <a class="paso reg" id="pp2" target="_blank" rel="noopener"><i>2</i><span><b>Mi regalo</b><small data-p="regalo1">USD 13</small></span><em>Pagar</em></a>
+  </div>
+  <p class="av" id="pav" role="status" hidden></p>
+ </div>
+</section>
+<section class="band price">
+ <div class="wrap">
+  <div class="why solo" style="margin-top:0"><p class="lab">¿por qué tan económico?</p><h2>Porque esta app nació para ayudarte a <i>vivir con sentido</i></h2>
    <p>Refugio Diario no nació para vender. Nació porque muchas personas viven cansadas, ansiosas o sin rumbo, y quieren volver a Dios y a sí mismas, pero no saben por dónde empezar.</p>
-   <p>Quiero que <b>el precio nunca sea la razón</b> para no cuidar tu mente y tu corazón. Por eso su precio normal es desde USD 2 al mes o USD 12 al año.</p>
+   <p>Quiero que <b>el precio nunca sea la razón</b> para no cuidar tu mente y tu corazón. Por eso su precio es <span data-p="mes">USD 2</span> al mes o <span data-p="anual">USD 12</span> al año.</p>
    <div class="sign"><img src="img/camila-recorte.webp" alt="" loading="lazy" style="aspect-ratio:658/900">Camila Salazar Ramírez</div></div>
  </div>
 </section>
@@ -658,11 +729,11 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
   <h2>Lo que <i>quizás te preguntas</i></h2></div>
   <div class="faqs">
    <details><summary>¿Cómo entro a Refugio Diario?</summary><p>Al terminar el pago escribes tu correo y entras de una vez. Otro día, abres app.sanatumentte.net en tu celular o computador y escribes ese mismo correo: te llega un código de 6 números, sin contraseñas. Puedes dejarla en tu pantalla de inicio como una app.</p></details>
-   <details><summary>¿Cuándo me cobran?</summary><p>Al pagar. El plan mensual se cobra cada mes, desde 2 USD según tu país, hasta que canceles. En el plan anual (<span class="solo-nav">9 USD el primer año con el precio de lanzamiento, hasta el 25 de diciembre</span><span class="solo-normal">12 USD al año</span>) eliges: renovación automática cada año, que cancelas cuando quieras, o un pago único por un año, sin cobros automáticos. Con el pago único te avisamos por correo antes de que termine tu año.</p></details>
+   <details><summary>¿Cuándo me cobran?</summary><p>Al pagar. El plan mensual (<span data-p="mes">USD 2</span>) se cobra cada mes, hasta que canceles. El plan anual (<span data-p="anual">USD 12</span>) es un solo pago por un año y no se renueva solo: te avisamos por correo antes de que termine.</p></details>
    <details><summary>¿Cómo cancelo?</summary><p>Cuando quieras, desde tu cuenta de Hotmart, en tus suscripciones. No se te vuelve a cobrar y sigues entrando hasta la fecha del siguiente cobro.</p></details>
    <details><summary>¿Cómo funciona el regalo?</summary><p>Pagas, escribes tu correo y de una vez preparas los nombres y tu carta. Quien lo recibe juega un camino corto, abre su cofre, lee tu carta y activa su año con su propio correo.</p></details>
-   <details><summary>¿Desde cuándo cuenta el año de regalo?</summary><p>Desde el día en que la persona lo activa, no desde el día en que lo compras. Puedes comprarlo hoy y entregarlo el 24. Al terminar el año no se cobra nada.</p></details>
-   <details><summary>¿Puedo pagar desde mi país?</summary><p>Sí. En Colombia, el plan anual con pago único y el regalo se pagan con PSE, Nequi, Bancolombia, tarjeta débito o crédito, o PayPal. El plan mensual, la renovación automática y los pagos desde otros países se hacen con tarjeta o PayPal. Tu banco lo convierte a tu moneda.</p></details>
+   <details><summary>¿Desde cuándo cuenta el año de regalo?</summary><p>Desde el día en que la persona lo activa, no desde el día en que lo compras. Puedes comprarlo hoy y entregarlo cuando quieras. Al terminar el año no se cobra nada.</p></details>
+   <details><summary>¿Puedo pagar desde mi país?</summary><p>Sí. En Colombia, el plan anual con pago único y el regalo se pagan con PSE, Nequi, Bancolombia, tarjeta débito o crédito, o PayPal. El plan mensual y los pagos desde otros países se hacen con tarjeta o PayPal. Tu banco lo convierte a tu moneda.</p></details>
    <details><summary>¿Esto es terapia?</summary><p>No. Es un acompañamiento de fe y bienestar emocional; no reemplaza la atención profesional.</p></details>
   </div>
  </div>
@@ -673,23 +744,20 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
  <div class="fcont"><span>Escríbenos: <a href="mailto:sanatumentte@gmail.com?subject=Refugio%20Diario">sanatumentte@gmail.com</a></span><a id="fterm">Términos</a><a id="fpriv">Privacidad</a></div>
 </footer>
 
+<dialog id="lis" aria-label="¿Para quién es?"><button type="button" id="lix" aria-label="Cerrar">×</button></dialog>
+<dialog id="ind" aria-label="Índice de la página"><div class="indc">Índice<button type="button" id="inx" aria-label="Cerrar">×</button></div>
+<a href="#semana">Así empieza tu camino</a><a class="nr" href="#regalo">Cómo es el regalo</a><a href="#camila">Quién es Camila</a><a href="#precio">Precios y pago</a><a href="#preguntas">Preguntas frecuentes</a></dialog>
 <dialog id="vis" aria-labelledby="vt"><div class="vc"><b id="vt"></b><button type="button" id="vx">Cerrar</button></div><div class="vb" id="vb"></div></dialog>
-<div class="bar ver-reg"><div class="wrap"><div class="bl"><small>Para regalar<span class="solo-nav"> · termina en <i data-t="d" style="font-style:normal">00</i>d <i data-t="h" style="font-style:normal">00</i>:<i data-t="m" style="font-style:normal">00</i>:<i data-t="s" style="font-style:normal">00</i></span></small><s class="solo-reg" data-pl="n">USD 13</s><b data-pl="a">USD <span class="rp">10</span></b><em>un solo pago</em></div><a class="btn gold gre" href="https://app.sanatumentte.net/regalar/">Pagar ya</a></div></div>
-<div class="bar ver-yo"><div class="wrap">
- <div class="bl solo-nav"><small>Anual · <span class="lgt">hasta el 25 dic</span><span class="smt">termina en <i data-t="d" style="font-style:normal">00</i>d <i data-t="h" style="font-style:normal">00</i>:<i data-t="m" style="font-style:normal">00</i>:<i data-t="s" style="font-style:normal">00</i></span></small><s>USD 12</s><b>USD 9</b><em>el primer año</em></div>
- <div class="bl solo-normal"><small>Plan anual</small><b>USD 12</b><em>al año</em></div>
- <span class="cd bcd solo-nav" aria-label="Tiempo que queda del precio de lanzamiento"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span>
- <a class="btn gold go" href="#precio"><span class="lg">Empezar mi Refugio</span><span class="sm">Empezar</span></a>
-</div><div class="wrap opa opab"><div class="sw" role="radiogroup" aria-label="Forma de pago del año"><button type="button" role="radio" aria-checked="true" data-m="unico">Pago único · PSE, Nequi</button><button type="button" role="radio" aria-checked="false" data-m="auto">Automático</button></div></div></div>
+<div class="bar fija baja" id="bar"><div class="wrap"><div class="bl" id="bbl" hidden><small id="bq"></small><b id="bt"></b></div><button class="btn gold solo1" type="button" id="bb">Empezar mi Refugio</button></div></div>
 
 <script>
 {
-// Enlaces de pago (Hotmart): cambia lo que está entre [corchetes] por el enlace real (https://...).
-const PAGO = { mes: "https://pay.hotmart.com/D108909123T?off=kfp26jlx", ano: "https://pay.hotmart.com/D108909123T?off=p7oats02&offDiscount=FUNDADORANUAL", unico: "https://pay.hotmart.com/W109115729T?off=ba7xafnr" };
-if(!NAVIDAD){PAGO.ano=PAGO.ano.replace("&offDiscount=FUNDADORANUAL","");PAGO.unico=PAGO.unico.replace("ba7xafnr","f0kstmfh");} // el precio de lanzamiento se quita solo después del 25 de diciembre
-// Origen de la venta: si la persona llega con ?src=NOMBRE, la marca pasa a los dos enlaces de pago (mensual y anual).
-const SRC = new URLSearchParams(location.search).get('src');
-if(SRC && /^[\w-]{1,30}$/.test(SRC)) for(const k in PAGO){ if(!/^https:\/\/pay\.hotmart\.com\//.test(PAGO[k])) continue; const u = new URL(PAGO[k]); u.searchParams.set('src', SRC); PAGO[k] = u.toString(); }
+// Enlaces de pago (Hotmart). regalo2 a regalo5 = precios por cantidad del mismo producto del regalo; juntos1 a juntos5 = producto «Mi año + regalos». Pendientes de crear en Hotmart: en línea, el contador solo llega hasta la última cantidad que tenga enlace, y sin «juntos» se avisa que son dos pagos.
+const PAGO={anual:'https://pay.hotmart.com/W109115729T?off=f0kstmfh',mes:'https://pay.hotmart.com/D108909123T?off=kfp26jlx',regalo1:'https://pay.hotmart.com/J109006651O?off=ahgk8fj3',regalo2:'https://pay.hotmart.com/J109006651O?off=mqy5ye5w',regalo3:'https://pay.hotmart.com/J109006651O?off=zog477io',regalo4:'https://pay.hotmart.com/J109006651O?off=yiyyrubz',regalo5:'https://pay.hotmart.com/J109006651O?off=7h3vmdll',juntos1:'https://pay.hotmart.com/G109230094S?off=d05h454z',juntos2:'https://pay.hotmart.com/G109230094S?off=70szu8ua',juntos3:'https://pay.hotmart.com/G109230094S?off=g9zc2r81',juntos4:'https://pay.hotmart.com/G109230094S?off=qdzqpshz',juntos5:'https://pay.hotmart.com/G109230094S?off=5p8pp4zl'};
+const BORRADOR=!location.hostname.endsWith('sanatumentte.net'),Q=new URLSearchParams(location.search);
+// Origen de la venta: si la persona llega con ?src=NOMBRE, la marca pasa a todos los enlaces de pago.
+const SRC=/^[\w-]{1,30}$/.test(Q.get('src')||'')?Q.get('src'):'';
+if(SRC)for(const k in PAGO)if(PAGO[k])PAGO[k]+='&src='+SRC;
 // Video: enlace de YouTube o ruta del .mp4 (por ejemplo "video/refugio.mp4").
 const VIDEO = "[ENLACE DEL VIDEO DE YOUTUBE o ruta del archivo .mp4]";
 // Pie de página: enlaces legales.
@@ -775,35 +843,105 @@ $('wk').innerHTML=D.map((t,i)=>i<6?`<div class="day"><i>${i+1}</i><span><b>Día 
 const M=[["semana-1.webp","Más que metas: para qué vives"],["semana-2.webp","Lo que Dios ya puso en tus manos"],["semana-3.webp","No menosprecies los pasos pequeños"],["semana-4.webp","Cuando el camino cambia de rumbo"]];
 $('month').innerHTML=M.map((w,i)=>`<div class="wkc" style="--img:url(img/${w[0]})"><small>Semana ${i+1}</small><b>${w[1]}</b></div>`).join('');
 
-// Precios y enlaces: regalo, anual y mensual
-document.querySelectorAll('.rp').forEach(x=>x.textContent=REGNAV?'10':'13');document.querySelectorAll('.ap').forEach(x=>x.textContent=NAVIDAD?'9':'12');
-document.querySelectorAll('a.go').forEach(a=>a.href=PAGO.ano);document.querySelectorAll('a.goa').forEach(a=>a.href=PAGO.unico);
-// Precio del regalo en la moneda de cada país: el valor que cobra Hotmart. Lo lee cada 4 horas la tarea «Precios de Hotmart por pais» (repositorio psi-sanatumentte) y queda en la rama precios.
-// El país sale de la zona horaria del celular. Sin país, sin lectura o con más de 14 horas: se queda en USD.
-(async()=>{const Z={Bogota:'CO',Lima:'PE',Santiago:'CL',Punta_Arenas:'CL',Coyhaique:'CL',Easter:'CL',La_Paz:'BO',Guatemala:'GT'};
- 'Mexico_City Cancun Merida Monterrey Matamoros Chihuahua Ciudad_Juarez Ojinaga Mazatlan Bahia_Banderas Hermosillo Tijuana'.split(' ').forEach(z=>Z[z]='MX');
- const F={CO:['$','COP','.'],PE:['S/ ','',','],MX:['$','MXN',','],CL:['$','CLP','.'],BO:['Bs ','',','],GT:['Q ','',',']};
- try{const prueba=!location.hostname.endsWith('sanatumentte.net')&&new URLSearchParams(location.search).get('pais'); // ?pais= solo funciona en el borrador
-  const c=prueba||Z[Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop()];if(!F[c])return;
+document.querySelectorAll('.rp').forEach(x=>x.textContent='13');
+// ---------- Pago simple: «¿Para quién es?»
+const MREG=document.documentElement.classList.contains('mregalo'),todos=(q,f)=>document.querySelectorAll(q).forEach(f);
+const cant=n=>n>1?n+' regalos':'un regalo',DATOS={anual:[12,'Plan anual pago único'],mes:[2,'Plan mensual']};
+for(let n=1;n<6;n++){DATOS['regalo'+n]=[13*n,n>1?n+' regalos':'Regalo'];DATOS['juntos'+n]=[12+13*n,'Mi año + '+cant(n)]}
+let N=1,MAXN=1;while(MAXN<5&&(BORRADOR||PAGO['regalo'+(MAXN+1)]))MAXN++;
+// Precios: USD mientras no haya lectura del país. El valor es siempre el que cobra Hotmart, nunca calculado.
+let P=Object.fromEntries(Object.entries(DATOS).map(([k,v])=>[k,v[0]])),fmt=v=>'USD '+v,ent=v=>v,mon='',CO=false;
+const hayJuntos=()=>BORRADOR||!!PAGO['juntos'+N];
+const eleccion=()=>{const m=$('pmi').checked,r=$('pre').checked,mes=$('pme').checked;
+ return {m,r,mes:m&&mes,claves:m&&r?(!mes&&hayJuntos()?['juntos'+N]:[mes?'mes':'anual','regalo'+N]):m?[mes?'mes':'anual']:r?['regalo'+N]:[]}};
+const total=c=>c.reduce((a,k)=>a+ent(P[k]),0);
+const conMon=v=>fmt(v)+(mon?`<span class="mon">${mon}</span>`:'');
+const pinta=()=>{const e=eleccion(),n=e.claves.length,dos=n===2;
+ $('pls').hidden=!e.m;$('pcu').hidden=!e.r||MAXN<2;$('pcn').textContent=N;$('pre').closest('label').classList.toggle('mas',N>1);$('pmn').disabled=N<2;$('pms').disabled=N>=MAXN;$('ptt').hidden=!n;$('pto').innerHTML=conMon(total(e.claves));
+ todos('.ps label',l=>l.classList.toggle('si',l.querySelector('input').checked));
+ $('pbt').disabled=!n;$('pbt').textContent=n?'Pagar':'Elige una opción';$('pbt').hidden=!$('pdos').hidden;
+ $('pse').innerHTML=!n?'':(dos?'<b>Son dos pagos:</b> primero '+(e.mes?'tu mes':'tu año')+(N>1?' y después los '+N+' regalos.':' y después el regalo.'):e.mes?'Se cobra <b>'+fmt(P.mes)+' cada mes</b>. Cancelas cuando quieras.':'<b>Un solo pago.</b> No se renueva solo.')
+  +(dos?'':'<br>'+(CO&&!e.mes?'PSE, Nequi, Bancolombia, tarjeta o PayPal.':'Tarjeta o PayPal.'));
+ $('pav').hidden=true;
+ // Barra fija: sin elegir, un solo botón; con algo elegido, su total
+ $('bbl').hidden=!n;$('bb').classList.toggle('solo1',!n);$('bb').textContent=n?'Pagar':'Empezar mi Refugio';
+ $('bq').textContent=e.m&&e.r?((e.mes?'Mi mes + ':'Mi año + ')+cant(N)):e.r?(N>1?N+' regalos':'Para regalar un año'):e.mes?'Para mí · cada mes':'Para mí · un año';$('bt').textContent=n?fmt(total(e.claves)):'';};
+// La pantalla de después de pagar lee qué se compró (plan|regalos|dos si son dos pagos); dura un día
+const PASO2=Q.get('paso')==='2';
+const anota=k=>{const dos=!$('pdos').hidden,e=eleccion(),n=+(k.match(/\d$/)||[0])[0],p=/^juntos/.test(k)||k==='anual'?'anual':k==='mes'?'mes':'';
+ document.cookie='refugio-pago='+(PASO2&&/^regalo/.test(k)?(Q.get('de')==='anual'?'anual':'mes')+'|'+n+'|dos':dos?(e.mes?'mes':'anual')+'|'+N+'|dos':p+'|'+n+'|')+';path=/;max-age=86400;SameSite=Lax'+(BORRADOR?'':';domain=.sanatumentte.net;Secure')};
+const mide=k=>{anota(k);if(window.fbq)fbq('track','InitiateCheckout',{value:DATOS[k][0],currency:'USD',content_name:DATOS[k][1]})};
+const avisa=k=>{$('pav').textContent='Muestra: aquí se abrirá Hotmart con «'+DATOS[k][1]+'», en un solo pago.';$('pav').hidden=false;$('pav').scrollIntoView({block:'nearest'})};
+const abre=k=>{if(!PAGO[k])return avisa(k);mide(k);location.href=PAGO[k]};
+// Dos compras (el mes se cobra cada mes y no cabe con el regalo): se avisa antes de pagar y se recuerda cuál falta
+const guarda=v=>{try{v?sessionStorage.setItem('refugio-dos',v):sessionStorage.removeItem('refugio-dos')}catch(e){}},guardado=()=>{try{return sessionStorage.getItem('refugio-dos')||''}catch(e){return ''}};
+const dosPagos=hecho=>{const k=eleccion().claves[0],a=k==='anual';$('pdos').hidden=false;
+ $('pp1').href=PAGO[k];$('pp1').dataset.k=k;const kr='regalo'+N;$('pp2').href=PAGO[kr]||'#';$('pp2').dataset.k=kr;
+ $('pp2').querySelector('b').textContent=N>1?'Mis '+N+' regalos':'Mi regalo';const s2=$('pp2').querySelector('small');s2.dataset.p=kr;s2.textContent=fmt(P[kr]);
+ $('pp1').querySelector('b').textContent=a?'Mi año':'Mi mes';const sm=$('pp1').querySelector('small');sm.dataset.p=k;sm.textContent=fmt(P[k]);
+ $('pp1').classList.toggle('toca1',!hecho);$('pp2').classList.toggle('toca1',!!hecho);
+ $('pdt').innerHTML=hecho?'¿Ya pagaste '+(a?'tu año':'tu mes')+'? <b>Ahora paga '+(N>1?'tus regalos':'tu regalo')+'.</b>':'Paga el 1. Después <b>vuelve aquí</b> y paga el 2.';pinta()};
+$('pp1').addEventListener('click',()=>{const k=$('pp1').dataset.k;mide(k);guarda(k+'|'+N);setTimeout(()=>{dosPagos(true);verDos()},400)});
+$('pp2').addEventListener('click',e=>{const k=$('pp2').dataset.k;if(!PAGO[k]){e.preventDefault();avisa(k);return}mide(k);guarda('')});
+const suma=d=>{N=Math.min(MAXN,Math.max(1,N+d));$('pdos').hidden=true;guarda('');pinta()};$('pmn').onclick=()=>suma(-1);$('pms').onclick=()=>suma(1);
+['pmi','pre','pan','pme'].forEach(i=>{const x=$(i);x.addEventListener('change',()=>{$('pdos').hidden=true;guarda('');if(i==='pre'&&!x.checked)N=1;pinta()});
+ x.addEventListener('focus',()=>x.closest('label').classList.toggle('foco',x.matches(':focus-visible')));x.addEventListener('blur',()=>x.closest('label').classList.remove('foco'))});
+// Baja solo la página (scrollIntoView también correría la foto de fondo)
+const irA=(x,arriba)=>scrollTo({top:x.getBoundingClientRect().top+scrollY-arriba}),verDos=()=>{abrir();$('lis').scrollTo({top:$('lis').scrollHeight,behavior:'smooth'})};
+const pagar=()=>{const c=eleccion().claves;if(c.length===2){dosPagos(false);verDos();$('pdos').focus({preventScroll:true})}else if(c.length)abre(c[0])};
+$('pbt').onclick=pagar;
+// La lista se abre ahí mismo; al cerrar vuelve a su sitio en la página
+const abrir=()=>{if($('lis').open)return;$('lis').append($('ps'));$('lis').showModal();$('lis').scrollTop=0};
+// Modo regalo: solo el regalo, su contador y «Pagar»; si la persona cierra sin pagar, no queda nada marcado
+const modo=r=>{$('ps').classList.toggle('sreg',r);$('ptl').textContent=r?'Regala un año':'¿Para quién es?';$('lis').setAttribute('aria-label',$('ptl').textContent)};
+const abrirRegalo=n=>{$('pmi').checked=false;$('pre').checked=true;N=Math.min(MAXN,n);$('pdos').hidden=true;guarda('');modo(true);pinta();abrir()};
+$('pta').onclick=()=>{modo(false);$('pmi').checked=true;pinta();$('lis').scrollTop=0};
+const cerrar=()=>{if($('ps').classList.contains('sreg')){modo(false);$('pre').checked=MREG;N=1;pinta()}if($('lis').open)$('lis').close();$('precio').append($('ps'))};
+$('lis').addEventListener('close',()=>{if(!$('lis').open)cerrar()});$('lis').addEventListener('cancel',e=>{e.preventDefault();cerrar()});$('lix').onclick=cerrar;
+$('lis').addEventListener('click',e=>{if(e.target===$('lis'))cerrar()});
+$('bb').onclick=()=>{const c=eleccion().claves;if(c.length!==1||!PAGO[c[0]])abrir();if(c.length)pagar()};
+// Índice
+$('men').onclick=()=>$('ind').showModal();$('inx').onclick=()=>$('ind').close();
+$('ind').addEventListener('click',e=>{if(e.target===$('ind'))$('ind').close();const a=e.target.closest('a');if(!a)return;e.preventDefault();$('ind').close();a.hash==='#precio'?abrir():irA(document.querySelector(a.hash),0)});
+// «Empezar mi Refugio»: abre la lista con «Para mí» ya marcado
+todos('a.go',a=>a.addEventListener('click',e=>{e.preventDefault();if(!eleccion().claves.length){$('pmi').checked=true;pinta()}abrir()}));
+// Desde un anuncio de regalo: «Para regalar» ya marcado, y «Pagar ya» va directo al pago
+if(MREG)$('pre').checked=true;
+todos('a.pagareg',a=>{a.href=PAGO.regalo1;a.addEventListener('click',()=>mide('regalo1'))});
+// Botones de regalar: abren la ventana corta con el contador. Mientras no existan los precios por cantidad, van directo al pago de un regalo
+todos('a.abrereg',a=>{a.href=PAGO.regalo1;a.addEventListener('click',e=>{if(MAXN<2){mide('regalo1');return}e.preventDefault();abrirRegalo(1)})});
+todos('.varios',b=>{b.hidden=MAXN<2;b.onclick=()=>abrirRegalo(2)});
+// «?paso=2»: ya pagó su mes y viene de la pantalla de después de pagar; se abre solo lo que falta, el regalo
+if(PASO2){guarda('');$('pta').style.display='none';addEventListener('load',()=>abrirRegalo(Math.max(1,+Q.get('n')||1)))}
+{const [g,n]=guardado().split('|');if(+n>1)N=Math.min(MAXN,+n);if(g==='mes'||g==='anual'){$('pmi').checked=$('pre').checked=true;$(g==='mes'?'pme':'pan').checked=true;if(eleccion().claves.length===2){dosPagos(true);addEventListener('load',verDos)}}}
+pinta();addEventListener('pageshow',pinta);
+// La barra se esconde si ya se ve el bloque de pago o el botón de la entrada
+{const ve=new Map(),ob=new IntersectionObserver(es=>{es.forEach(x=>ve.set(x.target,x.isIntersecting));$('bar').classList.toggle('baja',[...ve.values()].some(Boolean))});
+ ob.observe($('ps'));ob.observe(document.querySelector(MREG?'.greg .pagareg':'.htext .go'))}
+// Moneda según la ubicación (zona horaria del celular, sin pedir permiso). Lo lee cada 4 horas la tarea «Precios de Hotmart por pais» (repositorio psi-sanatumentte, rama precios).
+// Sin país, sin lectura o con más de 14 horas: todo queda en USD.
+(async()=>{const Z={Bogota:'CO',Lima:'PE',La_Paz:'BO',Guatemala:'GT',Costa_Rica:'CR',Asuncion:'PY',Montevideo:'UY',Santo_Domingo:'DO',Tegucigalpa:'HN'};
+ const varias={CL:'Santiago Punta_Arenas Coyhaique Easter',ES:'Madrid Canary Ceuta',AR:'Buenos_Aires Cordoba Salta Jujuy Tucuman Catamarca La_Rioja San_Juan Mendoza San_Luis Rio_Gallegos Ushuaia',
+  MX:'Mexico_City Cancun Merida Monterrey Matamoros Chihuahua Ciudad_Juarez Ojinaga Mazatlan Bahia_Banderas Hermosillo Tijuana'};
+ for(const c in varias)varias[c].split(' ').forEach(z=>Z[z]=c);
+ // antes, moneda, separador de miles, decimales
+ const F={CO:['$','COP','.',0],PE:['S/ ','',',',2],MX:['$','MXN',',',2],CL:['$','CLP','.',0],BO:['Bs ','','.',2],GT:['Q ','',',',2],ES:['€','','.',2],AR:['$','ARS','.',0],CR:['₡','','.',0],PY:['₲ ','','.',0],UY:['$','UYU','.',0],DO:['RD$','',',',0],HN:['L ','',',',0]};
+ try{const c=(BORRADOR&&Q.get('pais'))||Z[Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop()],f=F[c];
+  CO=c==='CO';pinta();if(!f)return;
   const j=await(await fetch('https://raw.githubusercontent.com/sanatumentte/psi-sanatumentte/precios/precios.json')).json();
-  const n=j.regalo.normal[c],a=REGNAV?j.regalo.promo[c]:n;if(!(n>0&&a>0)||Date.now()-Date.parse(j.leido)>14*36e5)return;
-  const t=v=>{const [e,d]=(Number.isInteger(v)?''+v:v.toFixed(2)).split('.');return F[c][0]+e.replace(/\B(?=(\d{3})+$)/g,F[c][2])+(d?(F[c][2]==='.'?',':'.')+d:'');};
-  document.querySelectorAll('[data-pl]').forEach(x=>{const act=x.dataset.pl==='a';x.textContent=t(act?a:n);x.classList.add('loc');if(act&&F[c][1]){const m=document.createElement('span');m.className='mon';m.textContent=F[c][1];x.append(m);}});
-  document.querySelectorAll('.usdch').forEach(x=>x.hidden=false);
+  if(!(Date.now()-Date.parse(BORRADOR&&Q.get('leido')||j.leido)<=14*36e5))return;
+  const n={};for(const k of ['anual','mes'])n[k]=j[k]?.normal?.[c];n.regalo1=j.regalo?.normal?.[c];
+  const e=v=>f[3]?v:Math.round(v);
+  // regalo2 a regalo5 y juntos1 a juntos5: lo que cobre Hotmart; mientras no existan, la muestra suma los precios
+  for(let q=1;q<6;q++){if(q>1)n['regalo'+q]=j['regalo'+q]?.normal?.[c]||(PAGO['regalo'+q]?0:e(n.regalo1)*q);n['juntos'+q]=j['juntos'+q]?.normal?.[c]||(PAGO['juntos'+q]?0:e(n.anual)+e(n.regalo1)*q)}
+  if(!Object.values(n).every(v=>v>0))return;
+  P=n;ent=e;mon=f[1];
+  fmt=v=>{const [x,d]=(f[3]&&!Number.isInteger(v)?v.toFixed(2):''+Math.round(v)).split('.');return f[0]+x.replace(/\B(?=(\d{3})+$)/g,f[2])+(d?(f[2]==='.'?',':'.')+d:'')};
+  todos('[data-p]',x=>x.textContent=fmt(P[x.dataset.p]));
+  document.querySelector('.pg').classList.toggle('lar',(fmt(P.mes)+fmt(P.anual)).length>14||c==='DO');
+  todos('[data-pl]',x=>{x.innerHTML=conMon(P.regalo1);x.classList.add('loc')});todos('.usdch',x=>x.hidden=false);
+  pinta();
  }catch(e){}})();
-// Tarjeta anual: pago único (PSE, Nequi) o renovación automática
-const ponPago=m=>{document.querySelectorAll('.sw button[data-m]').forEach(x=>x.setAttribute('aria-checked',x.dataset.m===m));document.querySelectorAll('.opa .ds').forEach(p=>p.hidden=p.dataset.m!==m);
- document.querySelectorAll('a.go').forEach(a=>a.href=m==='unico'?PAGO.unico:PAGO.ano);};
-document.querySelectorAll('.sw').forEach(o=>o.addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b)ponPago(b.dataset.m);}));ponPago('unico');document.querySelectorAll('a.gomes').forEach(a=>a.href=PAGO.mes);
-if(SRC&&/^[\w-]{1,30}$/.test(SRC))document.querySelectorAll('a.gre').forEach(a=>a.href+='?src='+SRC);
-// Desde un anuncio de regalo, el botón va directo al pago; los nombres y la carta se preparan después de pagar
-if(document.documentElement.classList.contains('mregalo'))document.querySelectorAll('a.gre').forEach(a=>{a.href='https://pay.hotmart.com/J109006651O?off='+(REGNAV?'nx96w09g':'ahgk8fj3')+(SRC&&/^[\w-]{1,30}$/.test(SRC)?'&src='+SRC:'');
- a.addEventListener('click',()=>{if(window.fbq)fbq('track','InitiateCheckout',{value:REGNAV?10:13,currency:'USD',content_name:'Regalo'})})});
-// La barra fija aparece solo cuando los dos botones de la entrada ya no se ven
-if(document.documentElement.classList.contains('mregalo'))new IntersectionObserver(([x])=>document.querySelector('.bar.ver-reg').classList.toggle('baja',x.isIntersecting)).observe(document.querySelector('.greg .btn.gre'));
-// Píxel: InitiateCheckout al tocar un botón de pago (el del regalo se mide en su propia página)
-document.querySelectorAll('a.go,a.gomes').forEach(a=>a.addEventListener('click',()=>{if(!window.fbq)return;const m=a.classList.contains('gomes');const u=a.href.includes('W109115729T');
- fbq('track','InitiateCheckout',{value:m?2:(NAVIDAD?9:12),currency:'USD',content_name:m?'Plan mensual':(u?'Plan anual pago único':'Plan anual')});}));
 
 // Destellos de luz
 document.querySelectorAll('[data-chispa]').forEach(c=>{c.innerHTML=Array.from({length:+c.dataset.chispa},(_,i)=>{const t=5+i*7%9;return `<i style="left:${(i*37+9)%100}%;width:${t}px;height:${t}px;animation-duration:${9+i*5%8}s;animation-delay:-${i*3%13}s"></i>`}).join('')});
@@ -825,7 +963,7 @@ const VER={tarjeta:['Así es la tarjeta','<div class="vt3"><figure><img src="img
 document.querySelectorAll('[data-ver]').forEach(b=>{const [t,c,ext]=VER[b.dataset.ver];b.addEventListener('click',e=>{e.preventDefault();
  $('vt').textContent=t;$('vb').innerHTML=ext?`<iframe src="${c}" title="${t}" allow="autoplay"></iframe>`:c;$('vis').className=ext?'marco':'';$('vis').showModal()})});
 $('vx').onclick=()=>$('vis').close();$('vis').addEventListener('close',()=>{if(!$('vis').open)$('vb').replaceChildren()});
-addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='regalar')document.querySelector('a.gre').click()});
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='regalar'){$('vis').close();document.querySelector('a.gre').click()}});
 $('tp').onclick=()=>mv(-1);$('tn').onclick=()=>mv(1);
 solo($('caja'),abrirCofre,1800);solo($('sobre'),abrirCarta,3000);
 }

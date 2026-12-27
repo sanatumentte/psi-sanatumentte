@@ -8,6 +8,8 @@ const OFERTAS={normal:'ahgk8fj3'};
 if(Date.now()<=Date.parse('2026-12-25T23:59:59-05:00'))OFERTAS.promo='nx96w09g';
 const MAS={ES:['España','EUR'],AR:['Argentina','ARS'],CR:['Costa Rica','CRC'],PY:['Paraguay','PYG'],UY:['Uruguay','UYU'],DO:[/Dominican/,'DOP'],HN:['Honduras','HNL']};
 const ANUAL={normal:'f0kstmfh'};if(OFERTAS.promo)ANUAL.promo='ba7xafnr';
+// De 2 a 5 regalos en un pago, y «Mi ano + regalos» con 1 a 5. Si alguno no se lee, ese pais ve USD en la pagina
+const VARIOS={regalo2:['mqy5ye5w'],regalo3:['zog477io'],regalo4:['yiyyrubz'],regalo5:['7h3vmdll'],juntos1:['d05h454z','G109230094S'],juntos2:['70szu8ua','G109230094S'],juntos3:['g9zc2r81','G109230094S'],juntos4:['qdzqpshz','G109230094S'],juntos5:['5p8pp4zl','G109230094S']};
 const b=await chromium.launch(process.env.CANAL?{channel:process.env.CANAL}:{});
 // tolera=true: si un pais falla, se omite (la pagina corta lo muestra en USD)
 const lee=async(off,producto='J109006651O',paises=PAISES,tolera=false)=>{
@@ -35,10 +37,16 @@ try{
  // El regalo en los demas paises: si alguno falla, se omite y ese pais queda en USD
  const masRegalo=lee(OFERTAS.normal,'J109006651O',MAS,true).catch(e=>(console.log('Sin leer regalo',e.message.split('\n')[0]),{}));
  const extra=Promise.all([seguro(ANUAL.normal,'W109115729T'),ANUAL.promo?seguro(ANUAL.promo,'W109115729T'):null,seguro('kfp26jlx','D108909123T')]);
+ const ultima=fetch('https://raw.githubusercontent.com/sanatumentte/psi-sanatumentte/precios/precios.json').then(r=>r.json()).catch(()=>({}));
+ const cola=Object.entries(VARIOS),vs={},carril=async()=>{for(let x;x=cola.shift();){
+  // Dos intentos; lo que aun falte sale de la ultima lectura (si tiene menos de 24 horas)
+  let v=await seguro(x[1][0],x[1][1]);if(Object.keys(v).length<Object.keys(todos).length)v={...v,...await seguro(x[1][0],x[1][1])};
+  const u=await ultima;vs[x[0]]={normal:{...(Date.now()-Date.parse(u.leido)<864e5?u[x[0]]?.normal:{}),...v}};}};
+ const varios=Promise.all([carril(),carril(),carril()]);
  const claves=Object.keys(OFERTAS),v=await Promise.all(claves.map(k=>lee(OFERTAS[k]))),regalo=Object.fromEntries(claves.map((k,i)=>[k,v[i]]));
  if(regalo.promo)for(const c in PAISES)if(regalo.promo[c]>=regalo.normal[c])throw Error('La oferta no es menor en '+c);
  Object.assign(regalo.normal,await masRegalo);
- const [an,ap,me]=await extra;
+ const [an,ap,me]=await extra;await varios;
  if(ap)for(const c in ap)if(!(ap[c]<an[c]))delete ap[c];
- const s=JSON.stringify({leido:new Date().toISOString(),regalo,anual:{normal:an,...(ap&&{promo:ap})},mes:{normal:me}});writeFileSync('precios.json',s);console.log(s);
+ const s=JSON.stringify({leido:new Date().toISOString(),regalo,anual:{normal:an,...(ap&&{promo:ap})},mes:{normal:me},...vs});writeFileSync('precios.json',s);console.log(s);
 }finally{await b.close();}

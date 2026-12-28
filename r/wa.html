@@ -16,6 +16,5 @@ a,button{display:block;width:100%;min-height:50px;margin:10px 0 0;padding:13px;b
   if(/Android/i.test(navigator.userAgent)){ el("b").hidden=false; el("b").href="intent://send?"+s+"#Intent;scheme=whatsapp;package=com.whatsapp.w4b;end"; }
   el("c").onclick=function(){ var ok=function(){ el("n").textContent="Mensaje copiado ✓ Pégalo en su chat."; }, no=function(){ var a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); document.execCommand("copy")?ok():el("n").textContent="No se pudo copiar."; a.remove(); }; navigator.clipboard?navigator.clipboard.writeText(t).then(ok,no):no(); };
   setTimeout(function(){ location.href=u; },150);
-  setTimeout(function(){ el("h").textContent="¿No se abrió?"; el("d").innerHTML="Toca <b>Abrir WhatsApp</b>. Si ya se abrió, cierra esta página."; },4000);
 })();
 </script></body></html>

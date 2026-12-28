@@ -513,7 +513,7 @@ html:not(.mregalo) .ver-reg{display:none!important}.mregalo .ver-yo{display:none
 .ps .pl{position:relative;padding:14px 6px;border:2px solid var(--linea);border-radius:16px;background:#fff;text-align:center;cursor:pointer}
 .ps .pl strong{display:block;font-size:17px}.ps .pl b{display:block;margin:3px 0;font-weight:800;font-size:20px;white-space:nowrap}.ps .pl small{display:block;font-size:14px;line-height:1.35}
 .ps .pl.si{background:var(--pet);border-color:var(--pet);color:#fff}
-.ps .sint{display:block;width:100%;margin-top:10px;padding:9px 14px;min-height:48px;border:2px solid var(--oro);border-radius:14px;background:#FBF3E3;text-align:center;font:400 14px/1.35 Montserrat,sans-serif;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,color .2s}.ps .sint[hidden]{display:none}
+.ps .sint{display:block;width:100%;margin-top:10px;padding:9px 14px;min-height:48px;border:2px solid var(--oro);border-radius:14px;background:#FBF3E3;text-align:center;font:400 14px/1.35 Montserrat,sans-serif;color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,color .2s}.ps .sint[hidden]{display:none}@media(prefers-reduced-motion:no-preference){.ps .sint{animation:sint .35s ease-out}}@keyframes sint{from{opacity:0;transform:translateY(-8px)}}
 .ps .sint strong{display:block;font-weight:700;font-size:15px;line-height:1.3;color:var(--pet)}.ps .sint[aria-pressed=true]{background:var(--pet);border-color:var(--pet);color:#fff}.ps .sint[aria-pressed=true] strong{color:#fff}.ps .sint:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
 .ps .op.reg{border-color:var(--oro);background-color:#0F2238;background-image:linear-gradient(rgba(10,28,48,.62),rgba(10,28,48,.74)),url(img/regalo-noche.webp);background-position:center top;background-size:100% 100%,130%;background-repeat:no-repeat;background-origin:border-box}
 .ps .op.reg strong{color:#FFE1A0}.ps .op.reg small,.ps .op.reg .p{color:#fff}.ps .op.reg .ch{border-color:var(--oro)}.ps .op.reg :checked~.ch{background:var(--oro)}.ps .op.reg .ch svg{stroke:var(--menu)}.ps .op.reg.si{box-shadow:0 0 0 3px var(--pet)}
@@ -697,7 +697,7 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
   <h2 id="ptl">¿Para quién es?</h2>
   <label class="op yo"><img src="img/pago-para-mi.webp" alt="" decoding="async" fetchpriority="low"><span><strong>Para mí</strong><small>Mi pausa diaria de fe y calma</small></span><input autocomplete="off" type="checkbox" id="pmi" aria-label="Para mí" aria-controls="pls"><span class="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11"/></svg></span></label>
   <div class="planes" id="pls" role="radiogroup" aria-label="Plan para mí" hidden>
-   <label class="pl"><input autocomplete="off" type="radio" name="pl" id="pan" checked><strong>Anual</strong><b data-p="anual">USD 12</b><small id="pat">Se cobra cada año</small></label>
+   <label class="pl"><input autocomplete="off" type="radio" name="pl" id="pan"><strong>Anual</strong><b data-p="anual">USD 12</b><small id="pat">Se cobra cada año</small></label>
    <label class="pl"><input autocomplete="off" type="radio" name="pl" id="pme"><strong>Mensual</strong><b data-p="mes">USD 2</b><small id="pmt">Se cobra cada mes</small></label>
   </div>
   <button type="button" class="sint" id="pso" hidden></button>
@@ -848,19 +848,19 @@ for(let n=1;n<6;n++){DATOS['regalo'+n]=[13*n,n>1?n+' regalos':'Regalo'];DATOS['j
 let SOLO=false,N=1,MAXN=1;while(MAXN<5&&(BORRADOR||PAGO['regalo'+(MAXN+1)]))MAXN++;
 // Precios: USD mientras no haya lectura del país. El valor es siempre el que cobra Hotmart, nunca calculado.
 let P=Object.fromEntries(Object.entries(DATOS).map(([k,v])=>[k,v[0]])),fmt=v=>'USD '+v,ent=v=>v,mon='',CO=false;
-const eleccion=()=>{const m=$('pmi').checked,r=$('pre').checked,mes=m&&$('pme').checked;
- const solo=m&&!r&&SOLO&&(CO||!mes);
- return {m,r,mes,solo,claves:m&&r?[(mes?'conmes':'juntos')+N]:m?[(solo?'un':'')+(mes?'mes':'anual')]:r?['regalo'+N]:[]}};
+const eleccion=()=>{const m=$('pmi').checked,r=$('pre').checked,mes=m&&$('pme').checked,falta=m&&!mes&&!$('pan').checked;// falta: aún no elige año o mes
+ const solo=m&&!r&&!falta&&SOLO&&(CO||!mes);
+ return {m,r,mes,solo,falta,claves:falta?[]:m&&r?[(mes?'conmes':'juntos')+N]:m?[(solo?'un':'')+(mes?'mes':'anual')]:r?['regalo'+N]:[]}};
 const total=c=>c.reduce((a,k)=>a+ent(P[k]),0);
 const conMon=v=>fmt(v)+(mon?`<span class="mon">${mon}</span>`:'');
 const UNMES=()=>mon?fmt(P.unmes):'$9.302',valor=(c,f)=>c[0]==='unmes'&&!mon?'$9.302'+(f===conMon?'<span class="mon">COP</span>':''):f(total(c));
 const pinta=()=>{const e=eleccion(),n=e.claves.length,junto=e.m&&e.r;
  $('pmt').textContent=junto||e.solo&&CO?'Un solo pago':'Se cobra cada mes';$('pat').textContent=junto||e.solo?'Un solo pago':'Se cobra cada año';
  $('pan').closest('label').querySelector('b').textContent=fmt(e.solo?P.unanual:P.anual);$('pme').closest('label').querySelector('b').textContent=e.solo&&CO?UNMES():fmt(P.mes);
- $('pso').hidden=!e.m||e.r;$('pso').setAttribute('aria-pressed',e.solo);$('pso').innerHTML=CO?'<strong>¿No tienes tarjeta?</strong>'+(e.solo?'Pagas una sola vez por PSE.':'Paga una sola vez por PSE.'):'<strong>¿Prefieres un solo pago?</strong>'+(e.solo?'Pagas el año una sola vez.':'Paga el año una sola vez.');
+ $('pso').hidden=!e.m||e.r||e.falta;$('pso').setAttribute('aria-pressed',e.solo);$('pso').innerHTML=CO?'<strong>¿No tienes tarjeta?</strong>'+(e.solo?'Pagas una sola vez por PSE.':'Paga una sola vez por PSE.'):'<strong>¿Prefieres un solo pago?</strong>'+(e.solo?'Pagas el año una sola vez.':'Paga el año una sola vez.');
  $('pls').hidden=!e.m;$('pcu').hidden=!e.r||MAXN<2;$('pcn').textContent=N;$('pre').closest('label').classList.toggle('mas',N>1);$('pmn').disabled=N<2;$('pms').disabled=N>=MAXN;$('ptt').hidden=!n;$('pto').innerHTML=valor(e.claves,conMon);
  todos('.ps label',l=>l.classList.toggle('si',l.querySelector('input').checked));
- $('pbt').disabled=!n;$('pbt').textContent=n?'Pagar':'Elige una opción';
+ $('pbt').disabled=!n;$('pbt').textContent=n?'Pagar':e.falta?'Elige el año o el mes':'Elige una opción';
  $('pse').innerHTML=!n?'':(junto||e.r||e.solo?'<b>Un solo pago.</b> '+(e.m?(e.mes?'Tu mes':'Tu año')+' no se renueva solo: te avisamos antes de que termine.':'No se renueva solo.'):'Se cobra <b>'+fmt(e.mes?P.mes:P.anual)+' cada '+(e.mes?'mes':'año')+'</b>. Cancelas cuando quieras.')
   +('<br>'+(CO&&(e.r||e.solo)?'PSE, tarjeta o PayPal.':'Tarjeta o PayPal.'));
  $('pav').hidden=true;

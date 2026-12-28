@@ -577,7 +577,7 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
    <button type="button" class="varios">Quiero regalar varios</button>
    <a class="btn mas" href="#regalo">Quiero más información</a>
    <p class="seg">Pagas en Hotmart con tu correo y enseguida preparas los nombres y tu carta. <b>El año empieza cuando esa persona lo activa</b><span class="solo-nav">, así que puedes comprarlo hoy y entregarlo en Navidad</span>.</p>
-   <p class="seg med">En Colombia: PSE, Nequi, Bancolombia, tarjeta o PayPal. Otros países: tarjeta o PayPal.</p>
+   <p class="seg med">En Colombia: PSE, tarjeta o PayPal. Otros países: tarjeta o PayPal.</p>
    <div class="cdp solo-nav"><small>El precio de <span data-pl="a">USD 10</span> termina en</small><span class="cd" aria-label="Tiempo que queda"><span><b data-t="d">00</b>días</span><span><b data-t="h">00</b>horas</span><span><b data-t="m">00</b>min</span><span><b data-t="s">00</b>seg</span></span></div>
   </div>
   <div class="hgrid ver-yo">
@@ -726,7 +726,7 @@ window.NAVIDAD=AHORA<=FIN;window.REGNAV=NAVIDAD;document.documentElement.classNa
    <details><summary>¿Cómo cancelo?</summary><p>Cuando quieras, desde tu cuenta de Hotmart, en tus suscripciones. No se te vuelve a cobrar y sigues entrando hasta la fecha del siguiente cobro.</p></details>
    <details><summary>¿Cómo funciona el regalo?</summary><p>Pagas, escribes tu correo y de una vez preparas los nombres y tu carta. Quien lo recibe juega un camino corto, abre su cofre, lee tu carta y activa su año con su propio correo.</p></details>
    <details><summary>¿Desde cuándo cuenta el año de regalo?</summary><p>Desde el día en que la persona lo activa, no desde el día en que lo compras. Puedes comprarlo hoy y entregarlo cuando quieras. Al terminar el año no se cobra nada.</p></details>
-   <details><summary>¿Puedo pagar desde mi país?</summary><p>Sí. En Colombia, el plan anual con pago único y todo lo que lleve regalo se pagan con PSE, Nequi, Bancolombia, tarjeta débito o crédito, o PayPal. El plan mensual solo y los pagos desde otros países se hacen con tarjeta o PayPal. Tu banco lo convierte a tu moneda.</p></details>
+   <details><summary>¿Puedo pagar desde mi país?</summary><p>Sí. En Colombia, el plan anual con pago único y todo lo que lleve regalo se pagan con PSE, tarjeta débito o crédito, o PayPal. El plan mensual solo y los pagos desde otros países se hacen con tarjeta o PayPal. Tu banco lo convierte a tu moneda.</p></details>
    <details><summary>¿Esto es terapia?</summary><p>No. Es un acompañamiento de fe y bienestar emocional; no reemplaza la atención profesional.</p></details>
   </div>
  </div>
@@ -854,7 +854,7 @@ const pinta=()=>{const e=eleccion(),n=e.claves.length,junto=e.m&&e.r;
  todos('.ps label',l=>l.classList.toggle('si',l.querySelector('input').checked));
  $('pbt').disabled=!n;$('pbt').textContent=n?'Pagar':'Elige una opción';
  $('pse').innerHTML=!n?'':(e.mes&&e.r?'<b>Un solo pago.</b> Tu mes no se renueva solo: te avisamos antes de que termine.':e.mes?'Se cobra <b>'+fmt(P.mes)+' cada mes</b>. Cancelas cuando quieras.':'<b>Un solo pago.</b> No se renueva solo.')
-  +('<br>'+(CO&&(!e.mes||e.r)?'PSE, Nequi, Bancolombia, tarjeta o PayPal.':'Tarjeta o PayPal.'));
+  +('<br>'+(CO&&(!e.mes||e.r)?'PSE, tarjeta o PayPal.':'Tarjeta o PayPal.'));
  $('pav').hidden=true;
  // Barra fija: sin elegir, un solo botón; con algo elegido, su total
  $('bbl').hidden=!n;$('bb').classList.toggle('solo1',!n);$('bb').textContent=n?'Pagar':'Empezar mi Refugio';

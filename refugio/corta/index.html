@@ -172,7 +172,7 @@ pon('anual',NAVIDAD?'USD 9':'USD 12');
  // antes, después, separador de miles, decimales
  const F={CO:['$','COP','.',0],PE:['S/ ','',',',2],MX:['$','MXN',',',2],CL:['$','CLP','.',0],BO:['Bs ','','.',2],GT:['Q ','',',',2],ES:['€','','.',2],AR:['$','ARS','.',0],CR:['₡','','.',0],PY:['₲ ','','.',0],UY:['$','UYU','.',0],DO:['RD$','',',',0],HN:['L ','',',',0]};
  try{const c=(BORRADOR&&q.get('pais'))||Z[Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop()];
-  if(c==='CO')$('pago').textContent='Pagas seguro en Hotmart. El año: PSE, Nequi, Bancolombia, tarjeta o PayPal. El mes: tarjeta o PayPal.';
+  if(c==='CO')$('pago').textContent='Pagas seguro en Hotmart. El año: PSE, tarjeta o PayPal. El mes: tarjeta o PayPal.';
   if(!F[c])return;
   const j=await(await fetch(BORRADOR?'precios-muestra.json':'https://raw.githubusercontent.com/sanatumentte/psi-sanatumentte/precios/precios.json')).json();
   if(!BORRADOR&&Date.now()-Date.parse(j.leido)>14*36e5)return;

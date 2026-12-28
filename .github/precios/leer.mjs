@@ -8,8 +8,8 @@ const OFERTAS={normal:'ahgk8fj3'};
 if(Date.now()<=Date.parse('2026-12-25T23:59:59-05:00'))OFERTAS.promo='nx96w09g';
 const MAS={ES:['España','EUR'],AR:['Argentina','ARS'],CR:['Costa Rica','CRC'],PY:['Paraguay','PYG'],UY:['Uruguay','UYU'],DO:[/Dominican/,'DOP'],HN:['Honduras','HNL']};
 const ANUAL={normal:'f0kstmfh'};if(OFERTAS.promo)ANUAL.promo='ba7xafnr';
-// De 2 a 5 regalos en un pago, y «Mi ano + regalos» con 1 a 5. Si alguno no se lee, ese pais ve USD en la pagina
-const VARIOS={regalo2:['mqy5ye5w'],regalo3:['zog477io'],regalo4:['yiyyrubz'],regalo5:['7h3vmdll'],juntos1:['d05h454z','G109230094S'],juntos2:['70szu8ua','G109230094S'],juntos3:['g9zc2r81','G109230094S'],juntos4:['qdzqpshz','G109230094S'],juntos5:['5p8pp4zl','G109230094S']};
+// De 2 a 5 regalos en un pago, y «Mi ano + regalos» con 1 a 5 (conmes = «Mi mes + regalos»). Si alguno no se lee, ese pais ve USD en la pagina
+const VARIOS={regalo2:['mqy5ye5w'],regalo3:['zog477io'],regalo4:['yiyyrubz'],regalo5:['7h3vmdll'],juntos1:['d05h454z','G109230094S'],juntos2:['70szu8ua','G109230094S'],juntos3:['g9zc2r81','G109230094S'],juntos4:['qdzqpshz','G109230094S'],juntos5:['5p8pp4zl','G109230094S'],conmes1:['4gr14lwn','G109230094S'],conmes2:['4lx4u4gl','G109230094S'],conmes3:['poiyewds','G109230094S'],conmes4:['mmmb90zt','G109230094S'],conmes5:['lgn7qpxz','G109230094S']};
 const b=await chromium.launch(process.env.CANAL?{channel:process.env.CANAL}:{});
 // tolera=true: si un pais falla, se omite (la pagina corta lo muestra en USD)
 const lee=async(off,producto='J109006651O',paises=PAISES,tolera=false)=>{

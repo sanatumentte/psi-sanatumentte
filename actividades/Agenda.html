@@ -53,7 +53,7 @@ body{align-items:flex-start}main{max-width:560px}.g .hs .rj{color:#b3261e;font-s
 </style></head><body><main><ol class="ps" id="ps"><li>Acuerdos</li><li>Agenda</li><li id="pf" hidden>Ficha</li></ol>
 <section class="po" id="po"><h1 tabindex="-1">Antes de agendar 🤍</h1><ul><li><span class="ic" style="background:#f7dfd3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 13h30v26H9zM9 21h30M17 8v8M31 8v8M19 30l4 4 7-8"/></svg></span><div><h2>Tu fecha</h2><p>Tienes <mark>30 días</mark>, desde el día de tu pago, para tener tu sesión. Si no la agendas en ese tiempo, <b class="ro">se pierde</b>.</p></div></li><li><span class="ic" style="background:#dcebe9"><b>1</b><small>día</small></span><div><h2>Cambios</h2><p>Si no puedes asistir, cambia la fecha a más tardar <mark>un día antes</mark>. El mismo día <b>ya no se puede cambiar</b> y la sesión <b class="ro">queda como tomada</b>.</p></div></li><li><span class="ic" style="background:#e8e2f1"><b>15</b><small>min</small></span><div><h2>Puntualidad</h2><p>Si pasaron <mark>15 minutos</mark> y no has entrado, la sesión <b class="ro">queda como tomada</b>, porque ese espacio se separó para ti.</p></div></li><li id="lf" hidden><span class="ic" style="background:#f8ebcf"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 7h24v34H12zM18 16h12M18 24h12M18 32h7"/></svg></span><div><h2>Tu ficha</h2><p>Llénala a más tardar <mark>un día antes</mark> de tu primera sesión. <b class="ro">Sin ficha no es posible iniciar la sesión.</b></p></div></li></ul><div class="men"><h2>Si agendaste sesión mensual</h2><p>En lugar de los 30 días, agenda <b>todas tus sesiones</b> <mark>dentro de las fechas de tu paquete</mark>, que verás en tu agenda. Las que no agendes en ese tiempo <b class="ro">se pierden</b> y <b>no pasan al siguiente mes</b>. Si cambias una, la nueva fecha también debe quedar <b>en esas fechas</b>.</p></div>
 <p class="exc"><b>Excepción:</b> si tienes una <b>emergencia</b>, <b>escríbeme</b> y lo conversamos.</p>
-<label><input type="checkbox" id="ck">Leí y acepto</label><button class="b pr" id="b1" disabled>Ver mi agenda</button></section>
+<label><input type="checkbox" id="ck">Leí y acepto</label><button class="b pr" id="b1" disabled>Ver mi agenda</button><button class="b" id="b2" disabled hidden>Ya agendé: llenar mi ficha</button></section>
 <section class="po" id="fich" hidden><div id="fa" style="text-align:center" hidden></div><iframe id="fi" title="Ficha de ingreso"></iframe></section>
 <div id="ag" hidden><div class="k" id="k" hidden><div class="iz"><div class="lo"><img src="/img/logo.png" alt="Sana tu Mentte"></div><h1 id="tit"></h1><p id="cuenta" aria-live="polite"></p>
 <div class="mes"><button id="ant" aria-label="Mes anterior">‹</button><span id="nm"></span><button id="sig" aria-label="Mes siguiente">›</button></div><div class="g" id="dias"></div></div><div class="de" id="de"></div></div>
@@ -63,7 +63,7 @@ body{align-items:flex-start}main{max-width:560px}.g .hs .rj{color:#b3261e;font-s
    Las horas llegan en milisegundos y se muestran en la hora del celular de la persona; no elige país. */
 (function(){
   var WEB="https://script.google.com/macros/s/AKfycbzGu-xiFAbFgGvhb9Dw0kK6jgSxHbZAjqJemX031p5qzFdKR0N1qvKPGi9gygHwQ8t0OQ/exec", WA="https://wa.me/573150898447?text=";
-  var el=function(i){return document.getElementById(i)}, cod=(location.hash.slice(1).match(/^[0-9a-f]{40}(?=$|\.n$)/)||[])[0], NUEVA=/\.n$/.test(location.hash);
+  var el=function(i){return document.getElementById(i)}, cod=(location.hash.slice(1).match(/^[0-9a-f]{40}(?=$|\.n$)/)||[])[0], NUEVA=/\.n$/.test(location.hash), GEN=/^#ya\b/.test(location.hash), quiere=false; /* #ya&k=…: ya tiene su cita, solo acuerdos y ficha */
   var TZ="America/Bogota"; try{ TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||TZ; }catch(e){}
   var arriba=function(){ if(!el("ag").hidden) scrollTo(0,0); };
   var guarda=function(k,v){ try{ if(v===undefined) return localStorage.getItem(k+"-"+String(cod).slice(0,8)); localStorage.setItem(k+"-"+String(cod).slice(0,8),v); }catch(e){} return v||null; };
@@ -97,7 +97,7 @@ body{align-items:flex-start}main{max-width:560px}.g .hs .rj{color:#b3261e;font-s
   /* ---- Entrada: el calendario sale de una vez y las horas se buscan por detrás ---- */
   function cargar(){ D=null; try{ var g=(localStorage.getItem(LS)||"").split("/"); n0=+g[0]||0; f0=+g[1]||0; }catch(e){}
     if(n0&&!f0) solo(CORAZON+'<h1>Tus sesiones</h1><p class="bu">Un momento…</p>'); else { mes=dia(Date.now()).slice(0,7); calendario(); }
-    pedir({q:"ver"}).then(function(r){ if(!r||!r.ok) return problema(r&&r.error); D=r; visto=Date.now(); recuerda(); conFicha(); abrir(); },function(){ problema("red"); }); }
+    pedir({q:"ver"}).then(function(r){ if(!r||!r.ok) return problema(r&&r.error); D=r; visto=Date.now(); recuerda(); conFicha(); if(quiere){ quiere=false; if(D.ficha) return ficha(); pasos(2); } abrir(); },function(){ problema("red"); }); }
   function problema(e){ paso2();
     var T={enlace:["Este enlace no está activo","Ábrelo de nuevo desde el correo más reciente, o escríbeme y te ayudo."],vencido:["Las fechas de tu paquete ya terminaron","Escríbeme y miramos cómo seguir."]}[e]||["No pude abrir la agenda","Puede ser la conexión. Inténtalo otra vez en un momento."];
     solo(CORAZON+'<h1>'+T[0]+'</h1><p>'+T[1]+'</p>'+(e==="enlace"||e==="vencido"?"":'<button class="b pr" id="otra">Intentar de nuevo</button>')+wa("Hola Camila, necesito ayuda para agendar mi sesión.")); toca("otra",cargar); }
@@ -202,16 +202,20 @@ body{align-items:flex-start}main{max-width:560px}.g .hs .rj{color:#b3261e;font-s
   function falta(){ return !!D&&!!D.ficha&&!guarda("ficha"); }
   function pasos(n){ el("po").hidden=n!==1; el("ag").hidden=n!==2; el("fich").hidden=n!==3; [].forEach.call(el("ps").children,function(x,i){ x.className=i<n?"on":""; }); el("ps").hidden=n===2&&!cod; scrollTo(0,0); }
   function paso2(){ if(el("ag").hidden) pasos(2); }
-  function conFicha(){ var s=D?!!D.ficha:NUEVA; el("lf").hidden=el("pf").hidden=!s; }
+  function conFicha(){ var s=D?!!D.ficha:NUEVA; el("lf").hidden=el("pf").hidden=!s; el("b2").hidden=!s||GEN; }
   function ficha(){ var a=el("fa"), f=el("fi"); pasos(3);
     if(!D.pk&&!D.prueba){ f.hidden=true; a.hidden=false; a.innerHTML='<h1>Tu ficha de ingreso</h1><p style="margin-bottom:14px">Escríbeme y te la envío para que la llenes a más tardar un día antes de tu sesión.</p>'+wa("Hola Camila, ya agendé. ¿Me envías mi ficha de ingreso?"); return; }
-    if(!f.getAttribute("src")) f.src="Ingreso.html?embed=1#"+(D.prueba?"vista=1":"k="+encodeURIComponent(D.pk)+"&w=573150898447&a="+cod); }
+    a.hidden=true; if(!f.getAttribute("src")) f.src="Ingreso.html?embed=1#"+(D.prueba?"vista=1":"k="+encodeURIComponent(D.pk)+"&w=573150898447&a="+cod); }
   setInterval(function(){ var d; try{ d=el("fi").contentDocument; }catch(e){} if(!el("fich").hidden&&d&&d.body){ var a=d.body.offsetHeight+24; if(a>60&&Math.abs(a-el("fi").offsetHeight)>4) el("fi").style.height=a+"px"; } },300);
   addEventListener("message",function(e){ if(e.origin!==location.origin||e.source!==el("fi").contentWindow||!e.data||!e.data.ficha) return;
     if(e.data.ficha==="lista"){ if(!D.prueba) guarda("ficha",String(Date.now())); el("fa").hidden=false; el("fa").innerHTML='<h1 tabindex="-1">Todo listo 🤍</h1><p>Tu espacio está reservado. El <b>enlace de la videollamada</b> te llega al correo.</p>'; scrollTo(0,0); }
     else if(e.data.n>0) el("fich").scrollIntoView({block:"start"}); });
-  el("ck").onchange=function(){ el("b1").disabled=!this.checked; };
+  el("ck").onchange=function(){ el("b1").disabled=el("b2").disabled=!this.checked; };
+  el("b2").onclick=function(){ guarda("acuerdos",String(Date.now())); guarda("ya","1"); yaAgendo(); };
+  function yaAgendo(){ if(D) return ficha(); quiere=true; pasos(3); el("fa").hidden=false; el("fa").innerHTML="<p>Un momento…</p>"; }
   el("b1").onclick=function(){ guarda("acuerdos",String(Date.now())); pasos(2); };
-  if(!cod) problema("enlace"); else { conFicha(); pasos(guarda("acuerdos")?2:1); cargar(); }
+  if(GEN){ var q=new URLSearchParams(location.hash.slice(1)); cod="ya"; D={ficha:1,pk:q.get("k")||"",ya:[],prueba:0};
+    conFicha(); el("ps").children[1].hidden=true; document.querySelector("#po h1").textContent="Antes de tu sesión 🤍"; el("b1").textContent="Siguiente: llenar mi ficha"; el("b1").onclick=ficha; pasos(1); }
+  else if(!cod) problema("enlace"); else { conFicha(); if(guarda("ya")&&!guarda("ficha")) yaAgendo(); else pasos(guarda("acuerdos")?2:1); cargar(); }
 })();
 </script></body></html>

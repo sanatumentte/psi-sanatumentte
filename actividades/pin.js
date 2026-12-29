@@ -6,7 +6,10 @@
      (sana_pin_psi): ahí tampoco se pide al abrir el enlace del paciente.
    - La primera vez el paciente crea su clave de 4 números (una sola para todos sus recursos en ese celular).
    - Abierto: se ve y se usa igual que siempre (respuestas, historial, estadísticas). Se bloquea solo tras 15 min sin uso.
-   - «Olvidé mi clave»: borra lo de este celular y lo vuelve a traer del buzón y del enlace (nada se pierde).
+   - (2026-12-29) «Olvidé mi clave» da dos caminos:
+       · Recuperar: con la respuesta a su pregunta secreta ve su clave o la cambia por otra, sin perder nada. La pregunta se elige al crear
+         la clave (o al abrir, si la clave es de antes). sana_pin_rec = {q, s, c}: la clave cifrada con la respuesta (nunca la respuesta).
+       · Crear una nueva sin recordar nada: lo de este celular se aparta cifrado (pin_aparte:, no se borra) y lo enviado vuelve del buzón.
    Cifrado síncrono (las páginas leen localStorage al cargar): flujo SHA-256 + sello, llave estirada 40.000 veces. */
 (function(){
   if(window.__pinSana) return; window.__pinSana = 1;
@@ -34,7 +37,7 @@
   var LS; try{ LS = window.localStorage; if(!LS) return; }catch(e){ return; }
   var SS = window.sessionStorage;
   var P = Storage.prototype, oGet = P.getItem, oSet = P.setItem, oRem = P.removeItem, oKey = P.key;
-  var PRE = 'SPN1.', K_SAL = 'sana_pin_sal', K_VER = 'sana_pin_ver', K_INT = 'sana_pin_intentos', S_LL = 'sana_pin_llave', S_US = 'sana_pin_uso';
+  var PRE = 'SPN1.', K_SAL = 'sana_pin_sal', K_VER = 'sana_pin_ver', K_INT = 'sana_pin_intentos', K_REC = 'sana_pin_rec', K_LUEGO = 'sana_pin_rec_luego', S_TRAE = 'sana_pin_trae', S_LL = 'sana_pin_llave', S_US = 'sana_pin_uso';
   var LIBRES = /^sana_pin_|^sana_buzon_|_enlace$|_sonido$|_tour_v1$|^stm-mute$|^sana_ingreso_/;
   var MIN15 = 15*60*1000;
   function protegida(k){ return typeof k === 'string' && !LIBRES.test(k); }
@@ -99,6 +102,20 @@
 
   function cifrarTodo(k){ var ks = []; for(var i=0;i<LS.length;i++){ var c = oKey.call(LS, i); if(protegida(c)) ks.push(c); }
     ks.forEach(function(c){ var v = g(c); if(v != null && v.slice(0,5) !== PRE) s(c, cifra(k, v)); }); }
+  /* Cambiar de clave sin perder nada: todo se abre con la anterior y se cierra con la nueva (primero se calcula todo, luego se escribe) */
+  function guardarClave(pin, kAnt){
+    var sl = crypto.getRandomValues(new Uint8Array(16)), k = derivar(pin, sl), nuevos = [], i;
+    if(kAnt) for(i=0;i<LS.length;i++){ var c = oKey.call(LS, i), v = g(c); if(!protegida(c) || !v || v.slice(0,5) !== PRE) continue;
+      var t = descifra(kAnt, v); if(t != null) nuevos.push([c, cifra(k, t), v]); }
+    try{ for(i=0;i<nuevos.length;i++) s(nuevos[i][0], nuevos[i][1]); }
+    catch(e){ nuevos.forEach(function(n){ s(n[0], n[2]); }); throw e; }
+    s(K_SAL, hex(sl)); s(K_VER, hex(sha(cat(k, te.encode('ver'))))); oRem.call(LS, K_REC); oRem.call(LS, K_LUEGO); oRem.call(LS, K_INT); cifrarTodo(k); return k; }
+  /* Pregunta secreta: guarda la clave cifrada con la respuesta (sin tildes, mayúsculas ni espacios de más) */
+  function limpia(r){ return String(r).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
+  function guardarRec(q, resp, pin){ var sl = crypto.getRandomValues(new Uint8Array(16)); s(K_REC, JSON.stringify({q:q, s:hex(sl), c:cifra(derivar('rec:'+limpia(resp), sl), pin)})); }
+  function leerRec(){ try{ var o = JSON.parse(g(K_REC)); return o && o.q && o.s && o.c ? o : null; }catch(e){ return null; } }
+  function abrirRec(resp){ var o = leerRec(); return o ? descifra(derivar('rec:'+limpia(resp), unhex(o.s)), o.c) : null; }
+  function entrar(k){ oRem.call(LS, K_INT); SS.setItem(S_LL, hex(k)); tocar(); location.reload(); }
   if(LL) cifrarTodo(LL);                               /* lo que otra página escribió sin cifrar */
 
   /* Se bloquea sola tras 15 min sin uso */
@@ -117,44 +134,88 @@
       + '#pinSana .pinPts{display:flex;gap:12px;justify-content:center;margin:14px 0}#pinSana .pinPts i{width:16px;height:16px;border-radius:50%;border:2px solid #155e6b;display:block}#pinSana .pinPts i.on{background:#155e6b}'
       + '#pinSana .pinTec{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}#pinSana .pinTec button{font-size:1.3rem;font-weight:700;font-family:inherit;padding:14px 0;border:0;border-radius:16px;background:#eef6f3;color:#1f3d45;cursor:pointer}'
       + '#pinSana .pinTec button:active{background:#d5ebe4}#pinSana .pinMsg{min-height:1.3em;font-size:.88rem;color:#b5654a;font-weight:700}'
-      + '#pinSana .pinOlv{margin-top:14px;background:none;border:0;color:#155e6b;text-decoration:underline;font-size:.85rem;font-weight:600;font-family:inherit;cursor:pointer}';
+      + '#pinSana .pinOlv{margin-top:14px;background:none;border:0;color:#155e6b;text-decoration:underline;font-size:.85rem;font-weight:600;font-family:inherit;cursor:pointer}'
+      + '#pinSana{overflow:auto}#pinSana .pinC{margin:auto}#pinSana [hidden]{display:none!important}#pinSana .pinB{display:block;width:100%;margin-top:10px;padding:13px 14px;border:0;border-radius:16px;background:#155e6b;color:#fff;font:700 1rem Nunito,Quicksand,system-ui,sans-serif;cursor:pointer}#pinSana .pinB.cl{background:#eef6f3;color:#1f3d45}'
+      + '#pinSana select,#pinSana input{display:block;width:100%;margin:6px 0 12px;padding:12px;border:1.5px solid #c5dbd5;border-radius:14px;background:#fff;color:#1f3d45;font:600 16px Nunito,Quicksand,system-ui,sans-serif}#pinSana label{display:block;text-align:left;font-size:.88rem;font-weight:700}#pinSana .pinVer{font-size:2.2rem;font-weight:800;letter-spacing:.35em;text-indent:.35em;color:#155e6b;margin:6px 0 10px}';
     document.head.appendChild(css);
     var d = document.createElement('div'); d.id = 'pinSana';
-    d.innerHTML = '<div class="pinC"><div style="font-size:2rem">🔒</div><h2></h2><p class="pinSub"></p><div class="pinPts"><i></i><i></i><i></i><i></i></div><div class="pinMsg"></div>'
+    d.innerHTML = '<div class="pinC"><div style="font-size:2rem">🔒</div><h2></h2><p class="pinSub"></p><div class="pinNum"><div class="pinPts"><i></i><i></i><i></i><i></i></div><div class="pinMsg"></div>'
       + '<div class="pinTec">' + [1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(function(x){ return x === '' ? '<span></span>' : '<button type="button" data-k="'+x+'">'+x+'</button>'; }).join('') + '</div>'
-      + (BLOQ ? '<button type="button" class="pinOlv">Olvidé mi clave</button>' : '') + '</div>';
+      + (BLOQ ? '<button type="button" class="pinOlv">Olvidé mi clave</button>' : '') + '</div><div class="pinPan" hidden></div></div>';
     document.body.appendChild(d); document.documentElement.style.overflow = 'hidden';
     var h2 = d.querySelector('h2'), sub = d.querySelector('.pinSub'), pts = d.querySelectorAll('.pinPts i'), msg = d.querySelector('.pinMsg');
-    var pin = '', primero = '', fase = CREAR ? 'crear' : 'abrir';
+    var num = d.querySelector('.pinNum'), pan = d.querySelector('.pinPan');
+    var pin = '', primero = '', fase = CREAR ? 'crear' : 'abrir', kAnt = null;   /* kAnt: llave anterior, si la recuperó */
+    /* Panel con botones o campos en lugar del teclado */
+    function panel(t, p, html){ num.hidden = true; pan.hidden = false; h2.textContent = t; sub.textContent = p; pan.innerHTML = html; }
+    function teclado(f){ pan.hidden = true; pan.innerHTML = ''; num.hidden = false; pin = ''; primero = ''; msg.textContent = ''; fase = f; var o = d.querySelector('.pinOlv'); if(o) o.hidden = f !== 'abrir'; textos(); pintar(); }
+    function al(sel, fn){ var b = pan.querySelector(sel); if(b) b.onclick = fn; }
+    function trabajando(b, txt, fn){ b.disabled = true; var a = b.textContent; b.textContent = txt; setTimeout(function(){ try{ fn(); }finally{ b.disabled = false; b.textContent = a; } }, 30); }
+    var PREG = ['Una palabra secreta mía','El lugar donde me siento en calma','El nombre de mi primera mascota','Mi canción favorita de la infancia'];
+    function pedirRec(k, clave, nueva){
+      panel(nueva ? 'Por si un día la olvidas' : 'Protege tu clave', 'Elige una pregunta y escribe tu respuesta. Con ella podrás recuperar tu clave sin perder nada.',
+        '<label>Mi pregunta<select>' + PREG.map(function(q){ return '<option>'+q+'</option>'; }).join('') + '</select></label><label>Mi respuesta<input type="text" autocomplete="off" autocapitalize="none" maxlength="60"></label>'
+        + '<p>Escoge algo que nadie cercano a ti pueda adivinar.</p><div class="pinMsg" aria-live="polite"></div><button type="button" class="pinB" data-a="ok">Guardar y entrar</button><button type="button" class="pinOlv" data-a="no">Ahora no</button>');
+      al('[data-a=ok]', function(){ var r = pan.querySelector('input').value; if(limpia(r).length < 3){ pan.querySelector('.pinMsg').textContent = 'Escribe una respuesta de al menos 3 letras.'; return; }
+        trabajando(this, 'Guardando…', function(){ guardarRec(pan.querySelector('select').value, r, clave); oRem.call(LS, K_LUEGO); entrar(k); }); });
+      al('[data-a=no]', function(){ s(K_LUEGO, String(Date.now())); entrar(k); }); }
+    function olvide(){
+      var rec = leerRec();
+      panel('¿Olvidaste tu clave?', rec ? 'No te preocupes, le pasa a cualquiera. Elige cómo quieres entrar.' : 'No te preocupes, le pasa a cualquiera. Puedes crear una clave nueva.',
+        (rec ? '<button type="button" class="pinB" data-a="rec">🔑 Recuperar mi clave</button>' : '') + '<button type="button" class="pinB' + (rec ? ' cl' : '') + '" data-a="nue">✨ Crear una clave nueva</button><button type="button" class="pinOlv" data-a="vol">← Volver</button>');
+      al('[data-a=rec]', recuperar); al('[data-a=nue]', nueva); al('[data-a=vol]', function(){ teclado('abrir'); }); }
+    function recuperar(){
+      panel('Recupera tu clave', 'Responde la pregunta que elegiste.', '<label class="q"></label><input type="text" autocomplete="off" autocapitalize="none" maxlength="60" aria-label="Mi respuesta"><div class="pinMsg" aria-live="polite"></div><button type="button" class="pinB" data-a="ok">Continuar</button><button type="button" class="pinOlv" data-a="vol">← Volver</button>');
+      pan.querySelector('.q').textContent = leerRec().q; al('[data-a=vol]', olvide);
+      al('[data-a=ok]', function(){ var m = pan.querySelector('.pinMsg'), r = pan.querySelector('input').value, f = falta(); if(!limpia(r)) return;
+        if(f){ m.textContent = 'Espera ' + f + ' s para intentar de nuevo.'; return; }
+        trabajando(this, 'Revisando…', function(){ var c = abrirRec(r); if(c == null){ fallo(); f = falta(); m.textContent = 'Esa no es la respuesta.' + (f ? ' Espera ' + f + ' s.' : ''); return; }
+          var k = derivar(c, unhex(sal));
+          panel('Esta es tu clave', 'Guárdala bien o cámbiala por una más fácil de recordar. Tus respuestas siguen intactas.', '<div class="pinVer"></div><button type="button" class="pinB" data-a="ent">Entrar</button><button type="button" class="pinB cl" data-a="cam">Cambiarla por otra</button>');
+          pan.querySelector('.pinVer').textContent = c; al('[data-a=ent]', function(){ entrar(k); }); al('[data-a=cam]', function(){ kAnt = k; teclado('crear'); }); }); }); }
+    function sinEnviar(){ for(var i=0;i<LS.length;i++){ var c = oKey.call(LS, i), m = /^sana_buzon_cambio:(.+)$/.exec(c); if(m && (+g(c)||0) > (+g('sana_buzon_t:'+m[1])||0)) return true; } return false; }
+    function nueva(){
+      panel('Crear una clave nueva', 'Volverán las respuestas que ya le llegaron a tu psicóloga. Si tienes varios recursos, abre cada uno con su enlace para verlas.',
+        (sinEnviar() ? '<p style="color:#b5654a;font-weight:700">⚠️ En este celular hay algo que no alcanzó a enviarse y no volverá a aparecer. Si puedes, intenta recordar tu clave.</p>' : '')
+        + '<div class="pinMsg" aria-live="polite"></div><button type="button" class="pinB" data-a="ok">Sí, crear una nueva</button><button type="button" class="pinOlv" data-a="vol">← Volver</button>');
+      al('[data-a=vol]', olvide);
+      al('[data-a=ok]', function(){
+        if(navigator.onLine === false){ pan.querySelector('.pinMsg').textContent = 'Necesitas internet para traer tus respuestas. Conéctate e intenta de nuevo.'; return; }
+        var ks = [], i; for(i=0;i<LS.length;i++) ks.push(oKey.call(LS, i));
+        ks.forEach(function(c){ var v = g(c);
+          if(/^sana_pin_|^sana_buzon_/.test(c)){ oRem.call(LS, c); if(c === K_SAL || c === K_VER) s('pin_aparte_'+c, v); }
+          else if(protegida(c) && c.indexOf('pin_aparte') !== 0 && v && v.slice(0,5) === PRE){ oRem.call(LS, c); try{ s('pin_aparte:'+c, v); }catch(e){} } });
+        try{ SS.clear(); SS.setItem(S_TRAE, String(Date.now())); }catch(e){} location.reload(); }); }
     function textos(){
       if(fase === 'crear'){ h2.textContent = 'Crea tu clave'; sub.textContent = 'Elige 4 números. Con ellos se abren tus respuestas en este celular y nadie más puede verlas.'; }
       else if(fase === 'repetir'){ h2.textContent = 'Repite tu clave'; sub.textContent = 'Escríbela otra vez para confirmar.'; }
       else { h2.textContent = 'Escribe tu clave'; sub.textContent = 'Tus respuestas están protegidas. Escribe tus 4 números para verlas.'; } }
     function pintar(){ for(var i=0;i<4;i++) pts[i].className = i < pin.length ? 'on' : ''; }
     function espera(){ var n = +g(K_INT) || 0; return n < 5 ? 0 : Math.min(300, 30 * Math.pow(2, n - 5)); }
+    function falta(){ var w = espera(), ult = +g('sana_pin_ultimo') || 0, r = Math.ceil((w*1000 - (Date.now()-ult))/1000); return w && r > 0 ? r : 0; }
+    function fallo(){ s(K_INT, String((+g(K_INT) || 0) + 1)); s('sana_pin_ultimo', String(Date.now())); }
     function listo(){
       if(fase === 'crear'){ primero = pin; pin = ''; fase = 'repetir'; msg.textContent = ''; textos(); return pintar(); }
       if(fase === 'repetir'){
         if(pin !== primero){ pin = ''; primero = ''; fase = 'crear'; msg.textContent = 'No coinciden. Vuelve a elegirla.'; textos(); return pintar(); }
         msg.textContent = 'Guardando…'; setTimeout(function(){
-          var sl = crypto.getRandomValues(new Uint8Array(16)), k = derivar(pin, sl);
-          s(K_SAL, hex(sl)); s(K_VER, hex(sha(cat(k, te.encode('ver'))))); cifrarTodo(k);
-          SS.setItem(S_LL, hex(k)); tocar(); location.reload(); }, 30); return; }
+          var k; try{ k = guardarClave(pin, kAnt); }catch(e){ teclado('crear'); msg.textContent = 'No se pudo guardar. Intenta de nuevo.'; return; }
+          pedirRec(k, pin, true); }, 30); return; }
       /* abrir */
-      var w = espera(), ult = +g('sana_pin_ultimo') || 0;
-      if(w && Date.now() - ult < w*1000){ pin = ''; pintar(); msg.textContent = 'Espera ' + Math.ceil((w*1000 - (Date.now()-ult))/1000) + ' s para intentar de nuevo.'; return; }
+      var w = falta(); if(w){ pin = ''; pintar(); msg.textContent = 'Espera ' + w + ' s para intentar de nuevo.'; return; }
       msg.textContent = 'Abriendo…'; setTimeout(function(){
         var k = derivar(pin, unhex(sal));
-        if(hex(sha(cat(k, te.encode('ver')))) === ver){ oRem.call(LS, K_INT); SS.setItem(S_LL, hex(k)); tocar(); location.reload(); return; }
-        s(K_INT, String((+g(K_INT) || 0) + 1)); s('sana_pin_ultimo', String(Date.now()));
-        pin = ''; pintar(); var w2 = espera(); msg.textContent = 'Clave incorrecta.' + (w2 ? ' Espera ' + w2 + ' s.' : ''); }, 30); }
+        if(hex(sha(cat(k, te.encode('ver')))) === ver){
+          if(!leerRec() && Date.now() - (+g(K_LUEGO) || 0) > 7*864e5) return pedirRec(k, pin, false);   /* claves de antes: se ofrece la pregunta (si dice «Ahora no», vuelve en 7 días) */
+          return entrar(k); }
+        fallo(); pin = ''; pintar(); var w2 = falta(); msg.textContent = 'Clave incorrecta.' + (w2 ? ' Espera ' + w2 + ' s.' : ''); }, 30); }
     d.querySelector('.pinTec').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; var k = b.getAttribute('data-k');
       if(k === '⌫'){ pin = pin.slice(0, -1); return pintar(); } if(pin.length >= 4) return; pin += k; pintar(); if(pin.length === 4) setTimeout(listo, 120); });
     var olv = d.querySelector('.pinOlv');
-    if(olv) olv.onclick = function(){
-      if(!confirm('Se borrará lo guardado en este celular y se volverá a traer lo que tu psicóloga tiene guardado de tus recursos. Luego crearás una clave nueva. ¿Continuar?')) return;
-      var ks = []; for(var i=0;i<LS.length;i++){ var c = oKey.call(LS, i); if(protegida(c) || /^sana_pin_|^sana_buzon_/.test(c)) ks.push(c); }
-      ks.forEach(function(c){ oRem.call(LS, c); }); try{ SS.clear(); }catch(e){} location.reload(); };
+    if(olv) olv.onclick = olvide;
+    /* Recién pidió clave nueva: se espera a que el buzón traiga lo suyo (recarga la página) antes de mostrar el teclado */
+    var tr = 0, vuelto = false; try{ tr = +SS.getItem(S_TRAE) || 0; for(var i=0;i<SS.length;i++) if(/^buzonRecarga:/.test(oKey.call(SS, i))) vuelto = true; }catch(e){}
+    if(CREAR && tr && !vuelto && Date.now() - tr < 12000){ panel('Un momento…', 'Estamos trayendo tus respuestas.', ''); setTimeout(function(){ teclado('crear'); }, Math.max(0, 12000 - (Date.now() - tr))); return; }
     textos();
   }
   if(document.body) pantalla(); else document.addEventListener('DOMContentLoaded', pantalla);
